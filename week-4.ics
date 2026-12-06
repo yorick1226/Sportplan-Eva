@@ -24,9 +24,23 @@ BEGIN:VEVENT
 UID:w4-20261207T000000-0@sportplan-eva
 DTSTAMP:20261206T000000Z
 DTSTART;TZID=Europe/Amsterdam:20261207T073000
-DTEND;TZID=Europe/Amsterdam:20261207T083000
+DTEND;TZID=Europe/Amsterdam:20261207T081500
+SUMMARY:👟 Rustige loop
+DESCRIPTION:07:30 · 30 min easy\n\nEasy is echt easy: je bent net ziek geweest\, dus 30 minuten op praattempo\, en gerust langzamer dan 6:00 per km.\\nNog niet helemaal fit? Koorts\, spierpijn door het lijf of je voelt je slap? Dan vandaag rust. Alleen een snotneus en verder fit? Dan mag je\, maar rustig. Eerst 2 minuten enkels losmaken\, daarna binnen een uur ontbijt.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Rustige loop. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w4-20261208T000000-1@sportplan-eva
+DTSTAMP:20261206T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261208T073000
+DTEND;TZID=Europe/Amsterdam:20261208T083000
 SUMMARY:🏋️ Kracht A
-DESCRIPTION:07:30 · 3 × 10–12\n\nNog ziek of net beter? Koorts\, spierpijn door het lijf of je voelt je slap? Dan vandaag rust\, en doe kracht A dinsdag als dat lukt. Alleen een snotneus en verder fit? Dan mag je trainen\, maar rustig.\\n3 sets van 10–12. Haal je overal 12 met nog 2 over? Dan de volgende keer een stapje zwaarder. Bij de goblet squat kun je nu meteen met 16 kg beginnen.\\nRoemeense deadlift: je ging naar 24 kg en je hamstrings voelden goed\, top. Blijf deze week op 24 kg en let op je rug: lang en recht.\n\nKracht A:\n• A1 Goblet squat met 1 halter\n• A2 Roemeense deadlift met 2 halters\n• A3 Split squat met 2 halters\n• A4 Chest press-machine (zittend)\n• A5 Lat pulldown (kabel\, brede stang)\n• A6 Pallof press aan de kabel\n• A7 Kuitheffen op 1 been op een trede\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+DESCRIPTION:07:30 · 3 × 10–12 · als het lukt\n\nLukt vandaag niet? Geen probleem: doe dan donderdag kracht A en zaterdag kracht B (in plaats van pilates).\\n3 sets van 10–12. Haal je overal 12 met nog 2 over? Dan de volgende keer een stapje zwaarder. Bij de goblet squat kun je nu meteen met 16 kg beginnen.\\nRoemeense deadlift: je ging naar 24 kg en je hamstrings voelden goed\, top. Blijf deze week op 24 kg en let op je rug: lang en recht.\n\nKracht A:\n• A1 Goblet squat met 1 halter\n• A2 Roemeense deadlift met 2 halters\n• A3 Split squat met 2 halters\n• A4 Chest press-machine (zittend)\n• A5 Lat pulldown (kabel\, brede stang)\n• A6 Pallof press aan de kabel\n• A7 Kuitheffen op 1 been op een trede\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
 URL:https://yorick1226.github.io/Sportplan-Eva/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -54,7 +68,7 @@ DTSTAMP:20261206T000000Z
 DTSTART;TZID=Europe/Amsterdam:20261210T073000
 DTEND;TZID=Europe/Amsterdam:20261210T083000
 SUMMARY:🏋️ Kracht B
-DESCRIPTION:07:30 · 3 × 10–12\n\n3 sets van 10–12. Haal je overal 12 met nog 2 over? Dan de volgende keer een stapje zwaarder.\\nShoulder press (B4): 9 kg was 7 herhalingen\, dus blijf deze keer op 8 kg en ga voor 3 × 12.\\nHeb je gisteravond overnight oats klaargezet? Dan staat je ontbijt voor na de training al klaar.\n\nKracht B:\n• B1 Hip thrust-machine\n• B2 Leg press-machine\n• B3 Zittend roeien aan de kabel (V-handvat)\n• B4 Shoulder press met 2 halters\, zittend\n• B5 Leg curl-machine (zittend)\n• B6 Abductor-machine (zittend)\n• B7 Dead bug + zijplank op de mat\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+DESCRIPTION:07:30 · 3 × 10–12\n\nKracht A dinsdag niet gelukt? Doe dan vandaag kracht A\, en zaterdag kracht B.\\n3 sets van 10–12. Haal je overal 12 met nog 2 over? Dan de volgende keer een stapje zwaarder.\\nShoulder press (B4): 9 kg was 7 herhalingen\, dus blijf deze keer op 8 kg en ga voor 3 × 12.\\nHeb je gisteravond overnight oats klaargezet? Dan staat je ontbijt voor na de training al klaar.\n\nKracht B:\n• B1 Hip thrust-machine\n• B2 Leg press-machine\n• B3 Zittend roeien aan de kabel (V-handvat)\n• B4 Shoulder press met 2 halters\, zittend\n• B5 Leg curl-machine (zittend)\n• B6 Abductor-machine (zittend)\n• B7 Dead bug + zijplank op de mat\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
 URL:https://yorick1226.github.io/Sportplan-Eva/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -82,25 +96,11 @@ DTSTAMP:20261206T000000Z
 DTSTART;TZID=Europe/Amsterdam:20261212T090000
 DTEND;TZID=Europe/Amsterdam:20261212T100000
 SUMMARY:🧘 Pilates C
-DESCRIPTION:09:00 · les of thuis\n\nJe vond de thuistraining te makkelijk\, en een paar oefeningen voelden raar. Terecht\, die wordt aangepast. Wil je het deze week echt zwaarder? Kies dan een les: matpilates of reformer bij een studio. Thuis? Doe dan alles 3 sets en neem bij de push-ups de moeilijkste variant die nog lukt.\n\nPilates C:\n• C1 The Hundred\n• C2 Single-leg stretch\n• C3 Push-up-progressie\n• C4 Clamshell + beenlift\n• C5 Glute bridge op 1 been\n• C6 Swimming\n• C7 Band pull-apart\n• C8 Bird dog\n• C9 Roll-up\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+DESCRIPTION:09:00 · les of thuis\n\nJe vond de thuistraining te makkelijk\, en een paar oefeningen voelden raar. Terecht\, die wordt aangepast. Wil je het deze week echt zwaarder? Kies dan een les: matpilates of reformer bij een studio. Thuis? Doe dan alles 3 sets en neem bij de push-ups de moeilijkste variant die nog lukt.\\nMoest kracht A naar donderdag? Doe dan vandaag kracht B in de sportschool in plaats van pilates.\n\nPilates C:\n• C1 The Hundred\n• C2 Single-leg stretch\n• C3 Push-up-progressie\n• C4 Clamshell + beenlift\n• C5 Glute bridge op 1 been\n• C6 Swimming\n• C7 Band pull-apart\n• C8 Bird dog\n• C9 Roll-up\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
 URL:https://yorick1226.github.io/Sportplan-Eva/
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Over 30 min: Pilates C. Eet iets kleins 🍌
-TRIGGER:-PT30M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:w4-20261213T000000-6@sportplan-eva
-DTSTAMP:20261206T000000Z
-DTSTART;TZID=Europe/Amsterdam:20261213T093000
-DTEND;TZID=Europe/Amsterdam:20261213T101500
-SUMMARY:👟 Rustige loop
-DESCRIPTION:09:30 · 40 min, praattempo · check-in\n\nJe langste loop van fase 1: 40 minuten\, maar op praattempo. Wandel gerust even als het nodig is. Na drie loopjes deze week mag dit ook een wandeling worden als je benen moe zijn.\\n’s Avonds de check-in.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
-URL:https://yorick1226.github.io/Sportplan-Eva/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Over 30 min: Rustige loop. Eet iets kleins 🍌
 TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
