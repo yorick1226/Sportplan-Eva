@@ -704,7 +704,7 @@ input,select,textarea{font-size:16px!important}
   <div class="card small">
     <p>In week 0, 4, 8 en 12 meet je wat je <b>kunt</b>: kracht (logboek), push-ups, plank, spagaat in cm, enkeltest, looptempo.</p>
     <h3> InBody bij Trainmore</h3>
-    <p>Di 17 nov (je nulpunt) · 10 dec · 7 jan · 4 feb. Altijd op dezelfde manier: ’s ochtends, vóór je ontbijt en vóór de training, eerst naar de wc. Zo kun je de uitslagen eerlijk vergelijken. <b>Je hoofdgetal is spiermassa.</b> Kijk naar de trend. Wil je je gewicht liever niet zien? Laat dan alleen je spiermassa noemen.</p>
+    <p>Di 24 nov (je nulpunt) · de volgende rond eind december (datum volgt) · 7 jan · 4 feb. Altijd op dezelfde manier: ’s ochtends, vóór je ontbijt en vóór de training, eerst naar de wc. Zo kun je de uitslagen eerlijk vergelijken. <b>Je hoofdgetal is spiermassa.</b> Kijk naar de trend. Wil je je gewicht liever niet zien? Laat dan alleen je spiermassa noemen.</p>
   </div>
   <h2>Beloningen</h2>
   <div class="card"><table><tr><th>Mijlpaal</th><th>Beloning</th></tr>
@@ -976,9 +976,15 @@ const WEEKS = [
     D("Interval 1","09:30 · 6 × 1 min stevig / 2 min wandelen · check-in","loop","interval",null,{time:"09:30",note:"<b>Zo doe je het:</b> 10 minuten rustig inlopen, dan 6 keer 1 minuut stevig lopen, met steeds 2 minuten wandelen ertussen. Daarna 5 minuten rustig uitlopen. Samen ongeveer 33 minuten.<br><b>Stevig, niet sprinten:</b> je kunt nog een paar woorden zeggen, maar geen zinnen meer. Alleen op vlakke ondergrond.<br><b>Hamstrings nog stijf, of readiness duidelijk lager dan normaal?</b> Dan geen interval, maar 30 minuten rustig.<br>’s Avonds de check-in."})],
   checkin:["Hoe voelde het interval: te zwaar, goed of te makkelijk?","Hamstrings: hoe voelden ze na kracht A? Nog veel spierpijn?","Haal je bij sommige oefeningen al 12 herhalingen?","Hoe was je energie deze week (1–10)?","Welke vetten heb je toegevoegd, en wat vond je lekker?","Nog iets dat je kwijt wilt?"],
   food:{t:"Gezonde vetten",e:"🥑",lesson:["Vetten helpen je hormonen en de opname van vitamines A, D, E en K.","Vet is energierijk: handig als je weinig honger hebt. Een kleine portie geeft veel energie.","Goede bronnen: olijfolie, avocado, zaden, noten (behalve walnoot), vette vis."],rec:["avotoast","pesto"],try:"Strooi deze week een handje zaden of noten over je lunch of yoghurt.",reflect:"Merk je verschil in hoe lang je verzadigd blijft met een beetje extra vet?"}},
- { kicker:"Week 4 · meetweek", title:"Week 4: meten ", intro:"Fase 1 afronden, InBody en metingen. Kijk hoe ver je al bent!", focus:"Vergelijk je metingen met week 0. Elke stap vooruit telt.",
-  days:[D("Kracht A","3 × 10–12, overal 12? Zwaarder","kracht","kracht","A"),RUST,D("Hardlopen","30–35 min + mobiliteit","loop","loop"),D("Kracht B","+ InBody (do 10 dec)","kracht","kracht","B",{note:"InBody op dezelfde manier als je eerste scan: ’s ochtends, vóór je ontbijt en vóór de training."}),D("Rust + meting","Push-ups, plank, spagaat, enkeltest","rust","meet"),D("Pilates C","Fase 1","pilates","pilates","C"),D("Hardlopen","40 min · evaluatie fase 1","loop","loop")],
-  checkin:["Vergelijk je metingen met week 0: wat is beter geworden?","Hoe gaat de enkeltest?","Welke kleur groente was nieuw voor je?","Wat wil je in fase 2 anders doen?","Beloning: welke sportlegging wordt het? "],
+ { kicker:"Week 4 · fase 1", title:"Week 4: fase 1 afronden ", intro:"Je laatste week van fase 1: twee keer kracht, drie keer lopen (met je eerste interval) en pilates.", focus:"Eerst helemaal beter worden. Haal je bij een oefening overal 12 herhalingen? Dan de volgende keer een stapje zwaarder.",
+  days:[D("Kracht A","07:30 · 3 × 10–12","kracht","kracht","A",{time:"07:30",note:"<b>Nog ziek of net beter?</b> Koorts, spierpijn door het lijf of je voelt je slap? Dan vandaag rust, en doe kracht A dinsdag als dat lukt. Alleen een snotneus en verder fit? Dan mag je trainen, maar rustig.<br><b>3 sets van 10–12.</b> Haal je overal 12 met nog 2 over? Dan de volgende keer een stapje zwaarder. Bij de goblet squat kun je nu meteen met 16 kg beginnen.<br><b>Roemeense deadlift:</b> je ging naar 24 kg en je hamstrings voelden goed, top. Blijf deze week op 24 kg en let op je rug: lang en recht."}),
+    D("Rust of inhalen","Nog open · mobiliteit als het lukt","rust","",null,{note:"Je wist nog niet of je vandaag kunt sporten. Kon kracht A maandag niet doorgaan? Doe hem dan vandaag. Anders: rust en de mobiliteitsroutine als je tijd hebt (vorige week schoot die erbij in)."}),
+    D("Hardlopen met Sam","07:15 · 35–40 min, praattempo","loop","loop",null,{time:"07:15",note:"Praattempo: jullie moeten de hele tijd kunnen kletsen. Maandag liep je 5:36 per km, dat is eerder stevig dan rustig. Laat het tempo vandaag gerust zakken. Eerst 2 minuten je enkels losmaken."}),
+    D("Kracht B","07:30 · 3 × 10–12","kracht","kracht","B",{time:"07:30",note:"<b>3 sets van 10–12.</b> Haal je overal 12 met nog 2 over? Dan de volgende keer een stapje zwaarder.<br><b>Shoulder press (B4):</b> 9 kg was 7 herhalingen, dus blijf deze keer op 8 kg en ga voor 3 × 12.<br>Heb je gisteravond overnight oats klaargezet? Dan staat je ontbijt voor na de training al klaar."}),
+    D("Interval 1","06:30 · 6 × 1 min stevig / 2 min wandelen","loop","interval",null,{time:"06:30",note:"Vorige week ging het interval niet door omdat je ziek was, dus nu alsnog.<br><b>Zo doe je het:</b> 10 minuten rustig inlopen, dan 6 keer 1 minuut stevig lopen met steeds 2 minuten wandelen ertussen, en 5 minuten uitlopen. Samen ongeveer 33 minuten.<br><b>Stevig, niet sprinten:</b> je kunt nog een paar woorden zeggen, geen zinnen. Op vlakke ondergrond, en in het donker met verlichting.<br><b>Voel je je nog niet helemaal fit?</b> Dan 30 minuten rustig in plaats van het interval."}),
+    D("Pilates C","09:00 · les of thuis","pilates","pilates","C",{time:"09:00",note:"Je vond de thuistraining te makkelijk, en een paar oefeningen voelden raar. Terecht, die wordt aangepast. <b>Wil je het deze week echt zwaarder?</b> Kies dan een les: matpilates of reformer bij een studio. Thuis? Doe dan alles 3 sets en neem bij de push-ups de moeilijkste variant die nog lukt."}),
+    D("Rustige loop","09:30 · 40 min, praattempo · check-in","loop","loop",null,{time:"09:30",note:"Je langste loop van fase 1: 40 minuten, maar op praattempo. Wandel gerust even als het nodig is. Na drie loopjes deze week mag dit ook een wandeling worden als je benen moe zijn.<br>’s Avonds de check-in."})],
+  checkin:["Ziek geweest: helemaal beter? Hoe voelde de eerste training erna?","Hoe voelde het interval: te zwaar, goed of te makkelijk?","Bij welke oefeningen haal je al overal 12 herhalingen?","Pilates: les of thuis? Was het zwaar genoeg, en welke oefeningen voelden raar?","Wat wil je in fase 2 anders doen?","Beloning voor fase 1: welke sportlegging wordt het? "],
   food:{t:"Vezels & kleur op je bord",e:"🌈",lesson:["Vezels houden je darmen gezond en je energie stabiel.","Elke kleur groente of fruit geeft andere vitamines. 'Eet de regenboog' is dus echt een ding.","Diepvriesgroente is net zo voedzaam als vers, en sneller."],rec:["regenboog","linzensoep"],try:"Eet deze week 5 verschillende kleuren groente of fruit.",reflect:"Hoe voelde je buik en je energie met meer groente erbij?"}},
  { kicker:"Week 5 · fase 2", title:"Week 5: zwaarder ", intro:"Fase 2: 3 × 8–12 en zwaardere gewichten.", focus:"Durf de stap zwaarder als het logboek het aangeeft.",
   days:[D("Kracht A","3 × 8–12, RPE 7–8 · kuitheffen op 1 been","kracht","kracht","A"),RUST,D("Hardlopen","35 min + mobiliteit (actief rekken)","loop","loop"),D("Kracht B","3 × 8–12","kracht","kracht","B"),RUST,D("Pilates C","Fase 2","pilates","pilates","C"),D("Hardlopen","45 min · plan rond Kerst","loop","loop")],
@@ -1014,15 +1020,15 @@ const WEEKS = [
   food:{t:"Jouw eigen bord",e:"✍️",lesson:["Je kent nu de bouwstenen: eiwit, koolhydraten, groente en vet.","Met je favorieten maak je eindeloos eigen combinaties.","Eten is geen dieet meer, maar brandstof en plezier."],rec:["eigen","smoothie"],try:"Bedenk je eigen trainingsbord-recept en kook het voor Yorick.",reflect:"Wat is er veranderd in je relatie met eten sinds week 0?"}}
 ];
 /* Elke zondag na de check-in: week vaststellen en PUBLISHED ophogen. Latere weken zijn concept. */
-const PUBLISHED = 3;
+const PUBLISHED = 4;
 /* Na zondag 00:00 zonder update opent de conceptweek vanzelf. Persoonlijke zin per week: MSG[w]. */
-const MSG = {1:"Wat een start: vier keer gelopen, de sportschool leren kennen en zelf een 8 gegeven. Deze week loop je met je moeder en met Noa, zoek je rustig je startgewichten, en dinsdag doe je je InBody-scan.", 2:"Eerlijk ingevuld, en dat is goud waard: zo kunnen we het schema op jou afstemmen. Deze week: kracht eerst, lopen kort en rustig, en goed eten na elke training.", 3:"Wat een week: twee keer kracht, je InBody-scan gedaan en rustig gelopen. Precies zoals het moest. Deze week ga je naar 3 sets en doe je je eerste interval."};
+const MSG = {1:"Wat een start: vier keer gelopen, de sportschool leren kennen en zelf een 8 gegeven. Deze week loop je met je moeder en met Noa, zoek je rustig je startgewichten, en dinsdag doe je je InBody-scan.", 2:"Eerlijk ingevuld, en dat is goud waard: zo kunnen we het schema op jou afstemmen. Deze week: kracht eerst, lopen kort en rustig, en goed eten na elke training.", 3:"Wat een week: twee keer kracht, je InBody-scan gedaan en rustig gelopen. Precies zoals het moest. Deze week ga je naar 3 sets en doe je je eerste interval.", 4:"Bijna alles afgevinkt en overal zwaardere gewichten: wat een sterke week. Eerst goed beter worden, dan rond je fase 1 af."};
 /* Google Sheet van Yorick: url invullen na implementeren van het Apps Script. Leeg = delen staat uit. */
 const SHEET = { url: "https://script.google.com/macros/s/AKfycbzIve18ROmuDNLS6wPdrgnvvVeUuCUuZo9vIJC9z7Rx0tDJv9fjXNS4yvRzvFhwYp3u/exec", key: "eva-TnQ5zOOr_RT47gtL" };
-const ICSWEEKS = [0,1,2,3]; /* weken waarvoor week-N.ics online staat */
+const ICSWEEKS = [0,1,2,3,4]; /* weken waarvoor week-N.ics online staat */
 function isLocked(w){ return w > PUBLISHED && Date.now() < weekStart(w).getTime(); }
 function isConcept(w){ return w > PUBLISHED && !isLocked(w); }
-const ANCH = {4:" InBody + meting (do 10 dec)",6:" Kerst",7:" Oud & nieuw",8:" InBody + meting (do 7 jan)",9:" 10 km (zo 17 jan)",12:" InBody + eindmeting (do 4 feb)"};
+const ANCH = {4:" Fase 1 klaar",6:" Kerst",7:" Oud & nieuw",8:" InBody + meting (do 7 jan)",9:" 10 km (zo 17 jan)",12:" InBody + eindmeting (do 4 feb)"};
 const PHASENAME = w => w===0?"Proefweek":(w<=4?"Fase 1 · techniek leren":(w<=8?"Fase 2 · opbouwen":"Fase 3 · sterker worden"));
 const HABITS = [["steps","10.000+ stappen","Dat doe je al, ga zo door"],["plate","3 maaltijden, niets overgeslagen","Gemist? Kijk bij Eten → Maaltijd vergeten"],["egg","Eiwit bij elk eetmoment","Skyr, kwark, ei, kip, tofu…"],["drop","Fles water mee","Lichtgele plas = goed"]];
 
@@ -2298,6 +2304,8 @@ const TIP_OVERRIDE = {
   "2026-11-17": "Vandaag eerst de InBody-scan, dus nog even niet ontbijten. Neem een banaan mee in je tas: die eet je direct na de scan, minstens 20 minuten voor je gaat trainen."
 };
 const DAILY_OVERRIDE = {
+  "2026-12-07": "Nieuwe week. Voel je je nog ziek? Dan rust vandaag, dat is ook trainen. Fit? Dan kracht A, en de goblet squat mag op 16 kg.",
+  "2026-12-11": "Vroeg op voor je interval! Stevig, niet sprinten, en neem verlichting mee in het donker.",
   "2026-11-30": "Nieuwe week! Lekker lopen met Noa, op praattempo. Je deed het vorige week precies goed.",
   "2026-12-01": "Kracht A met 3 sets. Deadlift: hetzelfde gewicht als vorige week en rustig laten zakken.",
   "2026-12-06": "Je eerste interval vandaag. Stevig, niet sprinten. Voelen je hamstrings nog stijf? Dan gewoon rustig lopen.",
@@ -2342,7 +2350,7 @@ window.addEventListener("hashchange",()=>show(location.hash.replace("#","")));
 </script>
 <script>if("serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 /* Staat de app nog open van eerder? Bij terugkomen even kijken of er een nieuwe versie is, en dan verversen (niet tijdens een training). */
-const APPV = "45"; let lastCheck = Date.now();
+const APPV = "46"; let lastCheck = Date.now();
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState!=="visible" || location.protocol!=="https:" || Date.now()-lastCheck < 60000) return; lastCheck = Date.now();
   fetch("./?v="+Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const APPV = "(\d+)"/); if(m && m[1]!==APPV && !document.getElementById("modal").classList.contains("on")) location.reload(); }).catch(()=>{}); });</script>
 <div id="mvov" class="mvov"></div>

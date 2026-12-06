@@ -1,0 +1,107 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Eva Sportplan//NL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Europe/Amsterdam
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:w4-20261207T000000-0@sportplan-eva
+DTSTAMP:20261206T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261207T073000
+DTEND;TZID=Europe/Amsterdam:20261207T083000
+SUMMARY:🏋️ Kracht A
+DESCRIPTION:07:30 · 3 × 10–12\n\nNog ziek of net beter? Koorts\, spierpijn door het lijf of je voelt je slap? Dan vandaag rust\, en doe kracht A dinsdag als dat lukt. Alleen een snotneus en verder fit? Dan mag je trainen\, maar rustig.\\n3 sets van 10–12. Haal je overal 12 met nog 2 over? Dan de volgende keer een stapje zwaarder. Bij de goblet squat kun je nu meteen met 16 kg beginnen.\\nRoemeense deadlift: je ging naar 24 kg en je hamstrings voelden goed\, top. Blijf deze week op 24 kg en let op je rug: lang en recht.\n\nKracht A:\n• A1 Goblet squat met 1 halter\n• A2 Roemeense deadlift met 2 halters\n• A3 Split squat met 2 halters\n• A4 Chest press-machine (zittend)\n• A5 Lat pulldown (kabel\, brede stang)\n• A6 Pallof press aan de kabel\n• A7 Kuitheffen op 1 been op een trede\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Kracht A. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w4-20261209T000000-2@sportplan-eva
+DTSTAMP:20261206T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261209T071500
+DTEND;TZID=Europe/Amsterdam:20261209T080000
+SUMMARY:👟 Hardlopen met Sam
+DESCRIPTION:07:15 · 35–40 min, praattempo\n\nPraattempo: jullie moeten de hele tijd kunnen kletsen. Maandag liep je 5:36 per km\, dat is eerder stevig dan rustig. Laat het tempo vandaag gerust zakken. Eerst 2 minuten je enkels losmaken.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Hardlopen met Sam. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w4-20261210T000000-3@sportplan-eva
+DTSTAMP:20261206T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261210T073000
+DTEND;TZID=Europe/Amsterdam:20261210T083000
+SUMMARY:🏋️ Kracht B
+DESCRIPTION:07:30 · 3 × 10–12\n\n3 sets van 10–12. Haal je overal 12 met nog 2 over? Dan de volgende keer een stapje zwaarder.\\nShoulder press (B4): 9 kg was 7 herhalingen\, dus blijf deze keer op 8 kg en ga voor 3 × 12.\\nHeb je gisteravond overnight oats klaargezet? Dan staat je ontbijt voor na de training al klaar.\n\nKracht B:\n• B1 Hip thrust-machine\n• B2 Leg press-machine\n• B3 Zittend roeien aan de kabel (V-handvat)\n• B4 Shoulder press met 2 halters\, zittend\n• B5 Leg curl-machine (zittend)\n• B6 Abductor-machine (zittend)\n• B7 Dead bug + zijplank op de mat\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Kracht B. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w4-20261211T000000-4@sportplan-eva
+DTSTAMP:20261206T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261211T063000
+DTEND;TZID=Europe/Amsterdam:20261211T071500
+SUMMARY:👟 Interval 1
+DESCRIPTION:06:30 · 6 × 1 min stevig / 2 min wandelen\n\nVorige week ging het interval niet door omdat je ziek was\, dus nu alsnog.\\nZo doe je het: 10 minuten rustig inlopen\, dan 6 keer 1 minuut stevig lopen met steeds 2 minuten wandelen ertussen\, en 5 minuten uitlopen. Samen ongeveer 33 minuten.\\nStevig\, niet sprinten: je kunt nog een paar woorden zeggen\, geen zinnen. Op vlakke ondergrond\, en in het donker met verlichting.\\nVoel je je nog niet helemaal fit? Dan 30 minuten rustig in plaats van het interval.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Interval 1. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w4-20261212T000000-5@sportplan-eva
+DTSTAMP:20261206T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261212T090000
+DTEND;TZID=Europe/Amsterdam:20261212T100000
+SUMMARY:🧘 Pilates C
+DESCRIPTION:09:00 · les of thuis\n\nJe vond de thuistraining te makkelijk\, en een paar oefeningen voelden raar. Terecht\, die wordt aangepast. Wil je het deze week echt zwaarder? Kies dan een les: matpilates of reformer bij een studio. Thuis? Doe dan alles 3 sets en neem bij de push-ups de moeilijkste variant die nog lukt.\n\nPilates C:\n• C1 The Hundred\n• C2 Single-leg stretch\n• C3 Push-up-progressie\n• C4 Clamshell + beenlift\n• C5 Glute bridge op 1 been\n• C6 Swimming\n• C7 Band pull-apart\n• C8 Bird dog\n• C9 Roll-up\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Pilates C. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w4-20261213T000000-6@sportplan-eva
+DTSTAMP:20261206T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261213T093000
+DTEND;TZID=Europe/Amsterdam:20261213T101500
+SUMMARY:👟 Rustige loop
+DESCRIPTION:09:30 · 40 min, praattempo · check-in\n\nJe langste loop van fase 1: 40 minuten\, maar op praattempo. Wandel gerust even als het nodig is. Na drie loopjes deze week mag dit ook een wandeling worden als je benen moe zijn.\\n’s Avonds de check-in.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Rustige loop. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
