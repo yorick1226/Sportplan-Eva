@@ -641,7 +641,7 @@ input,select,textarea{font-size:16px!important}
   <h2>Oefeningen</h2>
   <details class="exdet"><summary><span class="s-main">Training A<span class="s-sub">Benen en billen + duwen · 7 oefeningen</span></span></summary><div class="dbody" id="exA"></div></details>
   <details class="exdet"><summary><span class="s-main">Training B<span class="s-sub">Billen en hamstrings + trekken · 7 oefeningen</span></span></summary><div class="dbody" id="exB"></div></details>
-  <details class="exdet"><summary><span class="s-main">Training C<span class="s-sub">Pilates en core · 9 oefeningen</span></span></summary><div class="dbody"><p class="small">Kies per keer in je week: <b>📍 les in een studio</b> (aanrader: dan heb je geen schema nodig, eventueel push-ups en bridge erachteraan) of <b>🏠 thuis met dit schema</b>. Rust 20–30 sec, bij de push-ups 60 sec. Nodig thuis: mat, pilatesring en 2 lichte halters.</p><div id="exC"></div></div></details>
+  <details class="exdet"><summary><span class="s-main">Training C<span class="s-sub">Pilates en core · thuis A en B wisselen per week</span></span></summary><div class="dbody"><p class="small">Kies per keer in je week: <b>📍 les in een studio</b> (aanrader: dan heb je geen schema nodig, eventueel push-ups en bridge erachteraan) of <b>🏠 thuis met dit schema</b>. Rust 20–30 sec, bij de push-ups 60 sec. Nodig thuis: mat, pilatesring en 2 lichte halters.</p><div id="exC"></div></div></details>
   <h2>Zo word je sterker</h2>
   <div class="card">
     <table><tr><th>RPE</th><th>Nog over</th><th>Gevoel</th></tr>
@@ -860,12 +860,19 @@ const EX = {
   P6:{n:"Zijlig: benen heffen met ring",t:"pilates",f:["3 × 12 p/kant","3 × 15 p/kant","3 × 15 p/kant"],r:30,nokg:true,u:"Op je zij, ring tussen je enkels. Til beide benen samen op, knijp in de ring, en laat ze langzaam zakken zonder de vloer te raken.",e:"Achterover rollen.",mk:"Alleen bovenste been, zonder ring.",md:"2 tellen boven vasthouden."},
   P7:{n:"Double-leg stretch",t:"pilates",f:["3 × 8","3 × 10","3 × 12"],r:30,nokg:true,u:"Hoofd en schouders op, knieën naar je borst. Strek armen en benen tegelijk weg (armen langs je oren), maak een cirkel met je armen en trek je knieën weer in.",e:"Onderrug komt los: benen hoger.",mk:"Armen naast je lichaam houden.",md:"Benen lager uitstrekken."},
   P8:{n:"Armenserie met halters",t:"pilates",f:["3 × 12","3 × 12","3 × 15"],r:45,u:"Staand, buik aan, lichte halters. 'Boom omarmen': armen wijd en licht gebogen, breng ze in een boog naar elkaar voor je borst en weer open.",e:"Schouders naar je oren.",mk:"Zonder gewicht.",md:"Langzamer: 3 tellen terug."},
+  Q1:{n:"Teaser-voorbereiding",t:"pilates",f:["3 × 6 p/kant","3 × 8 p/kant","3 × 8 + 2 sec"],r:30,nokg:true,u:"Op je rug, één voet plat, ander been gestrekt schuin omhoog. Rol op tot een V en reik met je armen langs het gestrekte been, en rol wervel voor wervel terug.",e:"Met een zwaai omhoog komen.",mk:"Halverwege stoppen.",md:"Ring tussen je handen, 2 tellen boven."},
+  Q2:{n:"Zijplank met beenlift",t:"pilates",f:["3 × 20 sec p/kant","3 × 30 sec","3 × 30 sec + 8 lifts"],r:30,nokg:true,u:"Zijplank op je onderarm, heupen hoog. Til je bovenste been rustig op en neer zonder dat je heup zakt.",e:"Heup zakt naar de mat.",mk:"Op je onderste knie.",md:"Bovenste arm naar het plafond."},
+  Q3:{n:"Leg pull front",t:"pilates",f:["3 × 6 p/kant","3 × 8 p/kant","3 × 10 p/kant"],r:45,nokg:true,u:"Plank op gestrekte armen, lichaam als een plank. Til één gestrekt been op, zet het terug en wissel. Bekken blijft stil.",e:"Heupen draaien mee of zakken.",mk:"Op je knieën: alleen een voet optillen.",md:"2 tellen boven vasthouden."},
+  Q4:{n:"Saw",t:"pilates",f:["3 × 6 p/kant","3 × 8 p/kant","3 × 8 p/kant"],r:30,nokg:true,u:"Zit rechtop, benen wijd, armen gespreid. Draai naar één been en 'zaag' met je pink langs de buitenkant van je voet. Rol terug omhoog en draai naar de andere kant.",e:"Ronde rug bij het rechtop zitten.",mk:"Knieën licht gebogen of op een kussen zitten.",md:"Verder reiken, 3 kleine 'zaagjes'."},
+  Q5:{n:"Single-leg kick",t:"pilates",f:["3 × 8 p/kant","3 × 10 p/kant","3 × 12 p/kant"],r:30,nokg:true,u:"Op je buik op je onderarmen, borst op. Schop één hiel twee keer naar je bil (tik-tik) en strek. Wissel.",e:"Onderrug inzakken: buik aan.",mk:"Hoofd op je handen.",md:"Langzamer, met 1 tel vast."},
+  Q6:{n:"Glute bridge op 1 been",t:"pilates",f:["3 × 10 p/kant","3 × 12 p/kant","3 × 12 + 2 sec"],r:30,nokg:true,u:"Eén voet plat, ander been omhoog, heupen omhoog zonder scheef te zakken.",e:"Bekken zakt scheef.",mk:"Twee voeten.",md:"Voet op een bank of bank-zitting."},
+  Q8:{n:"Armenserie 2 met halters",t:"pilates",f:["3 × 10","3 × 12","3 × 12"],r:45,u:"Staand, buik aan. Biceps curl, en vanuit je schouders door naar boven drukken. Rustig terug.",e:"Hol in je onderrug bij het drukken.",mk:"Alleen curl of alleen drukken.",md:"Langzamer: 3 tellen omlaag."},
   P9:{n:"Swan",t:"pilates",f:["3 × 8","3 × 10","3 × 10 + 3 sec"],r:30,nokg:true,u:"Op je buik, handen naast je schouders. Til borst en hoofd op door je rug te gebruiken, armen helpen maar duwen niet alles. Rustig terug.",e:"Nek in je nek gooien.",mk:"Kleiner bewegen, op je onderarmen.",md:"Handen los van de vloer."}
 };
-const SESS = { A:["A1","A2","A3","A4","A5","A6","A7"], B:["B1","B2","B3","B4","B5","B6","B7"], C:["P1","P2","P3","P4","P5","P6","P7","P8","P9"], K:["A1","A2","A3","A4","A5","B1","B2","B3"] };
+const SESS = { A:["A1","A2","A3","A4","A5","A6","A7"], B:["B1","B2","B3","B4","B5","B6","B7"], C:["P1","P2","P3","P4","P5","P6","P7","P8","P9"], CB:["Q1","Q2","Q3","Q4","Q5","Q6","P3","Q8"], K:["A1","A2","A3","A4","A5","B1","B2","B3"] };
 const ALT = {A1:"Leg press of box squat op een bank",A2:"Hip thrust of lichte kettlebell-deadlift",A3:"Step-up op een bank (laag)",A4:"Push-ups op knieën of halter-bankdrukken",A5:"Roeien met halter op een bank",A6:"Dead bug (op de mat)",A7:"Kuitheffen op een trede met halter",B1:"Glute bridge of hip thrust met halter op een bank",B2:"Goblet squat",B3:"Roeien met halter op een bank",B4:"Shoulder press-machine of halters zittend",B5:"Roemeense deadlift, licht",B6:"Zijwaarts lopen met een band",B7:"Plank, 3 × 30 sec"};
 const EQ = {"A1": "1 halter (dumbbell). Houd hem rechtop tegen je borst, handen onder de bovenste schijf, ellebogen naar beneden. <i>Niet:</i> een stang op je rug (dat is een back squat).", "A2": "2 halters, staand met je voeten op heupbreedte. <i>Niet:</i> een stang of een machine.", "A3": "2 halters, eentje in elke hand. Week 1–2: zonder gewicht, met een hand aan een rek. Beide voeten op de grond. <i>Niet:</i> je achterste voet op een bank (dat is de Bulgaarse split squat, de moeilijkere variant).", "A4": "De zittende chest press-machine met handgrepen. Zet de stoel zo dat de handgrepen op middenborst-hoogte zitten. <i>Niet:</i> bankdrukken met een stang of met halters op een bank.", "A5": "Kabelstation met een lange stang en kniekussens. Zet het kniekussen strak op je dijen. Pak de stang iets breder dan je schouders, handpalmen van je af. Trek naar je bovenborst, niet achter je hoofd.", "A6": "Kabelstation met één handvat (D-grip) op borsthoogte. Ga er zijwaarts naast staan, 1–2 grote stappen van de kabel af.", "A7": "Een trede, step of plateau, en houd je ergens vast. Hiel zakt onder de rand. Vanaf week 5 eventueel een halter in de hand aan dezelfde kant als het werkende been.", "B1": "Hip thrust-machine: bovenrug tegen het rugkussen, het heupkussen of de gordel op je heupbotten, voeten plat. Bezet? Gebruik een stang op je heupen met je rug tegen een bank.", "B2": "Leg press-machine (schuin of zittend). Voeten op heupbreedte, midden tot hoog op het plateau. Hoe hoger je voeten, hoe meer je billen werken.", "B3": "Laag kabelstation met een bankje en voetsteunen, en een V-handvat (smal, handpalmen naar elkaar). Zit rechtop met je knieën licht gebogen.", "B4": "2 halters, zittend op een bankje met de rugleuning rechtop (90°). <i>Niet:</i> de shoulder press-machine (dat is het makkelijkere alternatief).", "B5": "Zittende leg curl-machine. Je knie op één lijn met het draaipunt, het onderkussen net boven je hielen, het bovenbeenkussen strak.", "B6": "Abductor-machine: kussens tegen de buitenkant van je knieën, en je duwt naar buiten. <i>Let op:</i> niet de adductor, waarbij je je knieën naar elkaar knijpt. Het is vaak dezelfde machine met een omgezette stand.", "B7": "Een mat. De dead bug doe je op je rug. De zijplank op je onderarm; als beginner op je knieën."};
-const NEED = {"A1": "Halter", "A2": "2 halters", "A3": "2 halters", "A4": "Chest press-machine", "A5": "Lat pulldown-station", "A6": "Kabel + D-handvat", "A7": "Trede of step", "B1": "Hip thrust-machine", "B2": "Leg press", "B3": "Laag kabelstation + V-handvat", "B4": "2 halters + bankje", "B5": "Leg curl-machine", "B6": "Abductor-machine", "B7": "Mat", "P1": "Mat (+ ring)", "P2": "Mat + pilatesring", "P3": "Mat (later een bank of stoel)", "P4": "Mat", "P5": "Mat + pilatesring", "P6": "Mat + pilatesring", "P7": "Mat", "P8": "2 lichte halters", "P9": "Mat", "C1": "Mat", "C2": "Mat", "C3": "Mat (later een bank of stoel)", "C4": "Mat + mini-band", "C5": "Mat", "C6": "Mat", "C7": "Lange weerstandsband", "C8": "Mat", "C9": "Mat (eventueel een opgerolde handdoek)"};
+const NEED = {"A1": "Halter", "A2": "2 halters", "A3": "2 halters", "A4": "Chest press-machine", "A5": "Lat pulldown-station", "A6": "Kabel + D-handvat", "A7": "Trede of step", "B1": "Hip thrust-machine", "B2": "Leg press", "B3": "Laag kabelstation + V-handvat", "B4": "2 halters + bankje", "B5": "Leg curl-machine", "B6": "Abductor-machine", "B7": "Mat", "Q1": "Mat", "Q2": "Mat", "Q3": "Mat", "Q4": "Mat", "Q5": "Mat", "Q6": "Mat", "Q8": "2 lichte halters", "P1": "Mat (+ ring)", "P2": "Mat + pilatesring", "P3": "Mat (later een bank of stoel)", "P4": "Mat", "P5": "Mat + pilatesring", "P6": "Mat + pilatesring", "P7": "Mat", "P8": "2 lichte halters", "P9": "Mat", "C1": "Mat", "C2": "Mat", "C3": "Mat (later een bank of stoel)", "C4": "Mat + mini-band", "C5": "Mat", "C6": "Mat", "C7": "Lange weerstandsband", "C8": "Mat", "C9": "Mat (eventueel een opgerolde handdoek)"};
 const WUCD = {
  kracht:{wu:["5 min roeien, fietsen of crosstrainer, rustig","Op 1 been staan, 30 sec per been (goed voor je enkel)","15× kuitheffen","World's greatest stretch, 3× per kant","12× glute bridge","Eerste oefening: 1 opwarmset licht (10×)"],wut:"8 min",
          cd:["2–3 min rustig fietsen of wandelen","Lage lunge (heup), 30 sec per kant","Hamstrings rekken (been gestrekt op bank), 30 sec per kant","Kuit tegen de muur, 30 sec per kant"],cdt:"5 min"},
@@ -882,6 +889,8 @@ function wucd(type, which, label){
   return `<details class="wucd"><summary><span class="s-main">${which==="wu"?"🔥 Warming-up":"🧊 Cooling-down"}${label?" "+label:""} · ${time}<span class="s-sub">${which==="wu"?"Eerst even opwarmen":"Rustig afbouwen en rekken"}</span></span></summary><div class="dbody small"><ol>${list.map(x=>`<li>${x}</li>`).join("")}</ol></div></details>`;
 }
 const SUPER = {A6:"Superset met A7: om en om, daarna pas rust.",A7:"Superset met A6.",B5:"Superset met B6: om en om, daarna pas rust.",B6:"Superset met B5."};
+/* Pilates thuis wisselt per week: A in even weken, B in oneven weken vanaf week 5 */
+const sesList = (d, w) => d.opts.only || (d.session==="C" && w>=5 && w%2===1 ? SESS.CB : SESS[d.session]);
 const SESSNAME = { A:"Kracht A", B:"Kracht B", C:"Pilates C", K:"Kennismaking" };
 
 /* ======================= RECEPTEN ======================= */
@@ -1410,7 +1419,7 @@ function renderWeek(){
     }
     if (d.session && (!isPil || pm==="thuis")){
       if (isPil) body += `<div class="tip">🧺 <b>Nodig thuis:</b> yogamat, mini-band, lange weerstandsband. Zie Training → Benodigdheden.</div>`;
-      const list = d.opts.only || SESS[d.session];
+      const list = sesList(d, W);
       body += `<details class="exlist"><summary><span class="s-main">🏋️ ${list.length} oefeningen<span class="s-sub">Uitleg en voorbeeld per oefening</span></span></summary>` + list.map(k=>{ const t=targetFor(k,W,d.opts); return exRow(k, t.sets+" × "+t.reps+" · rust "+fmtSec(t.rest)); }).join("") + `</details>`;
       body += `<button class="btn go" data-log="${key}">▶ Start & log training</button><p class="small muted" style="margin:8px 2px 0">🎒 In je tas: waterfles, handdoek, snack voor erna, koptelefoon.</p>`;
     } else if (d.type==="loop"){ const rr=(S.runs||{})[key]||{};
@@ -1577,7 +1586,7 @@ function lastLog(k, beforeKey){
 function topReps(reps){ const m = String(reps).match(/(\d+)\D*$/); return m? +m[1] : null; }
 function openLogger(w, di){
   if(!$("modal").classList.contains("on") && !(history.state&&history.state.logger)) history.pushState({logger:1},"");
-  const d = effDay(w, di), key = iso(dayDates(w)[di]), list = d.opts.only || SESS[d.session];
+  const d = effDay(w, di), key = iso(dayDates(w)[di]), list = sesList(d, w);
   LOGCTX = {w, di, key};
   $("mTitle").textContent = SESSNAME[d.session] + " · " + fmt(dayDates(w)[di]);
   $("mBody").innerHTML = `<details style="margin-bottom:12px"><summary><span class="s-main">🔥 Warming-up · ${d.session==="C"?"3":"8"} min<span class="s-sub">Tik af wat je gedaan hebt</span></span></summary><div class="dbody" id="wu"></div></details><div class="tip"> Vul per set je gewicht en herhalingen in en tik ✓ als de set klaar is. Dan start de rusttimer vanzelf.</div>` + list.map(k=>{
@@ -1924,6 +1933,26 @@ const MOVES = {
   P9:{tempo:"2 tellen omhoog · 1 vast · 2 omlaag", props:[PR.mat],
     seq:[{p:{hip:[132,121],T:4,N:4,leg:{a:[182,182],f:186},arm:{t:[166,126],k:1}}, hold:.4, go:2},
          {p:{hip:[132,121],T:30,N:38,leg:{a:[182,182],f:186},arm:{t:[166,126],k:1}}, hold:1, go:2}]},
+  Q1:{tempo:"3 tellen op · 3 tellen terug", props:[PR.mat],
+    seq:[{p:{hip:[150,121],T:180,N:180,leg:{t:[176,124]},leg2:{a:[40,40],f:40},arm:{a:[178,178]}}, hold:.5, go:2.4},
+         {p:{hip:[150,121],T:58,N:48,leg:{t:[176,124]},leg2:{a:[40,40],f:40},arm:{a:[36,36]}}, hold:1, go:2.6}]},
+  Q3:{tempo:"been op · 1 tel · wissel", props:[PR.mat],
+    seq:[{p:{hip:[136,98],T:16,N:12,leg:{t:[84,123],f:-80},leg2:{t:[84,123],f:-80},arm:{t:[176,126]}}, hold:.4, go:1},
+         {p:{hip:[136,98],T:16,N:12,leg:{t:[84,123],f:-80},leg2:{a:[172,172],f:160},arm:{t:[176,126]}}, hold:.8, go:1},
+         {p:{hip:[136,98],T:16,N:12,leg:{t:[84,123],f:-80},leg2:{t:[84,123],f:-80},arm:{t:[176,126]}}, hold:.4, go:1},
+         {p:{hip:[136,98],T:16,N:12,leg:{a:[172,172],f:160},leg2:{t:[84,123],f:-80},arm:{t:[176,126]}}, hold:.8, go:1}]},
+  Q4:{tempo:"draai · zaag · terug", props:[PR.mat],
+    seq:[{p:{hip:[130,121],T:90,N:90,leg:{a:[-2,-2],f:80},arm:{a:[0,0]},arm2:{a:[180,180]}}, hold:.5, go:1.6},
+         {p:{hip:[130,121],T:42,N:30,leg:{a:[-2,-2],f:80},arm:{a:[-14,-16]},arm2:{a:[150,150]}}, hold:.8, go:1.6}]},
+  Q5:{tempo:"tik-tik · strek · wissel", props:[PR.mat],
+    seq:[{p:{hip:[132,121],T:14,N:18,leg:{a:[182,182],f:186},leg2:{a:[182,182],f:186},arm:{a:[-80,0]}}, hold:.2, go:.6},
+         {p:{hip:[132,121],T:14,N:18,leg:{a:[182,60],f:60},leg2:{a:[182,182],f:186},arm:{a:[-80,0]}}, hold:.2, go:.6},
+         {p:{hip:[132,121],T:14,N:18,leg:{a:[182,182],f:186},leg2:{a:[182,182],f:186},arm:{a:[-80,0]}}, hold:.2, go:.6},
+         {p:{hip:[132,121],T:14,N:18,leg:{a:[182,182],f:186},leg2:{a:[182,60],f:60},arm:{a:[-80,0]}}, hold:.2, go:.6}]},
+  Q8:{tempo:"curl · drukken · 3 tellen terug", front:FRONT_EDGES, props:[PR.floor, PR.dbV("haL"), PR.dbV("haR")],
+    seq:[{p:{pts:FRONT_STAND({elL:[135,50],elR:[165,50],haL:[135,70],haR:[165,70]})}, hold:.3, go:1},
+         {p:{pts:FRONT_STAND({elL:[135,50],elR:[165,50],haL:[136,34],haR:[164,34]})}, hold:.2, go:1},
+         {p:{pts:FRONT_STAND({elL:[130,14],elR:[170,14],haL:[132,-4],haR:[168,-4]})}, hold:.4, go:1.6}]},
   C9:{tempo:"wervel voor wervel · 3 tellen", props:[PR.mat],
     seq:[{p:{hip:[150,121],T:180,N:180,leg:{a:[-2,-2],f:80},arm:{a:[178,178]}}, hold:.6, go:3},
          {p:{hip:[150,121],T:42,N:30,leg:{a:[-2,-2],f:80},arm:{a:[-6,-8]}}, hold:.8, go:3}]},
@@ -2039,6 +2068,13 @@ Object.entries({
   C8:{spine:true, pts:["hip"], label:"rug, bil en buik (stabiel houden)"},
   C9:{spine:true, label:"buikspieren, wervel voor wervel"},
   P1:{spine:true, label:"buikspieren"},
+  Q1:{spine:true, label:"buikspieren"},
+  Q2:{spine:true, pts:["hip"], label:"zijkant romp en heup"},
+  Q3:{spine:true, segs:[["hip","kn2"]], label:"buik, schouders en billen"},
+  Q4:{spine:"hoog", label:"schuine buikspieren en bovenrug"},
+  Q5:{segs:[["hip","kn"]], label:"achterkant bovenbenen en billen"},
+  Q6:{segs:[["hip","kn"]], pts:["hip"], label:"bil en achterkant bovenbeen van je steunbeen"},
+  Q8:{segs:[["shL","elL"],["shR","elR"],["elL","haL"],["elR","haR"]], label:"schouders en armen"},
   P2:{spine:true, label:"buikspieren, wervel voor wervel"},
   P3:{segs:[["sh","el"]], pts:["sh"], label:"borst, schouders en achterkant armen"},
   P4:{spine:true, label:"schuine buikspieren"},
@@ -2049,7 +2085,7 @@ Object.entries({
   P9:{spine:"laag", label:"rugspieren"}
 }).forEach(([k,f])=>{ if(MOVES[k] && !MOVES[k].feel) MOVES[k].feel=Object.assign({work:true},f); });
 /* Tweede camerahoek waar je de beweging van opzij niet goed ziet (loopt gelijk met het hoofdbeeld) */
-MOVES.P3=MOVES.C3;
+MOVES.P3=MOVES.C3; MOVES.Q2=MOVES.B7b; MOVES.Q6=MOVES.C5;
 MOVES.S_TWIST.v2={label:"van boven", R:1.1, props:[], feel:{segs:[["hp","ls"]]},
   front:[["hp","sc"],["sc","hd"],["hpL","hpR"],["shL","shR"],["shL","elL"],["elL","haL"],["shR","elR"],["elR","haR"],["hpL","knL"],["knL","anL"],["hpR","knR"],["knR","anR"]],
   seq:[{p:{pts:{hp:[150,96],ls:[132,96],sc:[112,96],hpL:[150,89],hpR:[150,103],shL:[112,84],shR:[112,108],elL:[104,66],haL:[96,50],elR:[104,126],haR:[96,142],hd:[94,96],knL:[158,91],anL:[184,91],knR:[158,101],anR:[184,101]}}, hold:.8, go:2.4},
@@ -2097,6 +2133,7 @@ const CUE = {
   C1:"Klop met je handen op een laag tafeltje", C2:"Reik met je gestrekte voet naar de muur", C3:"Duw de vloer van je weg",
   C4:"Open als een schelp, voeten blijven tegen elkaar", C5:"Duw je hiel in de vloer, heup naar het plafond", C6:"Reik met handen en voeten naar de muren voor en achter je",
   C7:"Trek de band uit elkaar naar de muren naast je", C8:"Reik met je hand naar voren en met je hiel naar achteren", C9:"Reik met je vingers voorbij je tenen",
+  Q1:"Reik langs je gestrekte been naar je tenen", Q2:"Duw de vloer weg met je onderarm", Q3:"Maak jezelf lang van hiel tot kruin", Q4:"Zaag met je pink langs je voet", Q5:"Tik-tik met je hiel tegen je bil", Q6:"Duw je hiel in de vloer, heup naar het plafond", Q8:"Duw het plafond omhoog",
   P1:"Klop met je handen op een laag tafeltje", P2:"Reik met de ring voorbij je tenen", P3:"Duw de vloer van je weg", P4:"Breng je oksel naar je knie, niet je elleboog", P5:"Knijp de ring alsof je een sinaasappel uitperst", P6:"Benen lang maken, alsof iemand aan je voeten trekt", P7:"Word lang als een ster, dan weer een balletje", P8:"Omarm een dikke boom", P9:"Schuif je borst naar voren en omhoog"
 };
 const CUE_FADE = 3; // na 3 gelogde trainingen met deze oefening klapt de hint in (blijft open te tikken)
@@ -2148,7 +2185,7 @@ function exCard(k){
 $("wucdAll").innerHTML = [["kracht","🏋️ Kracht"],["loop","👟 Hardlopen"],["tennis","🎾 Tennis"],["pilates","🧘 Pilates thuis"]].map(([t,l])=>`<p class="small" style="margin:12px 0 4px"><b>${l}</b></p>`+wucd(t,"wu")+wucd(t,"cd")).join("");
 $("exA").innerHTML = SESS.A.map(exCard).join("") + `<div class="tip">A6 + A7 als superset: om en om, dan rust.</div>`;
 $("exB").innerHTML = SESS.B.map(exCard).join("") + `<div class="tip">B5 + B6 als superset.</div>`;
-$("exC").innerHTML = SESS.C.map(exCard).join("");
+$("exC").innerHTML = `<p class="small" style="margin:6px 0"><b>Thuis A</b> (even weken)</p>` + SESS.C.map(exCard).join("") + `<p class="small" style="margin:14px 0 6px"><b>Thuis B</b> (oneven weken, vanaf week 5)</p>` + SESS.CB.filter(k=>k!=="P3").map(exCard).join("");
 $("stairs").innerHTML = (()=>{ const st=[["3×8","10 kg","#b8b1a7"],["3×10","10 kg","#b8b1a7"],["3×12","10 kg ✔","#b8b1a7"],["3×8","12 kg","#ece8e1"],["3×10","12 kg","#ece8e1"]];
   let s=`<svg viewBox="0 0 320 170" class="fig" role="img" aria-label="Eerst meer herhalingen, dan zwaarder">`;
   st.forEach((r,i)=>{ const hh=50+i*20, xx=10+i*61, yy=150-hh; s+=`<rect x="${xx}" y="${yy}" width="55" height="${hh}" rx="8" fill="${r[2]}" fill-opacity="0" stroke="${r[2]}" stroke-width="1"/><text x="${xx+27.5}" y="${yy+20}" text-anchor="middle" font-size="13" font-weight="600" fill="#ece8e1" font-family="Cormorant Garamond, Georgia, serif">${r[0]}</text><text x="${xx+27.5}" y="${yy+36}" text-anchor="middle" font-size="10.5" fill="#9d968c" font-family="Inter">${r[1]}</text>`; });
@@ -2400,7 +2437,7 @@ window.addEventListener("hashchange",()=>show(location.hash.replace("#","")));
 </script>
 <script>if("serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 /* Staat de app nog open van eerder? Bij terugkomen even kijken of er een nieuwe versie is, en dan verversen (niet tijdens een training). */
-const APPV = "48"; let lastCheck = Date.now();
+const APPV = "49"; let lastCheck = Date.now();
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState!=="visible" || location.protocol!=="https:" || Date.now()-lastCheck < 60000) return; lastCheck = Date.now();
   fetch("./?v="+Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const APPV = "(\d+)"/); if(m && m[1]!==APPV && !document.getElementById("modal").classList.contains("on")) location.reload(); }).catch(()=>{}); });</script>
 <div id="mvov" class="mvov"></div>
