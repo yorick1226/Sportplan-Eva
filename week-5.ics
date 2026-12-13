@@ -1,0 +1,107 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Eva Sportplan//NL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Europe/Amsterdam
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:w5-20261214T000000-0@sportplan-eva
+DTSTAMP:20261213T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261214T073000
+DTEND;TZID=Europe/Amsterdam:20261214T083000
+SUMMARY:🧘 Pilates Power (les)
+DESCRIPTION:07:30 · les in de studio\n\nEen echte les\, top! Kies hieronder 🏢 Les. Na de les hoef je niets meer te doen. Vergeet je gripsokken niet als het een reformerles is.\n\nPilates C:\n• P1 The Hundred\, benen gestrekt\n• P2 Roll-up met ring\n• P3 Push-up-progressie\n• P4 Criss-cross\n• P5 Bridge met ring\n• P6 Zijlig: benen heffen met ring\n• P7 Double-leg stretch\n• P8 Armenserie met halters\n• P9 Swan\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Pilates Power (les). Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w5-20261215T000000-1@sportplan-eva
+DTSTAMP:20261213T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261215T080000
+DTEND;TZID=Europe/Amsterdam:20261215T090000
+SUMMARY:🏋️ Sportles met Charel
+DESCRIPTION:Ochtend · les\n\nGeniet van je les! Wat jullie gedaan hebben kun je bij ➕ Extra of bij ↔ Iets anders invullen\, met hoe zwaar het voelde. Dan kan ik er volgende week rekening mee houden.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Sportles met Charel. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w5-20261216T000000-2@sportplan-eva
+DTSTAMP:20261213T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261216T071500
+DTEND;TZID=Europe/Amsterdam:20261216T080000
+SUMMARY:👟 Hardlopen met Yorick
+DESCRIPTION:07:15 · 40 min, praattempo\n\nEcht praattempo deze keer. Vorige week liep je met Sam 5:00 per km: dat is wedstrijdtempo\, geen rustige loop. Rustig lopen bouwt je conditie en je 10 km juist het best op. Yorick bepaalt vandaag het tempo 😉\, rond 6:00–6:30 per km. Eerst 2 minuten enkels losmaken.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Hardlopen met Yorick. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w5-20261218T000000-4@sportplan-eva
+DTSTAMP:20261213T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261218T073000
+DTEND;TZID=Europe/Amsterdam:20261218T083000
+SUMMARY:🏋️ Benen + core met Yorick
+DESCRIPTION:07:30 · eerst InBody-scan · 3 × 8–12\n\n⚠️ Eerst de InBody-scan\, net als op 24 nov: ’s ochtends\, nog niet ontbeten\, eerst naar de wc\, sokken uit. Daarna een banaan en trainen. Stuur de uitslag naar Yorick.\\n\\nFase 2: 3 sets van 8–12\, en zwaarder. Kies een gewicht waarbij 10 herhalingen pittig zijn (nog 2 over). Haal je 12? Volgende keer zwaarder.\\nCore-finisher: je wilde meer core\, dus sluit je af met pallof press en dead bug + zijplank.\n\nKennismaking:\n• A1 Goblet squat met 1 halter\n• A2 Roemeense deadlift met 2 halters\n• A3 Split squat met 2 halters\n• B1 Hip thrust-machine\n• B5 Leg curl-machine (zittend)\n• B6 Abductor-machine (zittend)\n• A7 Kuitheffen op 1 been op een trede\n• A6 Pallof press aan de kabel\n• B7 Dead bug + zijplank op de mat\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Benen + core met Yorick. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w5-20261219T000000-5@sportplan-eva
+DTSTAMP:20261213T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261219T090000
+DTEND;TZID=Europe/Amsterdam:20261219T100000
+SUMMARY:🧘 Pilates thuis B
+DESCRIPTION:09:00 · nieuwe training, veel core\n\nDeze week de nieuwe thuistraining B: teaser\, zijplank met beenlift\, leg pull front\, saw\, single-leg kick en meer. Veel core\, zoals je vroeg. Elke oefening 3 sets.\n\nPilates C:\n• P1 The Hundred\, benen gestrekt\n• P2 Roll-up met ring\n• P3 Push-up-progressie\n• P4 Criss-cross\n• P5 Bridge met ring\n• P6 Zijlig: benen heffen met ring\n• P7 Double-leg stretch\n• P8 Armenserie met halters\n• P9 Swan\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Pilates thuis B. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w5-20261220T000000-6@sportplan-eva
+DTSTAMP:20261213T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261220T093000
+DTEND;TZID=Europe/Amsterdam:20261220T101500
+SUMMARY:👟 Rustige loop of rust
+DESCRIPTION:09:30 · optioneel 30–40 min · check-in\n\nAlleen als je je fit voelt. Je readiness zakte deze week naar 73–77 en je hoest nog af en toe\, dus twijfel je: rust of wandelen. Loop je wel: echt rustig\, maximaal 40 minuten.\\n’s Avonds de check-in.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Rustige loop of rust. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

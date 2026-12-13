@@ -704,7 +704,7 @@ input,select,textarea{font-size:16px!important}
   <div class="card small">
     <p>In week 0, 4, 8 en 12 meet je wat je <b>kunt</b>: kracht (logboek), push-ups, plank, spagaat in cm, enkeltest, looptempo.</p>
     <h3> InBody bij Trainmore</h3>
-    <p>Di 24 nov (je nulpunt) · de volgende rond eind december (datum volgt) · 7 jan · 4 feb. Altijd op dezelfde manier: ’s ochtends, vóór je ontbijt en vóór de training, eerst naar de wc. Zo kun je de uitslagen eerlijk vergelijken. <b>Je hoofdgetal is spiermassa.</b> Kijk naar de trend. Wil je je gewicht liever niet zien? Laat dan alleen je spiermassa noemen.</p>
+    <p>Di 24 nov (je nulpunt) · vr 18 dec · 4 feb (eindmeting). Altijd op dezelfde manier: ’s ochtends, vóór je ontbijt en vóór de training, eerst naar de wc. Zo kun je de uitslagen eerlijk vergelijken. <b>Je hoofdgetal is spiermassa.</b> Kijk naar de trend. Wil je je gewicht liever niet zien? Laat dan alleen je spiermassa noemen.</p>
   </div>
   <h2>Beloningen</h2>
   <div class="card"><table><tr><th>Mijlpaal</th><th>Beloning</th></tr>
@@ -1005,9 +1005,15 @@ const WEEKS = [
     D("Rust / wandelen","Wandeling mag · check-in","rust","",null,{note:"Je liep deze week al drie keer, dus vandaag rust. Een wandeling is prima. ’s Avonds de check-in, met eventuele extra trainingen via ➕ Extra."})],
   checkin:["Ziek geweest: helemaal beter? Hoe voelde de eerste training erna?","Hoe voelde het interval: te zwaar, goed of te makkelijk?","Bij welke oefeningen haal je al overal 12 herhalingen?","Pilates: les of thuis? Was het zwaar genoeg, en welke oefeningen voelden raar?","Wat wil je in fase 2 anders doen?","Beloning voor fase 1: welke sportlegging wordt het? "],
   food:{t:"Vezels & kleur op je bord",e:"🌈",lesson:["Vezels houden je darmen gezond en je energie stabiel.","Elke kleur groente of fruit geeft andere vitamines. 'Eet de regenboog' is dus echt een ding.","Diepvriesgroente is net zo voedzaam als vers, en sneller."],rec:["regenboog","linzensoep"],try:"Eet deze week 5 verschillende kleuren groente of fruit.",reflect:"Hoe voelde je buik en je energie met meer groente erbij?"}},
- { kicker:"Week 5 · fase 2", title:"Week 5: zwaarder ", intro:"Fase 2: 3 × 8–12 en zwaardere gewichten.", focus:"Durf de stap zwaarder als het logboek het aangeeft.",
-  days:[D("Kracht A","3 × 8–12, RPE 7–8 · kuitheffen op 1 been","kracht","kracht","A"),RUST,D("Hardlopen","35 min + mobiliteit (actief rekken)","loop","loop"),D("Kracht B","3 × 8–12","kracht","kracht","B"),RUST,D("Pilates C","Fase 2","pilates","pilates","C"),D("Hardlopen","45 min · plan rond Kerst","loop","loop")],
-  checkin:["Hoe voelde het zwaardere werk (3 × 8–12)?","Kuitheffen op 1 been: hoe ging dat?","Welke snack werkte het best in je tas?","Kerstweek: wanneer kun je trainen?","Merk je verschil bij de spagaat door actief rekken?"],
+ { kicker:"Week 5 · fase 2", title:"Week 5: samen sterker ", intro:"Start van fase 2: een pilatesles, je sportles met Charel, lopen en benen trainen met Yorick, en extra core.", focus:"Lopen deze week echt op praattempo (Yorick houdt je in de gaten). Vrijdag eerst je InBody-scan, dan benen.",
+  days:[D("Pilates Power (les)","07:30 · les in de studio","pilates","pilates","C",{time:"07:30",note:"Een echte les, top! Kies hieronder <b>🏢 Les</b>. Na de les hoef je niets meer te doen. Vergeet je gripsokken niet als het een reformerles is."}),
+    D("Sportles met Charel","Ochtend · les","kracht","kracht",null,{time:"08:00",note:"Geniet van je les! Wat jullie gedaan hebben kun je bij ➕ Extra of bij ↔ Iets anders invullen, met hoe zwaar het voelde. Dan kan ik er volgende week rekening mee houden."}),
+    D("Hardlopen met Yorick","07:15 · 40 min, praattempo","loop","loop",null,{time:"07:15",note:"<b>Echt praattempo deze keer.</b> Vorige week liep je met Sam 5:00 per km: dat is wedstrijdtempo, geen rustige loop. Rustig lopen bouwt je conditie en je 10 km juist het best op. Yorick bepaalt vandaag het tempo 😉, rond 6:00–6:30 per km. Eerst 2 minuten enkels losmaken."}),
+    D("Rust + hermeting","15 min meten + mobiliteitsroutine","rust","meet",null,{note:"Rustdag na drie dagen op rij.<br><b>Hermeting</b> (zelfde als je startmeting van 25 nov): max. push-ups, plank en zijplank, spagaat in cm en de enkeltest. Schrijf het op, dan zie je wat er in 3 weken veranderd is.<br>Daarna de mobiliteitsroutine: die liet je de laatste weken liggen, en je benen hebben hem nodig voor morgen."}),
+    D("Benen + core met Yorick","07:30 · eerst InBody-scan · 3 × 8–12","kracht","kracht","K",{time:"07:30",only:["A1","A2","A3","B1","B5","B6","A7","A6","B7"],note:"<b>⚠️ Eerst de InBody-scan</b>, net als op 24 nov: ’s ochtends, nog niet ontbeten, eerst naar de wc, sokken uit. Daarna een banaan en trainen. Stuur de uitslag naar Yorick.<br><br><b>Fase 2: 3 sets van 8–12, en zwaarder.</b> Kies een gewicht waarbij 10 herhalingen pittig zijn (nog 2 over). Haal je 12? Volgende keer zwaarder.<br><b>Core-finisher:</b> je wilde meer core, dus sluit je af met pallof press en dead bug + zijplank."}),
+    D("Pilates thuis B","09:00 · nieuwe training, veel core","pilates","pilates","C",{time:"09:00",note:"Deze week de nieuwe <b>thuistraining B</b>: teaser, zijplank met beenlift, leg pull front, saw, single-leg kick en meer. Veel core, zoals je vroeg. Elke oefening 3 sets."}),
+    D("Rustige loop of rust","09:30 · optioneel 30–40 min · check-in","loop","loop",null,{time:"09:30",note:"<b>Alleen als je je fit voelt.</b> Je readiness zakte deze week naar 73–77 en je hoest nog af en toe, dus twijfel je: rust of wandelen. Loop je wel: echt rustig, maximaal 40 minuten.<br>’s Avonds de check-in."})],
+  checkin:["InBody-scan gedaan? (Stuur Yorick een foto.)","Hermeting: hoeveel push-ups, plank- en spagaatwaarden?","Hoe voelde benen trainen met 3 × 8–12?","Pilates thuis B: zwaar genoeg? Welke oefening was het leukst?","Lukte het praattempo bij het lopen met Yorick?","Kerstweek: wanneer kun je trainen?"],
   food:{t:"Slimme snacks",e:"🎒",lesson:["Een snack is een mini-maaltijd: liefst eiwit + iets energierijks.","Een snack in je tas voorkomt dat je een maaltijd overslaat als het druk is.","Eiwitrepen verschillen enorm: kijk naar eiwit en of je hem lekker vindt."],rec:["kwarkcake","bliss"],try:"Maak een snackvoorraad: 3 dingen die altijd in je tas zitten.",reflect:"Op welk moment van de dag krijg je de meeste trek, en wat helpt dan?"}},
  { kicker:"Week 6 · Kerst", title:"Week 6: Kerst ", intro:"Training B schuift naar woensdag. Geniet van de feestdagen!", focus:"Train wat lukt, en geniet zonder schuldgevoel.",
   days:[D("Kracht A","3 × 8–12, RPE 8","kracht","kracht","A"),RUST,D("Kracht B (vervroegd)","3 × 8–12","kracht","kracht","B"),D("Hardlopen","35 min of kerstloopje","loop","loop"),D("Kerst ","Genieten","rust","star"),D("Rust of Pilates C","Als je zin hebt","pilates","pilates","C"),D("Interval 2","5 × 2 min stevig / 2 min rustig","loop","interval")],
@@ -1039,15 +1045,15 @@ const WEEKS = [
   food:{t:"Jouw eigen bord",e:"✍️",lesson:["Je kent nu de bouwstenen: eiwit, koolhydraten, groente en vet.","Met je favorieten maak je eindeloos eigen combinaties.","Eten is geen dieet meer, maar brandstof en plezier."],rec:["eigen","smoothie"],try:"Bedenk je eigen trainingsbord-recept en kook het voor Yorick.",reflect:"Wat is er veranderd in je relatie met eten sinds week 0?"}}
 ];
 /* Elke zondag na de check-in: week vaststellen en PUBLISHED ophogen. Latere weken zijn concept. */
-const PUBLISHED = 4;
+const PUBLISHED = 5;
 /* Na zondag 00:00 zonder update opent de conceptweek vanzelf. Persoonlijke zin per week: MSG[w]. */
-const MSG = {1:"Wat een start: vier keer gelopen, de sportschool leren kennen en zelf een 8 gegeven. Deze week loop je met je moeder en met Noa, zoek je rustig je startgewichten, en dinsdag doe je je InBody-scan.", 2:"Eerlijk ingevuld, en dat is goud waard: zo kunnen we het schema op jou afstemmen. Deze week: kracht eerst, lopen kort en rustig, en goed eten na elke training.", 3:"Wat een week: twee keer kracht, je InBody-scan gedaan en rustig gelopen. Precies zoals het moest. Deze week ga je naar 3 sets en doe je je eerste interval.", 4:"Bijna alles afgevinkt en overal zwaardere gewichten: wat een sterke week. Eerst goed beter worden, dan rond je fase 1 af."};
+const MSG = {1:"Wat een start: vier keer gelopen, de sportschool leren kennen en zelf een 8 gegeven. Deze week loop je met je moeder en met Noa, zoek je rustig je startgewichten, en dinsdag doe je je InBody-scan.", 2:"Eerlijk ingevuld, en dat is goud waard: zo kunnen we het schema op jou afstemmen. Deze week: kracht eerst, lopen kort en rustig, en goed eten na elke training.", 3:"Wat een week: twee keer kracht, je InBody-scan gedaan en rustig gelopen. Precies zoals het moest. Deze week ga je naar 3 sets en doe je je eerste interval.", 4:"Bijna alles afgevinkt en overal zwaardere gewichten: wat een sterke week. Eerst goed beter worden, dan rond je fase 1 af.", 5:"Fase 1 is klaar: hyrox, intervals, pilates en een linzensoep die lekker was. Deze week trainen we samen, en je krijgt extra core."};
 /* Google Sheet van Yorick: url invullen na implementeren van het Apps Script. Leeg = delen staat uit. */
 const SHEET = { url: "https://script.google.com/macros/s/AKfycbzIve18ROmuDNLS6wPdrgnvvVeUuCUuZo9vIJC9z7Rx0tDJv9fjXNS4yvRzvFhwYp3u/exec", key: "eva-TnQ5zOOr_RT47gtL" };
-const ICSWEEKS = [0,1,2,3,4]; /* weken waarvoor week-N.ics online staat */
+const ICSWEEKS = [0,1,2,3,4,5]; /* weken waarvoor week-N.ics online staat */
 function isLocked(w){ return w > PUBLISHED && Date.now() < weekStart(w).getTime(); }
 function isConcept(w){ return w > PUBLISHED && !isLocked(w); }
-const ANCH = {4:" Fase 1 klaar",6:" Kerst",7:" Oud & nieuw",8:" InBody + meting (do 7 jan)",9:" 10 km (zo 17 jan)",12:" InBody + eindmeting (do 4 feb)"};
+const ANCH = {4:" Fase 1 klaar",5:" InBody + meting (vr 18 dec)",6:" Kerst",7:" Oud & nieuw",8:" Meting (do 7 jan)",9:" 10 km (zo 17 jan)",12:" InBody + eindmeting (do 4 feb)"};
 const PHASENAME = w => w===0?"Proefweek":(w<=4?"Fase 1 · techniek leren":(w<=8?"Fase 2 · opbouwen":"Fase 3 · sterker worden"));
 const HABITS = [["steps","10.000+ stappen","Dat doe je al, ga zo door"],["plate","3 maaltijden, niets overgeslagen","Gemist? Kijk bij Eten → Maaltijd vergeten"],["egg","Eiwit bij elk eetmoment","Skyr, kwark, ei, kip, tofu…"],["drop","Fles water mee","Lichtgele plas = goed"]];
 
@@ -2386,10 +2392,14 @@ const DAILY = ["Goedemorgen monkey. Ik ben zo trots op hoe je hieraan begonnen b
 /* Eigen zinnen van Yorick per datum gaan voor: */
 /* Ochtendtip voor een specifieke datum (gaat voor de standaardtip) */
 const TIP_OVERRIDE = {
+  "2026-12-18": "Vandaag eerst de InBody-scan, dus nog even niet ontbijten. Banaan in je tas: die eet je direct na de scan, minstens 20 minuten voor je gaat trainen.",
   "2026-11-24": "Vandaag eerst de InBody-scan, dus nog even niet ontbijten. Neem een banaan mee in je tas: die eet je direct na de scan, minstens 20 minuten voor je gaat trainen.",
   "2026-11-17": "Vandaag eerst de InBody-scan, dus nog even niet ontbijten. Neem een banaan mee in je tas: die eet je direct na de scan, minstens 20 minuten voor je gaat trainen."
 };
 const DAILY_OVERRIDE = {
+  "2026-12-14": "Fase 2 begint met een echte pilatesles. Geniet ervan!",
+  "2026-12-16": "Lopen met Yorick vandaag. Hij mag het tempo bepalen: praattempo, ook als je meer kunt.",
+  "2026-12-18": "InBody-dag! Eerst scannen, dan eten en dan samen benen trainen.",
   "2026-12-07": "Nieuwe week! Een easy loopje om in te komen: 30 minuten op praattempo. Voel je je nog ziek? Dan rust, dat is ook trainen.",
   "2026-12-08": "Kracht A vandaag, als het lukt. De goblet squat mag op 16 kg. Lukt het niet? Dan schuift hij naar donderdag.",
   "2026-12-11": "Vroeg op voor je interval! Stevig, niet sprinten, en neem verlichting mee in het donker.",
@@ -2437,7 +2447,7 @@ window.addEventListener("hashchange",()=>show(location.hash.replace("#","")));
 </script>
 <script>if("serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 /* Staat de app nog open van eerder? Bij terugkomen even kijken of er een nieuwe versie is, en dan verversen (niet tijdens een training). */
-const APPV = "49"; let lastCheck = Date.now();
+const APPV = "50"; let lastCheck = Date.now();
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState!=="visible" || location.protocol!=="https:" || Date.now()-lastCheck < 60000) return; lastCheck = Date.now();
   fetch("./?v="+Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const APPV = "(\d+)"/); if(m && m[1]!==APPV && !document.getElementById("modal").classList.contains("on")) location.reload(); }).catch(()=>{}); });</script>
 <div id="mvov" class="mvov"></div>
