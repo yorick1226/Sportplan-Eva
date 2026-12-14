@@ -1,18 +1,14 @@
-// Maakt week-N.ics uit de WEEKS-data in index.html. Gebruik: node tools/make_week_ics.js N [uitmap]
+// Maakt week-N.ics uit data/weeks.js (en data/exercises.js). Gebruik: node tools/make_week_ics.js N [uitmap]
 // Zonder uitmap komt het bestand in de hoofdmap van de repo (waar de app het ophaalt).
 const fs = require("fs"), vm = require("vm");
 const N = +process.argv[2];
 const OUT = process.argv[3] || (__dirname + "/..");
 const ROOT = __dirname + "/..";
-const html = fs.readFileSync(ROOT + "/index.html", "utf8");
-/* Alle scripts van de app in laadvolgorde: inline of als los bestand (<script src="js/...">) */
-const js = [...html.matchAll(/<script(?:\s+src="([^"]+)")?>([\s\S]*?)<\/script>/g)]
-  .map(m => m[1] ? fs.readFileSync(ROOT + "/" + m[1].replace(/\?.*$/, ""), "utf8") : m[2]).join("\n");
-const grab = (start, end) => { const a = js.indexOf(start), b = js.indexOf(end, a); return js.slice(a, b); };
+/* De app-data als gewone scripts in een eigen context: oefeningen en weken, verder niets van de app nodig. */
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(grab("const EX = {", "/* ======================= RECEPTEN") + grab("const START", "const HABITS") +
-  "\nthis.EX=EX;this.SESS=SESS;this.SESSNAME=SESSNAME;this.WEEKS=WEEKS;this.weekStart=weekStart;this.PH=PH;", ctx);
+for (const f of ["data/exercises.js", "data/weeks.js"]) vm.runInContext(fs.readFileSync(ROOT + "/" + f, "utf8"), ctx, { filename: f });
+vm.runInContext("this.EX=EX;this.SESS=SESS;this.SESSNAME=SESSNAME;this.WEEKS=WEEKS;this.weekStart=weekStart;this.PH=PH;", ctx);
 const { EX, SESS, SESSNAME, WEEKS, weekStart, PH } = ctx;
 const wk = WEEKS[N], st = weekStart(N), off = wk.startOffset || 0;
 const DUR = { kracht: 60, loop: 45, pilates: 60, tennis: 90 };
