@@ -107,3 +107,27 @@ test("back-upcode herstellen voegt gegevens samen", async ({ page }) => {
   await page.locator("#restoreBtn").click();
   await expect(page.locator("#toast")).toContainText("klopt niet");
 });
+
+test("sync naar de Sheet (live host nagebootst): training, sets en extra komen in de verzending", async ({ page, context }) => {
+  context._sheetAllow = true; // onderschept: er gaat niets echt naar buiten
+  await openApp(page, { date: krachtDay.iso });
+  await page.evaluate(() => { shareOn = () => true; });
+  await page.locator("#todayDay [data-log]").click();
+  const lx = page.locator("#mBody .lx").first();
+  await lx.locator('input[data-s="0"][data-f="kg"]').fill("15");
+  await lx.locator('input[data-s="0"][data-f="r"]').fill("10");
+  await lx.locator('.sok[data-s="0"]').click();
+  await page.locator("#tStop").click(); // de rusttimer ligt over de dock-knop
+  await page.locator("#mDockDone").click();
+  await page.evaluate(() => { const k = iso(new Date()); S.extra = { [k]: [{ t: "wandel", min: "30" }] }; syncExtra(k, W); });
+  await page.clock.fastForward(2000);
+  await expect.poll(() => context._sheetHits.length).toBeGreaterThan(0);
+  const rows = context._sheetBodies.map(b => JSON.parse(b)).flatMap(b => { expect(b.key).toBeTruthy(); return b.rows; });
+  const tabs = new Set(rows.map(r => r.tab));
+  expect(tabs.has("Sets")).toBe(true);
+  expect(tabs.has("Trainingen")).toBe(true);
+  expect(rows.some(r => r.tab === "Sets" && r.values.includes("15"))).toBe(true);
+  expect(rows.some(r => r.tab === "Trainingen" && String(r.values[2]).startsWith("Extra: Wandelen"))).toBe(true);
+  await expect.poll(async () => ((await stored(page)).outbox || []).length).toBe(0);
+  expect((await stored(page)).lastSync).toBeTruthy();
+});

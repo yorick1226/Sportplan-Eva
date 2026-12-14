@@ -46,7 +46,12 @@ async function blockExternal(ctx) {
   ctx._sheetHits = ctx._sheetHits || [];
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => {
     const url = route.request().url();
-    if (/script\.google(usercontent)?\.com/.test(url)) ctx._sheetHits.push(url);
+    if (/script\.google(usercontent)?\.com/.test(url)) {
+      ctx._sheetHits.push(url);
+      ctx._sheetBodies = ctx._sheetBodies || [];
+      ctx._sheetBodies.push(route.request().postData() || "");
+      if (ctx._sheetAllow) return route.fulfill({ status: 200, body: "ok" });
+    }
     if (/fonts\.(googleapis|gstatic)\.com/.test(url)) return route.fulfill({ status: 200, contentType: "text/css", body: "" });
     return route.abort();
   });
