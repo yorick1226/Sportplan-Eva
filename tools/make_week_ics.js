@@ -3,8 +3,11 @@
 const fs = require("fs"), vm = require("vm");
 const N = +process.argv[2];
 const OUT = process.argv[3] || (__dirname + "/..");
-const html = fs.readFileSync(__dirname + "/../index.html", "utf8");
-const js = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const ROOT = __dirname + "/..";
+const html = fs.readFileSync(ROOT + "/index.html", "utf8");
+/* Alle scripts van de app in laadvolgorde: inline of als los bestand (<script src="js/...">) */
+const js = [...html.matchAll(/<script(?:\s+src="([^"]+)")?>([\s\S]*?)<\/script>/g)]
+  .map(m => m[1] ? fs.readFileSync(ROOT + "/" + m[1].replace(/\?.*$/, ""), "utf8") : m[2]).join("\n");
 const grab = (start, end) => { const a = js.indexOf(start), b = js.indexOf(end, a); return js.slice(a, b); };
 const ctx = {};
 vm.createContext(ctx);

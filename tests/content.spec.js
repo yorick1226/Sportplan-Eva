@@ -64,9 +64,10 @@ test("geen oefeningcode verdwenen ten opzichte van de live versie", async ({ pag
   // Logs hangen aan de oefeningcode: een code mag nooit verdwijnen.
   let ref = "origin/main";
   try { execSync(`git rev-parse --verify --quiet ${ref}`, { cwd: ROOT, stdio: "ignore" }); } catch (e) { ref = "HEAD"; }
-  const oldHtml = execSync(`git show ${ref}:index.html`, { cwd: ROOT, maxBuffer: 1 << 26 }).toString();
-  // Oude codes uit de oude EX-definitie (één regel per oefening: "  A1:{n:")
-  const oldBlock = oldHtml.slice(oldHtml.indexOf("const EX = {"), oldHtml.indexOf("const SESS"));
+  // EX staat in data/exercises.js, of (oude versies) in index.html. Eén regel per oefening: "  A1:{n:"
+  const show = f => { try { return execSync(`git show ${ref}:${f}`, { cwd: ROOT, maxBuffer: 1 << 26, stdio: ["ignore", "pipe", "ignore"] }).toString(); } catch (e) { return ""; } };
+  const oldSrc = show("data/exercises.js") || show("index.html");
+  const oldBlock = oldSrc.slice(oldSrc.indexOf("const EX = {"), oldSrc.indexOf("const SESS"));
   const oldCodes = [...oldBlock.matchAll(/^\s+([A-Z]\d+[a-z]?):\{n:/gm)].map(m => m[1]);
   expect(oldCodes.length).toBeGreaterThan(20);
   await openApp(page, { date: day.iso });
@@ -100,11 +101,13 @@ test("offline-cache: alle bestanden in sw.js bestaan, en APPV hoort bij de cache
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const local = [...html.matchAll(/<(?:script[^>]+src|link[^>]+href)="([^"]+)"/g)].map(m => m[1])
     .filter(u => !/^https?:/.test(u) && /\.(js|css)$/.test(u));
-  for (const u of local) expect(core, `${u} staat in CORE van sw.js`).toContain("./" + u.replace(/^\.\//, ""));
+  for (const u of local) expect(core, `${u} staat in CORE van sw.js`).toContain("./" + u.replace(/^\.\//, "").replace(/\?.*$/, ""));
   const cache = sw.match(/eva-sportplan-v(\d+)/)[1];
   const appv = html.match(/const APPV = "(\d+)"/);
   expect(appv, "APPV staat in index.html (de updatecheck leest hem daar)").not.toBeNull();
   expect(appv[1]).toBe(cache);
+  // Losse bestanden hebben ?v=APPV, zodat een update nooit een oude kopie uit de browsercache mengt met nieuwe code
+  for (const u of local) expect(u, `${u} heeft ?v=${appv[1]}`).toMatch(new RegExp(`\\?v=${appv[1]}$`));
   // En de pagina laadt elk lokaal bestand zonder 404
   const bad = [];
   page.on("response", r => { if (r.url().startsWith("http://127.0.0.1") && r.status() >= 400) bad.push(r.status() + " " + r.url()); });
