@@ -294,16 +294,11 @@
 <script src="data/exercises.js?v=50"></script>
 <script src="data/recipes.js?v=50"></script>
 <script src="data/weeks.js?v=50"></script>
+<script src="js/state.js?v=50"></script>
 <script>
 /* Google Sheet van Yorick: url invullen na implementeren van het Apps Script. Leeg = delen staat uit. */
 const SHEET = { url: "https://script.google.com/macros/s/AKfycbzIve18ROmuDNLS6wPdrgnvvVeUuCUuZo9vIJC9z7Rx0tDJv9fjXNS4yvRzvFhwYp3u/exec", key: "eva-TnQ5zOOr_RT47gtL" };
 
-/* ======================= STATE ======================= */
-const KEY = "eva-app-v2";
-let S = {};
-try { S = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ S = {}; }
-S.days = S.days || {}; S.habits = S.habits || {}; S.daily = S.daily || {}; S.logs = S.logs || {}; S.rate = S.rate || {}; S.ci = S.ci || {}; S.food = S.food || {};
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 /* Alleen versturen vanaf de echte app (GitHub Pages), nooit vanuit een test- of lokale kopie */
 const LIVE_HOST = /(^|\.)github\.io$/.test(location.hostname);
 function shareOn(){ return LIVE_HOST && !!SHEET.url && S.share !== false; }
@@ -326,13 +321,7 @@ function syncDay(key, name, w){ enqueue("Trainingen", key, [key, w, name, S.days
 function syncBackup(){ clearTimeout(syncBackup._t); syncBackup._t=setTimeout(()=>enqueue("Backup","laatste",[JSON.stringify({days:S.days,logs:S.logs,runs:S.runs||{},flags:S.flags||{},mset:S.mset||{},newpr:S.newpr||{},srpe:S.srpe||{}, swap:S.swap||{}, extra:S.extra||{}, rt:S.rt||{}, rtAdj:S.rtAdj||{}, meas:S.meas||{}})]), 8000); }
 window.addEventListener("online", ()=>flush());
 
-let W = curWeek();
-const TODAY = iso(new Date());
 
-function dayDates(w){
-  const st = weekStart(w), wk = WEEKS[w], off = wk.startOffset || 0;
-  return wk.days.map((_,i)=> new Date(st.getTime() + (i+off)*DAYMS));
-}
 
 /* ======================= WEEK TAB ======================= */
 function renderWeekSel(elId, onPick){
