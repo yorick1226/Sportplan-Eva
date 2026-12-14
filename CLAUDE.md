@@ -20,7 +20,7 @@ Een PWA (app op het beginscherm) met een 12-weeks sport-, voedings- en leefstijl
 - `sw.js`: service worker, eerst netwerk, cache `eva-sportplan-vNN`.
 - `tools/make_week_ics.js N`: maakt `week-N.ics` (agenda) uit `WEEKS[N]`.
 - `tools/sheet-script.gs`: Google Apps Script dat data in Yoricks Google Sheet zet (POST, no-cors).
-- `tests_regress.py OUD NIEUW`: controleert dat opgeslagen data van de vorige versie blijft werken.
+- `tests/`: Playwright-testsuite (Node). Eén keer `npm install`, daarna `npm test` (± 20 sec). `tests/regress.spec.js` laadt de live versie (`origin/main`, of `REGRESS_REF=<ref>`) uit git, vult daar data in en controleert dat de nieuwe versie die data nog toont.
 
 ### Belangrijke constanten en structuren
 - `KEY = "eva-app-v2"`: localStorage-sleutel. Nooit hernoemen of leegmaken. Staat `S` wordt hierin bewaard (`save()`).
@@ -42,12 +42,10 @@ Een PWA (app op het beginscherm) met een 12-weeks sport-, voedings- en leefstijl
 1. Lees `ONDERHOUD.md` en `ROADMAP.md`.
 2. Kleine, losse commits. Nooit forceren of geschiedenis herschrijven op `main`.
 3. Voor elke push:
-   - syntaxcheck: haal het script uit `index.html` en draai `node --check`;
-   - `python3 tests_regress.py vorige.html index.html` moet `REGRESSIE OK` geven;
-   - draai de Playwright-tests (zie hieronder) op 390 × 844 (telefoon);
-   - `APPV` en `sw.js` ophogen.
+   - `npm test` moet helemaal groen zijn. Dat dekt: syntax en JS-fouten op elk tabblad (390 × 844), logger, routines, toch-iets-anders en extra training, export, regressie met de live versie, inhoudsregels (geen 'dik', kcal of walnoot), het agendabestand van de vrijgegeven week en de offline-cache;
+   - `APPV` en `sw.js` ophogen (de test controleert dat ze gelijk zijn).
 4. Test via een lokale server (`python3 -m http.server 8765`), niet via `file://`: dan blijft localStorage bewaard bij herladen.
-5. Tests met een vaste datum: `page.clock.install(time=datetime(...))`. Zet in de test `opened` voor alle weken, anders blokkeert het openingsscherm van de week de klikken.
+5. Tests met een vaste datum: `openApp(page, {date})` uit `tests/helpers.js` zet de klok vast en zaait een staat met `opened` voor alle weken (anders blokkeert het openingsscherm de klikken). Zoek dagen met `findDay(browser, d => ...)`, nooit met vaste datums.
 6. Bij een wijziging die Eva ziet: vertel Yorick wat er veranderd is, in gewone taal.
 
 ## Bekende valkuilen

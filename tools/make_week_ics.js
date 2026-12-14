@@ -1,6 +1,8 @@
-// Maakt week-N.ics uit de WEEKS-data in index.html. Gebruik: node tools/make_week_ics.js N
+// Maakt week-N.ics uit de WEEKS-data in index.html. Gebruik: node tools/make_week_ics.js N [uitmap]
+// Zonder uitmap komt het bestand in de hoofdmap van de repo (waar de app het ophaalt).
 const fs = require("fs"), vm = require("vm");
 const N = +process.argv[2];
+const OUT = process.argv[3] || (__dirname + "/..");
 const html = fs.readFileSync(__dirname + "/../index.html", "utf8");
 const js = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const grab = (start, end) => { const a = js.indexOf(start), b = js.indexOf(end, a); return js.slice(a, b); };
@@ -64,5 +66,5 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE`;
 const out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Eva Sportplan//NL", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", TZ, ...ev, "END:VCALENDAR", ""].join("\r\n");
-fs.writeFileSync(__dirname + `/../week-${N}.ics`, out.replace(/\r?\n/g, "\r\n"));
+fs.writeFileSync(OUT + `/week-${N}.ics`, out.replace(/\r?\n/g, "\r\n"));
 console.log(`week-${N}.ics: ${ev.length} trainingen`);

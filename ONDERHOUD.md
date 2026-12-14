@@ -18,6 +18,5 @@ Eva's gegevens (vinkjes, logs, records, check-in, beoordelingen) staan in `local
 - Agenda per week: tijden in `opts.time` (bv. "07:30") op basis van de beschikbaarheid uit de check-in, dan `node tools/make_week_ics.js N` en N toevoegen aan `ICSWEEKS`.
 
 ## Controle voor elke push
-1. Laad de nieuwe versie met een opgeslagen staat van de vorige versie en controleer dat vinkjes, logboek, records en check-in-antwoorden nog zichtbaar zijn.
-2. Syntaxcheck van het script.
-3. Telefoon-screenshot van Week, Training, Eten en Gids.
+1. `npm test` (eenmalig eerst `npm install`). Dit controleert onder meer dat een opgeslagen staat van de live versie in de nieuwe versie zichtbaar blijft (vinkjes, logboek, records, check-in-antwoorden), dat er geen JS-fouten zijn en dat de export compleet is.
+2. Telefoon-screenshot van Week, Training, Eten en Gids als er iets zichtbaars verandert.
