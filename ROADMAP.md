@@ -11,7 +11,7 @@ Werk de stappen in volgorde af. Per stap: één branch of een paar kleine commit
 
 ## Stap 0: fundament (verplicht vóór de rest)
 
-### 0.1 Testsuite in de repo
+### 0.1 Testsuite in de repo ✅ (dec 2026: `npm test`, ± 35 tests, ± 20 sec)
 Map `tests/` met Playwright (Python of Node, kies één), te draaien met één commando (`npm test` of `python3 -m pytest tests`).
 
 Wat de tests moeten afdekken:
@@ -25,11 +25,11 @@ Wat de tests moeten afdekken:
 
 Klaar als: één commando draait alles in minder dan 2 minuten en faalt bij een fout.
 
-### 0.2 Opsplitsen zonder build-stap
+### 0.2 Opsplitsen zonder build-stap ✅ (dec 2026; gewone scripts in plaats van ES-modules, zie CLAUDE.md)
 GitHub Pages kan ES-modules direct laden: geen bundler nodig.
 
 ```
-index.html            alleen de HTML-structuur + <script type="module" src="js/main.js">
+index.html            alleen de HTML-structuur + de scripttags (gewone scripts, vaste volgorde)
 css/app.css
 js/main.js            opstarten, tabs
 js/state.js           S, save(), KEY (ongewijzigd!), migraties
@@ -38,6 +38,8 @@ data/exercises.js     EX, SESS, NEED, MW, CUE
 data/weeks.js         WEEKS, PUBLISHED, MSG, ICSWEEKS, DAILY_OVERRIDE, TIP_OVERRIDE
 data/recipes.js
 ```
+
+**Gedaan als gewone scripts, niet als ES-modules.** Reden: de code deelt veranderlijke globale variabelen (`W` wordt vanuit drie plekken opnieuw gezet, ook `S`, `RTS`, `LOGCTX`), heeft veel kringverwijzingen (week ↔ logger ↔ routines) en de tests en de regressietest gebruiken `S` en `save()` direct. Met modules had dat een herschrijving gevraagd, met kans op gedragsfouten. Nu is de splitsing puur knippen en plakken: de app is aantoonbaar gelijk (screenshots en agendabestanden identiek). Omzetten naar modules kan later per bestand, als daar een concrete reden voor is.
 
 Aandachtspunten:
 - `sw.js`: alle nieuwe bestanden in `CORE`, anders werkt de app offline niet meer.

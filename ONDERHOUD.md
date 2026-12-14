@@ -1,6 +1,6 @@
 # Onderhoud Eva's sportplan: regels bij elke update
 
-Eva's gegevens (vinkjes, logs, records, check-in, beoordelingen) staan in `localStorage` op haar telefoon. Een update vervangt alleen `index.html`. Deze regels zorgen dat haar gegevens blijven werken.
+Eva's gegevens (vinkjes, logs, records, check-in, beoordelingen) staan in `localStorage` op haar telefoon. Een update vervangt de bestanden van de app (`index.html`, `css/`, `js/`, `data/`). Deze regels zorgen dat haar gegevens blijven werken.
 
 ## Nooit doen
 - De opslagsleutel `eva-app-v2` hernoemen of leegmaken.
@@ -11,10 +11,10 @@ Eva's gegevens (vinkjes, logs, records, check-in, beoordelingen) staan in `local
 ## Veilig
 - Dagen binnen een week verschuiven: vinkjes hangen aan de datum.
 - Nieuwe velden toevoegen, met een standaardwaarde als ze ontbreken.
-- Nieuwe week vrijgeven: `PUBLISHED` ophogen, `WEEKS[n]` invullen, persoonlijke zin in `MSG[n]`.
-- Bij een nieuwe versie het cachenummer in `sw.js` ophogen.
-- Dagbericht: eigen zin van Yorick voor een datum in `DAILY_OVERRIDE` (bv. `"2026-11-16": "..."`). Nooit over uiterlijk.
-- Complimenten: eigen zin voor een speciale datum in `LOVE_DATES` (bv. `"2027-01-03": "..."`); verschijnt als dagbericht en als scherm.
+- Nieuwe week vrijgeven (alles in `data/weeks.js`): `PUBLISHED` ophogen, `WEEKS[n]` invullen, persoonlijke zin in `MSG[n]`.
+- Bij een nieuwe versie: `node tools/bump_version.js` (APPV, `?v=` en het cachenummer in `sw.js`).
+- Dagbericht: eigen zin van Yorick voor een datum in `DAILY_OVERRIDE` (`data/weeks.js`) (bv. `"2026-11-16": "..."`). Nooit over uiterlijk.
+- Complimenten: eigen zin voor een speciale datum in `LOVE_DATES` (`data/weeks.js`) (bv. `"2027-01-03": "..."`); verschijnt als dagbericht en als scherm.
 - Agenda per week: tijden in `opts.time` (bv. "07:30") op basis van de beschikbaarheid uit de check-in, dan `node tools/make_week_ics.js N` en N toevoegen aan `ICSWEEKS`.
 
 ## Controle voor elke push
