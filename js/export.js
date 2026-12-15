@@ -14,7 +14,6 @@ function buildExport(){
   t += `\n☀️ GEVOEL / OURA\n`; let anyD=false;
   dates.forEach(d=>{ const s=S.daily[iso(d)]; if(s && (s.feel!==undefined || s.ready)){ anyD=true; t += `${fmt(d)}: ${s.feel!==undefined?FEELS[s.feel][1]:''}${s.ready?' · readiness '+s.ready:''}\n`; } });
   if(!anyD) t += "(niet ingevuld)\n";
-  t += `\n✅ GEWOONTES\n`; HABITS.forEach((h,hi)=>{ const n = dates.filter(d=>S.habits["h"+hi+"-"+iso(d)]).length; t += `${h[1]}: ${n}/${dates.length}\n`; });
   t += `\n🥗 ETEN · ${wk.food.t}\n`;
   wk.food.rec.forEach(id=>{ const r=S.rate[id]; t += `${R[id][0]}: ${r&&r.v!==undefined?RATES[r.v][1]:'nog niet geprobeerd'}${r&&r.n?' – '+r.n:''}\n`; });
   t += `Proefopdracht: ${S.food["try-"+W]?'gedaan ✅':'nog niet'}\n`;

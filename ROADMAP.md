@@ -66,10 +66,11 @@ Nieuw tabblad of bovenaan Training. Alles uit data die er al is:
 
 Klaar als: met de echte data van Eva (export of testdata) laten alle grafieken iets zinnigs zien, ook als er weinig data is.
 
-### 1.2 Weektab vernieuwen
-- **Bovenaan een weekring:** x van 7 gedaan, in de kleuren per type (kracht, loop, pilates, rust).
-- **"Vandaag" als grote kaart** met één duidelijke actieknop: Start training, Start loop of Start routine.
-- **Aftellen naar de 10 km** (17 jan) met de fase waarin ze zit.
+### 1.2 Weektab vernieuwen ✅ (dec 2026)
+- Weekbalk bovenaan (één blokje per training, één kleur zodat het ook zonder kleurzien leesbaar is), ‹ › om van week te wisselen, aftellen naar de 10 km. De kralenketting staat alleen nog op Eten.
+- "Vandaag" als grote kaart met één actieknop; "↔ Iets anders" en "＋ Extra" als kleine knoppen eronder; warming-up, oefeningen en cooling-down daaronder ingeklapt.
+- Week als compacte lijst: dag, icoon, naam, tijd, vinkje. Tik om te openen.
+- Gevoel en Oura op één regel, alleen op trainingsdagen. Herstelvenster compacter.
 
 ### 1.3 Mijlpalen
 Kleine feestjes met de bestaande confetti: eerste keer 3 sets, nieuw record, 4 weken op rij, eerste 10 km, alle metingen gedaan. Opslaan in een nieuw veld `S.badges`.
@@ -92,8 +93,8 @@ Kleine feestjes met de bestaande confetti: eerste keer 3 sets, nieuw record, 4 w
 - Invoerscherm voor een InBody-uitslag: datum en spiermassa (verplicht). Vetpercentage en gewicht optioneel en standaard verborgen.
 - De hermeting (push-ups, plank, zijplank, spagaat, enkeltest) als formulier met vergelijking ten opzichte van de startmeting.
 
-### 2.4 Gewoontes opnieuw ontwerpen
-Staan al weken op 0/7: de huidige vorm werkt niet. Voorstel: één gewoonte per week, met één tik op de vandaag-kaart. Of helemaal weg. **Beslissing van Yorick nodig.**
+### 2.4 Gewoontes ✅ weg (dec 2026)
+Beslissing van Yorick: weg. De knoppen, het weekoverzicht en de sectie in de export zijn eruit. `S.habits` blijft bewaard (nooit velden weghalen).
 
 ### 2.5 Dashboard voor Yorick (later)
 - Apps Script krijgt een `doGet` die de Sheet als JSON teruggeeft.

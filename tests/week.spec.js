@@ -1,4 +1,4 @@
-// Weektab: afvinken, gewoontes, gevoel, check-in, "toch iets anders gedaan", extra training en loopjes.
+// Weektab: afvinken, gevoel, check-in, "toch iets anders gedaan", extra training en loopjes.
 const { test, expect, findDay, openApp, stored, dismissOverlays } = require("./helpers");
 
 let loopDay, pilDay;
@@ -9,12 +9,11 @@ test.beforeAll(async ({ browser }) => {
 
 const today = page => page.locator("#todayDay .day");
 
-test("dag afvinken, gewoontes, gevoel en readiness blijven bewaard", async ({ page }) => {
+test("dag afvinken, gevoel en readiness blijven bewaard; gewoontes zijn weg", async ({ page }) => {
   await openApp(page, { date: loopDay.iso });
   await today(page).locator(".check").click();
   await dismissOverlays(page);
-  await page.locator('#habits [data-hk^="h0-"]').click();
-  await page.locator('#habits [data-hk^="h3-"]').click();
+  await expect(page.locator("#habits, #habWeek, [data-hk]")).toHaveCount(0);
   await page.locator('#feel button[data-f="2"]').click();
   await page.locator("#ready").fill("81");
   await page.locator("#ready").dispatchEvent("change");
@@ -23,11 +22,9 @@ test("dag afvinken, gewoontes, gevoel en readiness blijven bewaard", async ({ pa
   await dismissOverlays(page);
   const s = await stored(page);
   expect(s.days[loopDay.iso]).toBe(true);
-  expect(s.habits["h0-" + loopDay.iso]).toBe(true);
-  expect(s.habits["h3-" + loopDay.iso]).toBe(true);
   expect(s.daily[loopDay.iso]).toEqual({ feel: 2, ready: 81 });
   await expect(today(page).locator(".check")).toHaveClass(/\bon\b/);
-  await expect(page.locator('#habits [data-hk^="h0-"]')).toHaveClass(/\bon\b/);
+  await expect(page.locator("#wbar i.on")).not.toHaveCount(0);
   await expect(page.locator('#feel button[data-f="2"]')).toHaveClass(/\bon\b/);
   await expect(page.locator("#ready")).toHaveValue("81");
 });

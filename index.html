@@ -22,29 +22,21 @@
 <!-- ================= WEEK ================= -->
 <section class="tab on" id="tab-week">
   <header class="whead">
-    <div class="kicker" id="kicker"></div>
-    <div class="whead-row">
-      <h1 id="wtitle"></h1>
-      <div class="whead-prog"><svg class="ring" viewBox="0 0 64 64"><circle class="bgc" cx="32" cy="32" r="26"/><circle class="fg" id="ringfg" cx="32" cy="32" r="26" transform="rotate(-90 32 32)"/></svg><span><b id="progN">0</b>/<span id="progT">0</span></span></div>
-    </div>
-    <p id="intro" class="intro"></p>
-    <div class="whead-meta"><span id="progMsg"></span><span id="countdown"></span></div>
+    <div class="wnav"><button class="wnb" id="wPrev" aria-label="Vorige week">‹</button><div class="kicker" id="kicker"></div><button class="wnb" id="wNext" aria-label="Volgende week">›</button></div>
+    <h1 id="wtitle"></h1>
+    <div id="wbarBox"><div class="wbar" id="wbar" role="img"></div>
+    <div class="wbar-t"><span id="progTxt"></span><span id="countdown"></span></div></div>
   </header>
-  <div id="fuelBox"></div>
-  <div id="nudge"></div>
-  <div class="rosary" id="rosary"></div>
-  <div class="when" data-when="w1"><button class="whenx" aria-label="Verbergen">✕</button><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg> <b>Elke dag:</b> hier kijken en afvinken. <b>Trainingsdag:</b> Start &amp; log. <b>Zondag:</b> check-in invullen en naar Yorick sturen.</div>
 
-  <h2>Vandaag</h2>
+  <div id="todayDay"></div>
+  <div id="dayDone"></div>
   <div class="todayfeel" id="todayCard">
-    <div class="tf-label">Hoe voel je je?</div>
-    <div class="feel" id="feel"></div>
-    <div class="tf-oura"><span class="small muted" style="flex:1">Oura-readiness (optioneel)</span><input type="number" inputmode="numeric" id="ready" placeholder="bv. 78" style="width:100px;text-align:center"></div>
+    <div class="feelrow"><div class="feel" id="feel"></div><input type="number" inputmode="numeric" id="ready" placeholder="Oura" aria-label="Oura-readiness (optioneel)"></div>
     <div id="lightBox"></div>
   </div>
-  <div class="todayhab"><div class="tf-label">Elke dag</div><div class="habits" id="habits"></div></div>
-  <div id="dayDone"></div>
-  <div id="todayDay"></div>
+  <div id="fuelBox"></div>
+  <div id="nudge"></div>
+  <div class="when" data-when="w1"><button class="whenx" aria-label="Verbergen">✕</button><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg> <b>Elke dag:</b> hier kijken en afvinken. <b>Trainingsdag:</b> Start &amp; log. <b>Zondag:</b> check-in invullen en naar Yorick sturen.</div>
 
   <div id="weekLocked"></div>
   <div id="weekOpen">
@@ -52,8 +44,6 @@
   <p class="focusline"><span>Focus</span><span id="focus"></span></p>
   <div id="days"></div>
   <div id="calBtn"></div>
-  <h2 id="habWeekH">Elke dag</h2>
-  <div class="habits" id="habWeek"></div>
   <details id="ciDet"><summary><span class="s-main">Check-in zondag<span class="s-sub" id="ciSub">Vul je in op zaterdag of zondag</span></span></summary><div class="dbody"><div class="small muted">Op basis hiervan maken we samen je volgende week: hoe vaak, welke dagen en hoe zwaar.</div><div id="core"></div><div id="checkin"></div>
     <button class="btn go" id="share"> Stuur mijn week naar Yorick</button>
     <div class="small muted" style="margin-top:6px;text-align:center">Kopieert je trainingen, logboek, eetfeedback en antwoorden. Plak het daarna in WhatsApp.</div>

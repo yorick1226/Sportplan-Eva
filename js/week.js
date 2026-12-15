@@ -1,4 +1,4 @@
-/* Eva's sportplan · WEEK-tab: de dagkaarten, vandaag, gewoontes, gevoel en Oura, kralenketting, check-in,
+/* Eva's sportplan · WEEK-tab: vandaag bovenaan, compacte weeklijst, weekbalk met ‹ ›, gevoel en Oura, check-in,
    'toch iets anders gedaan' (S.swap) en extra training (S.extra). */
 /* ======================= WEEK TAB ======================= */
 function renderWeekSel(elId, onPick){
@@ -22,28 +22,19 @@ function lockedHtml(w, what){
    <p class="small muted">Zondag ${sun.getDate()} ${MAAND[sun.getMonth()]} kijken we samen hoe je week ging en wanneer je kunt. Daarna verschijnt hier je week, op jouw maat.</p>
    <div class="tip" style="text-align:left"><b>Richting:</b> ${PHASENAME(w)}${ANCH[w]?`<br><b>Staat al vast:</b> ${ANCH[w]}`:""}</div></div>`;
 }
-/* Alles van vandaag gedaan? (training/activiteit van vandaag + de 4 dagelijkse gewoontes) */
+/* Training van vandaag gedaan? (de gewoontes zijn weg sinds dec 2026; S.habits blijft bewaard) */
 function dayStatus(){
   const cw = curWeek(), ti = (cw>=0 && WEEKS[cw]) ? dayDates(cw).findIndex(d=>iso(d)===TODAY) : -1;
-  if(ti<0) return null;
-  const hasAct = !isLocked(cw) && !!WEEKS[cw].days[ti], act = hasAct ? !!S.days[TODAY] : true;
-  const hab = HABITS.map((hb,hi)=>!!S.habits["h"+hi+"-"+TODAY]);
-  return {act, hasAct, hab, all: act && hab.every(Boolean), n:(hasAct?1:0)+HABITS.length, done:(hasAct&&act?1:0)+hab.filter(Boolean).length};
+  if(ti<0 || isLocked(cw) || !WEEKS[cw].days[ti]) return null;
+  return {act: !!S.days[TODAY], rust: WEEKS[cw].days[ti].type==="rust"};
 }
 function renderDayDone(user){
   const el=$("dayDone"); if(!el) return; const st=dayStatus();
-  if(!st){ el.innerHTML=""; el.className=""; return; }
-  if(!st.all){ const names=["stappen","maaltijden","eiwit","water"], todo=[...(st.hasAct&&!st.act?["training"]:[]), ...st.hab.map((v,i)=>v?null:names[i]).filter(Boolean)];
-    el.className="daytodo"; el.innerHTML = st.done===0 ? "" : `<span class="dt-n">${st.done}/${st.n}</span> Nog te doen: ${todo.join(" · ")}`; if(!el.innerHTML) el.className=""; return; }
+  if(!st || !st.act){ el.innerHTML=""; el.className=""; return; }
   el.className="daydone";
-  el.innerHTML=`<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="17" r="15"/><path d="M10.5 17.5l4.5 4.5 8.5-9.5"/></svg><div><b>Alles van vandaag is gedaan</b><span>${st.hasAct?"Training én je vier dagelijkse dingen":"Je vier dagelijkse dingen"} staan afgevinkt. Rust lekker, monkey 🤍</span></div>`;
+  el.innerHTML=`<svg width="30" height="30" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="17" r="15"/><path d="M10.5 17.5l4.5 4.5 8.5-9.5"/></svg><div><b>${st.rust?"Rustdag afgevinkt":"Training van vandaag gedaan"}</b><span>Rust lekker uit.</span></div>`;
   S.dayDoneSeen=S.dayDoneSeen||{};
-  if(user && !S.dayDoneSeen[TODAY]){ S.dayDoneSeen[TODAY]=1; save(); setTimeout(()=>{ celebrate("Dag rond"); el.scrollIntoView({behavior:"smooth",block:"center"}); }, 1900); }
-}
-function renderTodayHabits(){
-  const h = $("habits");
-  h.innerHTML = `<div class="hab-today">${HABITS.map((hb,hi)=>{ const k="h"+hi+"-"+TODAY; return `<button data-hk="${k}" class="${S.habits[k]?'on':''}">${ic(hb[0])}${hb[1].replace(", niets overgeslagen","").replace("Eiwit bij elk eetmoment","Eiwit bij elk eetmoment")}</button>`; }).join("")}</div><p class="small muted" style="margin-top:8px">Gemist? Kijk bij Eten → Maaltijd vergeten.</p>`;
-  h.querySelectorAll("[data-hk]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.hk; S.habits[k]=!S.habits[k]; save(); b.classList.toggle("on",!!S.habits[k]); renderDayDone(true); }));
+  if(user && !S.dayDoneSeen[TODAY]){ S.dayDoneSeen[TODAY]=1; save(); }
 }
 /* ===== TOCH IETS ANDERS GEDAAN ===== */
 const SWAPS = {
@@ -65,22 +56,22 @@ function effDay(w, i){
 }
 function renderWeek(){
   const wk = WEEKS[W], dates = dayDates(W), locked = isLocked(W);
-  $("kicker").textContent = (locked ? "Week "+W+" · nog in te vullen" : wk.kicker + (isConcept(W)?" · concept":"")) + " · " + fmtRange(dates[0], dates[dates.length-1]);
-  $("wtitle").textContent = locked ? "Week "+W+" " : wk.title; $("intro").textContent = locked ? "Deze week maken we samen, na je check-in." : wk.intro; $("focus").textContent = wk.focus;
-  renderRosary();
-  $("weekOpen").style.display = locked ? "none" : ""; document.querySelector(".whead-prog").style.display = locked ? "none" : "";
+  $("kicker").textContent = (locked ? "Week "+W : wk.kicker + (isConcept(W)?" · concept":"")) + " · " + fmtRange(dates[0], dates[dates.length-1]);
+  $("wtitle").textContent = locked ? "Week "+W+" " : wk.title; $("focus").textContent = wk.focus;
+  renderWeekNav();
+  $("weekOpen").style.display = locked ? "none" : ""; $("wbarBox").style.display = locked ? "none" : "";
   $("weekLocked").innerHTML = locked ? lockedHtml(W, "Je week") : (isConcept(W) ? `<div class="concept">${ic("lock")} <b>Conceptweek.</b> Deze week is nog niet samen afgestemd. Volg dit concept op gevoel en pas aan wat niet past. De check-in van zondag geldt nog steeds.</div>` : "");
-  if (locked){ renderTodayHabits(); renderDayDone(false); return; }
+  if (locked){ $("todayDay").innerHTML = ""; renderFeelVis(); renderDayDone(false); return; }
   const el = $("days"); el.innerHTML = ""; $("todayDay").innerHTML = "";
   wk.days.forEach((d0,i)=>{
     const dt = dates[i], key = iso(dt), isToday = key===TODAY;
     if (d0.opts.done && S.days[key]===undefined) S.days[key]=true;
     const d = effDay(W, i);
     const div = document.createElement("div"); div.className = "day"+(isToday?" today"+(S.days[key]?"":" open"):"")+(renderWeek._last===key && !(isToday && !S.days[key])?" open":"");
-    let body = d.opts.note ? `<div class="tip">${d.opts.note}</div>` : "";
+    let body = d.opts.note ? `<div class="tip">${d.opts.note}</div>` : "", wuH = "", prep = "", main = "";
     const wType = d.session==="K" ? "kracht" : (d.session==="C" ? ((S.pmode||{})[key]==="thuis" ? "pilates" : null) : (WUCD[d.type] ? d.type : null));
     const isTennisDay = /tennis/i.test(d.name) && d.type!=="tennis";
-    if (wType) body += wucd(wType,"wu", isTennisDay?"lopen":"") + (isTennisDay ? wucd("tennis","wu","tennis") : "");
+    if (wType) wuH = wucd(wType,"wu", isTennisDay?"lopen":"") + (isTennisDay ? wucd("tennis","wu","tennis") : "");
     const isPil = d.session==="C";
     const pm = (S.pmode||{})[key];
     if (isPil){
@@ -89,38 +80,40 @@ function renderWeek(){
       if (pm==="studio") body += `<div class="tip">📍 Geniet van je les! Geen schema nodig. Zin in iets extra's? Doe na de les alleen de push-ups en de bridge met ring, 2 sets.</div>` + ["P3","P5"].map(k=>exRow(k,"2 sets, optioneel")).join("") + `<p class="small muted" style="margin-top:8px">Tip: matpilates is goedkoper en lijkt op dit schema; reformer is pittiger en werkt met veren. Beide zijn prima.</p>`;
     }
     if (d.session && (!isPil || pm==="thuis")){
-      if (isPil) body += `<div class="tip">🧺 <b>Nodig thuis:</b> yogamat, mini-band, lange weerstandsband. Zie Training → Benodigdheden.</div>`;
+      if (isPil) prep += `<div class="tip">🧺 <b>Nodig thuis:</b> yogamat, mini-band, lange weerstandsband. Zie Training → Benodigdheden.</div>`;
       const list = sesList(d, W);
-      body += `<details class="exlist"><summary><span class="s-main">🏋️ ${list.length} oefeningen<span class="s-sub">Uitleg en voorbeeld per oefening</span></span></summary>` + list.map(k=>{ const t=targetFor(k,W,d.opts); return exRow(k, t.sets+" × "+t.reps+" · rust "+fmtSec(t.rest)); }).join("") + `</details>`;
-      body += `<button class="btn go" data-log="${key}">▶ Start & log training</button><p class="small muted" style="margin:8px 2px 0">🎒 In je tas: waterfles, handdoek, snack voor erna, koptelefoon.</p>`;
+      prep += `<details class="exlist"><summary><span class="s-main">🏋️ ${list.length} oefeningen<span class="s-sub">Uitleg en voorbeeld per oefening</span></span></summary>` + list.map(k=>{ const t=targetFor(k,W,d.opts); return exRow(k, t.sets+" × "+t.reps+" · rust "+fmtSec(t.rest)); }).join("") + `</details>`;
+      main += `<button class="btn go" data-log="${key}">▶ Start & log training</button>`;
+      prep += `<p class="small muted" style="margin:8px 2px 0">🎒 In je tas: waterfles, handdoek, snack voor erna, koptelefoon.</p>`;
     } else if (d.type==="loop"){ const rr=(S.runs||{})[key]||{};
-      body += `<p class="small">Rustig = je kunt hele zinnen praten. Vlakke ondergrond voor je enkel.</p><div class="runf"><div><label>Afstand (km)</label><input type="number" inputmode="decimal" step="0.1" data-run="${key}" data-f="km" value="${rr.km||''}" placeholder="5"></div><div><label>Tijd (min)</label><input type="number" inputmode="numeric" data-run="${key}" data-f="min" value="${rr.min||''}" placeholder="32"></div></div><div class="small muted" style="margin-top:6px" data-pace="${key}">${pace(rr)}</div>`; }
+      main += `<p class="small">Rustig = je kunt hele zinnen praten. Vlakke ondergrond voor je enkel.</p><div class="runf"><div><label>Afstand (km)</label><input type="number" inputmode="decimal" step="0.1" data-run="${key}" data-f="km" value="${rr.km||''}" placeholder="5"></div><div><label>Tijd (min)</label><input type="number" inputmode="numeric" data-run="${key}" data-f="min" value="${rr.min||''}" placeholder="32"></div></div><div class="small muted" style="margin-top:6px" data-pace="${key}">${pace(rr)}</div>`; }
     const rid = rtFor(d);
-    if (rid) body += (d.type==="rust" ? `<p class="small" style="margin-bottom:10px">Rustdag: je ${ROUT[rid].n.toLowerCase()} en je stappen halen. Genieten!</p>` : "") + rtCard(rid, key, W);
+    if (rid) main += (d.type==="rust" ? `<p class="small" style="margin-bottom:10px">Rustdag: je ${ROUT[rid].n.toLowerCase()} en je stappen halen. Genieten!</p>` : "") + rtCard(rid, key, W);
     const swapHtml = d.swapped
       ? `<div class="swapbar"><span>↔ Aangepast: <b class="sw-n">${d.name}</b> in plaats van ${d.orig.name}</span><button data-swreset>Terug naar plan</button></div>`
-      : (d.type!=="rust" || isToday || dt < new Date() ? `<details class="swapq"><summary>↔ Toch iets anders gedaan?</summary><p class="small muted" style="margin:8px 0">Kies wat je echt gedaan hebt. Dan log je dat, en nemen we het mee in je volgende week.</p><div class="swapopts">${Object.entries(SWAPS).filter(([k,o])=>!(o.session && o.session===d.session) && !(o.type===d.type && !o.session && k!=="anders" && k!=="wandel" && k!=="fiets")).map(([k,o])=>`<button data-swap="${k}">${o.e} ${o.n}</button>`).join("")}</div></details>` : "");
+      : (d.type!=="rust" || isToday || dt < new Date() ? `<details class="swapq"><summary>↔ Iets anders</summary><p class="small muted" style="margin:8px 0">Kies wat je echt gedaan hebt. Dan log je dat, en nemen we het mee in je volgende week.</p><div class="swapopts">${Object.entries(SWAPS).filter(([k,o])=>!(o.session && o.session===d.session) && !(o.type===d.type && !o.session && k!=="anders" && k!=="wandel" && k!=="fiets")).map(([k,o])=>`<button data-swap="${k}">${o.e} ${o.n}</button>`).join("")}</div></details>` : "");
     const canX = isToday || dt < new Date(), XL=(S.extra||{})[key]||[];
     const xHtml = canX ? `<div class="xtra">${XL.map((x,j)=>`<div class="xcard"><div class="xtop"><b>➕ Extra: <span class="xn">${xName(x)}</span></b><button data-xdel="${j}">Verwijder</button></div>
         ${x.t==="anders"?`<div class="runf"><div style="flex:1"><label>Wat heb je gedaan?</label><input type="text" data-xf="label" data-xi="${j}" value="${(x.label||"").replace(/"/g,"&quot;")}" placeholder="Bijv. yoga, dansles, zwemmen"></div></div>`:""}
         <div class="runf"><div><label>Hoe lang (min)</label><input type="number" inputmode="numeric" data-xf="min" data-xi="${j}" value="${x.min||""}" placeholder="30"></div>${x.t==="loop"?`<div><label>Afstand (km)</label><input type="number" inputmode="decimal" step="0.1" data-xf="km" data-xi="${j}" value="${x.km||""}" placeholder="5"></div>`:""}</div>
         <p class="small" style="margin:10px 0 6px">Hoe zwaar voelde het? <span class="muted">(1 = heel licht, 10 = alles gegeven)</span></p>
-        <div class="dots srpe-dots">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div class="dot ${x.rpe==n?"on":""}" role="button" data-xr="${n}" data-xi="${j}">${n}</div>`).join("")}</div></div>`).join("")}
-      <details class="swapq xadd"><summary>➕ ${XL.length?"Nog een extra training toevoegen":"Extra training gedaan?"}</summary><p class="small muted" style="margin:8px 0">Iets gedaan bovenop je plan? Voeg het toe. Je planning van vandaag blijft staan, en we tellen het mee voor volgende week.</p><div class="swapopts">${Object.entries(XTRA).map(([k,o])=>`<button data-xadd="${k}">${o.e} ${o.n}</button>`).join("")}</div></details></div>` : "";
-    body = swapHtml + xHtml + body;
+        <div class="dots srpe-dots">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div class="dot ${x.rpe==n?"on":""}" role="button" data-xr="${n}" data-xi="${j}">${n}</div>`).join("")}</div></div>`).join("")}</div>` : "", xAdd = canX ? `<details class="swapq xadd"><summary>＋ ${XL.length?"Nog een extra":"Extra"}</summary><p class="small muted" style="margin:8px 0">Iets gedaan bovenop je plan? Voeg het toe. Je planning van vandaag blijft staan, en we tellen het mee voor volgende week.</p><div class="swapopts">${Object.entries(XTRA).map(([k,o])=>`<button data-xadd="${k}">${o.e} ${o.n}</button>`).join("")}</div></details>` : "";
     const sw = (S.swap||{})[key];
     if (sw && !d.session && d.type!=="loop" && sw.t!=="rust"){
-      body += `${sw.t==="anders"?`<div class="runf"><div style="flex:1"><label>Wat heb je gedaan?</label><input type="text" data-sw="label" value="${(sw.label||"").replace(/"/g,"&quot;")}" placeholder="Bijv. yoga, dansles, zwemmen"></div></div>`:""}
+      main += `${sw.t==="anders"?`<div class="runf"><div style="flex:1"><label>Wat heb je gedaan?</label><input type="text" data-sw="label" value="${(sw.label||"").replace(/"/g,"&quot;")}" placeholder="Bijv. yoga, dansles, zwemmen"></div></div>`:""}
         <div class="runf"><div><label>Hoe lang (min)</label><input type="number" inputmode="numeric" data-sw="min" value="${sw.min||""}" placeholder="45"></div></div>
         <p class="small" style="margin:10px 0 6px">Hoe zwaar voelde het? <span class="muted">(1 = heel licht, 10 = alles gegeven)</span></p>
         <div class="dots srpe-dots">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div class="dot ${((S.srpe||{})[key]==n)?"on":""}" role="button" data-swr="${n}">${n}</div>`).join("")}</div>`;
     }
-    if (wType) body += wucd(wType,"cd", isTennisDay?"lopen":"") + (isTennisDay ? wucd("tennis","cd","tennis") : "");
+    const cdH = wType ? wucd(wType,"cd", isTennisDay?"lopen":"") + (isTennisDay ? wucd("tennis","cd","tennis") : "") : "";
+    /* Volgorde: wat je nu doet bovenaan (tip, hoofdknop), dan 'iets anders / extra', dan de naslag (warming-up, oefeningen, cooling-down). */
+    const alt = (d.swapped ? "" : swapHtml) + xAdd;
+    body = (d.swapped ? swapHtml : "") + body + main + xHtml + (alt ? `<div class="altrow">${alt}</div>` : "") + wuH + prep + cdH;
 
-    div.innerHTML = `<div class="day-head"><div class="badge t-${d.type}">${ic(ICONS[d.icon]?d.icon:d.type)}</div><div class="day-title"><div class="day-date">${isToday?'Vandaag · ':''}${fmt(dt)}</div><div class="day-name">${d.name}</div><div class="day-sub">${d.sub}</div>${rid?`<span class="rt-tag">${ROUT[rid].e} ${ROUT[rid].n} · ${rtMinutes(rid,W)} min${(S.rt||{})[key+"-"+rid]?" ✓":""}</span>`:""}${((S.extra||{})[key]||[]).length?`<span class="rt-tag xtag">➕ ${((S.extra||{})[key]).map(xName).join(", ")}</span>`:""}${(isToday || dt < new Date()) ? `<div class="headbtns">${!d.swapped?`<button class="swaphead" data-swopen>↔ Iets anders</button>`:""}<button class="swaphead" data-xopen>➕ Extra</button></div>` : ""}</div><div class="check" role="button" aria-label="Afvinken">✓</div><div class="chev">▶</div></div><div class="day-body">${body}</div>`;
+    div.innerHTML = `<div class="day-head"><div class="dd">${DAG[dt.getDay()].toLowerCase()} ${dt.getDate()}</div><div class="badge t-${d.type}">${ic(ICONS[d.icon]?d.icon:d.type)}</div><div class="day-title"><div class="day-date">${isToday?'Vandaag · ':''}${fmt(dt)}</div><div class="day-name">${d.name}</div><div class="day-sub">${d.opts.time&&!d.swapped&&!d.sub.includes(d.opts.time)?`<span class="dtime">${d.opts.time}</span> · `:""}${d.sub}</div>${rid?`<span class="rt-tag">${ROUT[rid].e} ${ROUT[rid].n} · ${rtMinutes(rid,W)} min${(S.rt||{})[key+"-"+rid]?" ✓":""}</span>`:""}${((S.extra||{})[key]||[]).length?`<span class="rt-tag xtag">➕ ${((S.extra||{})[key]).map(xName).join(", ")}</span>`:""}</div><div class="check" role="button" aria-label="Afvinken">✓</div><div class="chev">▶</div></div><div class="day-body">${body}</div>`;
     const chk = div.querySelector(".check");
     const paint = (user)=>{ chk.classList.toggle("on",!!S.days[key]); div.classList.toggle("done",!!S.days[key]); updateProg(); if(isToday){ if(user) setTimeout(()=>div.classList.toggle("open",!S.days[key]), S.days[key]?1400:0); renderDayDone(user); } };
-    chk.addEventListener("click", e=>{ e.stopPropagation(); S.days[key]=!S.days[key]; save(); syncDay(key, syncName(d,key), W); syncBackup(); paint(true); renderRosary(); if(S.days[key]){ celebrate(); if(d.type!=="rust" && key===TODAY) startFuel(); } });
+    chk.addEventListener("click", e=>{ e.stopPropagation(); S.days[key]=!S.days[key]; save(); syncDay(key, syncName(d,key), W); syncBackup(); paint(true); renderWeekNav(); if(S.days[key]){ celebrate(); if(d.type!=="rust" && key===TODAY) startFuel(); } });
     div.querySelector(".day-head").addEventListener("click", ()=>div.classList.toggle("open"));
     div.querySelectorAll("[data-run]").forEach(inp=>{ inp.addEventListener("click",e=>e.stopPropagation()); inp.addEventListener("input",()=>{ S.runs=S.runs||{}; S.runs[key]=S.runs[key]||{}; S.runs[key][inp.dataset.f]=inp.value; save(); const rr=S.runs[key]; if(rr.km){ enqueue("Lopen", key, [key, rr.km, rr.min||"", rr.min?pace(rr).replace("Tempo: ","").split(" ")[0]:""]); syncBackup(); } div.querySelector("[data-pace]").textContent=pace(S.runs[key]); }); });
     div.querySelectorAll("[data-pm]").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); S.pmode=S.pmode||{}; S.pmode[key]=b.dataset.pm; renderWeek._last=key; save(); syncDay(key, syncName(d,key)+" ("+(b.dataset.pm==="studio"?"studio":"thuis")+")", W); renderWeek(); }));
@@ -138,14 +131,9 @@ function renderWeek(){
     (isToday ? $("todayDay") : el).appendChild(div); paint();
   });
   $("calBtn").innerHTML = ICSWEEKS.includes(W) ? `<a class="btn ghost" href="week-${W}.ics" style="text-decoration:none;color:var(--ink)">📅 Zet deze week in mijn agenda</a><p class="small muted" style="text-align:center;margin-top:6px">Met tijden en een seintje 30 min vooraf. Verschuif ze gerust in je agenda.</p>` : "";
-  if (!$("todayDay").children.length) $("todayDay").innerHTML = `<p class="small muted" style="margin:0 0 4px">${W===curWeek()?"Vandaag staat er niets gepland. Wandelen en je stappen halen is genoeg 🌙":"Je bekijkt week "+W+". Tik op de kraal met • voor deze week."}</p>`;
-  // habits
-  renderTodayHabits();
-  const ti = dates.findIndex(d=>iso(d)===TODAY), hw = $("habWeek"); hw.innerHTML = "";
-  $("habWeekH").style.display = ti>=0 ? "none" : "";
-  if (ti < 0){
-    hw.innerHTML = `<div class="hab-week">${HABITS.map((hb,hi)=>{ const n=dates.filter(d=>S.habits["h"+hi+"-"+iso(d)]).length; return `<span>${hb[1]}</span><span>${n}/${dates.length}</span>`; }).join("")}</div>`;
-  }
+  if (!$("todayDay").children.length) $("todayDay").innerHTML = `<p class="small muted" style="margin:0 0 4px">${W===curWeek()?"Vandaag staat er niets gepland. Wandelen en je stappen halen is genoeg 🌙":"Je bekijkt week "+W+"."}</p>${W!==curWeek()&&WEEKS[curWeek()]?`<button class="btn ghost" data-wnow>Terug naar deze week</button>`:""}`;
+  { const b=$("todayDay").querySelector("[data-wnow]"); if(b) b.addEventListener("click",()=>{ W=curWeek(); renderWeek(); renderFood(); scrollTo(0,0); }); }
+  renderFeelVis();
 
   { const wd=new Date().getDay(); $("ciDet").open = W===curWeek() && wd===0; $("ciSub").textContent = $("ciDet").open ? "Op basis hiervan plannen we je volgende week" : "Vul je in op zondag"; }
   // checkin: vaste kern + vragen van deze week
@@ -177,8 +165,9 @@ function weekDone(w){
   const wk = WEEKS[w], ds = dayDates(w), idx = wk.days.map((d,i)=>i).filter(i=>wk.days[i].type!=="rust");
   if (!idx.length) return false; return idx.filter(i=>S.days[iso(ds[i])]).length / idx.length >= .75;
 }
-function renderCountdown(){ const d=Math.ceil((new Date(2027,0,17)-new Date().setHours(0,0,0,0))/DAYMS); $("countdown").textContent = d>0 ? "🏁 nog "+d+" dagen tot je 10 km" : (d===0 ? "🏁 vandaag: de 10 km!" : "🏅 10 km gelopen"); }
-function renderRosary(target){ target = target || "rosary"; if (target==="rosary") renderCountdown();
+function renderCountdown(){ const d=Math.ceil((new Date(2027,0,17)-new Date().setHours(0,0,0,0))/DAYMS); $("countdown").textContent = d>0 ? "nog "+d+" dagen tot je 10 km" : (d===0 ? "vandaag: de 10 km!" : "10 km gelopen"); }
+/* Kralenketting: alleen nog als weekkiezer op Eten (#fsel). De weektab heeft de weekbalk (renderWeekNav). */
+function renderRosary(target){ target = target || "fsel";
   const now = curWeek(), N = WEEKS.length, W0 = 14, W1 = 326, CMP = target==="rosary", Y0 = CMP?26:26, AMP = CMP?14:44;
   const pos = i => { const t = i/(N-1); return [W0 + t*(W1-W0), Y0 + AMP*Math.sin(Math.PI*t)]; };
   let chain = "", beads = "";
@@ -195,14 +184,22 @@ function renderRosary(target){ target = target || "rosary"; if (target==="rosary
   $(target).innerHTML = `<svg viewBox="0 0 340 ${CMP?70:86}" role="img" aria-label="12 weken als kralenketting">${chain}${pend}${beads}</svg><div class="ros-cap"><span>Week ${W}${W===now?' · nu':''}</span><span>${doneN} van ${N} kralen</span></div>`;
   $(target).querySelectorAll(".bead").forEach(g=>g.addEventListener("click",()=>{ W=+g.dataset.w; renderWeek(); renderFood(); }));
 }
+/* Weekbalk: één blokje per training (geen rustdagen). Gevuld = gedaan. Eén kleur, dus ook leesbaar zonder kleurzien. */
 function updateProg(){
-  const wk = WEEKS[W]; const idx = wk.days.map((d,i)=>i).filter(i=>wk.days[i].type!=="rust");
-  const dts = dayDates(W); const done = idx.filter(i=>S.days[iso(dts[i])]).length, total = idx.length;
-  $("progN").textContent = done; $("progT").textContent = total;
-  const c = 2*Math.PI*26, fg = $("ringfg"); fg.style.strokeDasharray=c; fg.style.strokeDashoffset = c*(1-(total?done/total:0));
-  const msgs=["Daar gaan we!","Lekker bezig ","Je bent goed op weg!","Bijna!","Week gehaald! "];
-  $("progMsg").textContent = done>=total ? msgs[4] : msgs[Math.min(3,done)];
+  const wk = WEEKS[W]; if(!wk || isLocked(W)) return;
+  const dts = dayDates(W), idx = wk.days.map((d,i)=>i).filter(i=>wk.days[i].type!=="rust");
+  const done = idx.filter(i=>S.days[iso(dts[i])]).length, total = idx.length;
+  $("wbar").innerHTML = idx.map(i=>`<i class="${S.days[iso(dts[i])]?"on":""}${iso(dts[i])===TODAY?" now":""}"></i>`).join("");
+  $("wbar").setAttribute("aria-label", done+" van "+total+" trainingen gedaan");
+  $("progTxt").innerHTML = `<b id="progN">${done}</b> van <span id="progT">${total}</span> trainingen${done>=total&&total?" · week gehaald":""}`;
 }
+function renderWeekNav(){
+  renderCountdown();
+  $("wPrev").disabled = W<=0; $("wNext").disabled = W>=WEEKS.length-1;
+  updateProg();
+}
+$("wPrev").addEventListener("click",()=>{ if(W>0){ W--; renderWeek(); renderFood(); } });
+$("wNext").addEventListener("click",()=>{ if(W<WEEKS.length-1){ W++; renderWeek(); renderFood(); } });
 
 /* today / oura */
 const FEELS = [["rust","Moe"],["dash","Oké"],["flame","Fit"]];
@@ -211,6 +208,11 @@ function renderNudge(){
   const t = TIP_OVERRIDE[TODAY] || DAILY_OVERRIDE[TODAY];
   $("nudge").innerHTML = t ? `<div class="nudge"><span class="nudge-e" aria-hidden="true">💡</span><div><div class="nudge-k">Vandaag</div>${t}</div></div>` : "";
   tipPriority();
+}
+function renderFeelVis(){
+  const cw = curWeek(), ti = (cw>=0 && WEEKS[cw] && !isLocked(cw)) ? dayDates(cw).findIndex(d=>iso(d)===TODAY) : -1;
+  const train = ti>=0 && effDay(cw,ti) && effDay(cw,ti).type!=="rust", st = S.daily[TODAY] || {};
+  $("todayCard").style.display = (train || st.feel!==undefined || st.ready) ? "" : "none";
 }
 function renderToday(){
   renderNudge();
@@ -221,7 +223,7 @@ function renderToday(){
   const r = st.ready ? +st.ready : null, f = st.feel;
   let lvl = null;
   if (f===0 || (r!==null && r<60)) lvl = 2; else if (f===1 || (r!==null && r<75)) lvl = 1; else if (f===2 || r!==null) lvl = 0;
-  const L = [["#7fae95","#101a14","Groen: train zoals gepland. Geniet ervan!"],["#cfae6a","#1c170d","Oranje: train, maar doe 1 set minder of een lagere RPE."],["#c07070","#1e1111","Rood: kies pilates, mobiliteit of een wandeling. Rust is ook training."]];
+  const L = [["#7fae95","#101a14","Groen: train zoals gepland."],["#cfae6a","#1c170d","Oranje: train, maar doe 1 set minder of een lagere RPE."],["#c07070","#1e1111","Rood: kies pilates, mobiliteit of een wandeling. Rust is ook training."]];
   $("lightBox").innerHTML = lvl===null ? "" : `<div class="light" style="background:${L[lvl][1]}"><i style="background:${L[lvl][0]}"></i>${L[lvl][2]}</div>`;
 }
 $("ready").addEventListener("change",()=>{ const v=$("ready").value; S.daily[TODAY]=Object.assign(S.daily[TODAY]||{}, {ready: v?+v:undefined}); save(); renderToday(); });

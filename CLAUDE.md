@@ -27,7 +27,7 @@ Geen build-stap en geen framework. `index.html` bevat de HTML en laadt de code a
 | `data/weeks.js` | `START` en datumhulpjes, `WEEKS`, `PUBLISHED`, `MSG`, `ICSWEEKS`, `ANCH`, `HABITS`, `TIP_OVERRIDE`, `DAILY_OVERRIDE` |
 | `js/state.js` | `KEY`, `S`, `save()`, `W`, `TODAY`, `dayDates` |
 | `js/sync.js` | Sheet-sync (`SHEET`, `LIVE_HOST`, `shareOn`, `enqueue`, `flush`, `sync*`), `renderShare` |
-| `js/week.js` | Weektab: `renderWeek`, vandaag, gewoontes, gevoel, kralenketting, check-in, toch iets anders (`SWAPS`, `effDay`), extra (`XTRA`) |
+| `js/week.js` | Weektab: `renderWeek`, vandaag-kaart, weeklijst, weekbalk met ‹ › (`renderWeekNav`, `updateProg`), gevoel/Oura, check-in, kralenketting voor Eten (`renderRosary("fsel")`), toch iets anders (`SWAPS`, `effDay`), extra (`XTRA`) |
 | `js/routines.js` | `ROUT`, routinespeler (`openRoutine`, `rtUpdate`, ...) |
 | `js/logger.js` | Logger, rusttimer, records, logboek |
 | `js/moves.js` | `MOVES` en de animatie-engine, hints, `openMove` |

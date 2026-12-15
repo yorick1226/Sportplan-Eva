@@ -8,7 +8,7 @@ test.beforeAll(async ({ browser }) => {
 });
 
 const SECTIONS = ["🏋️ TRAININGEN", "📒 LOGBOEK", "⚠️ BIJZONDERHEDEN TRAINING", "👟 LOPEN", "🧘 REKKEN & MOBILITEIT",
-  "☀️ GEVOEL / OURA", "✅ GEWOONTES", "🥗 ETEN", "🧭 VOLGENDE WEEK", "💬 CHECK-IN"];
+  "☀️ GEVOEL / OURA", "🥗 ETEN", "🧭 VOLGENDE WEEK", "💬 CHECK-IN"];
 
 test("lege week: export bevat alle secties", async ({ page }) => {
   await openApp(page, { date: loopDay.iso });
@@ -33,7 +33,6 @@ test("knop kopieert de export met alles wat ingevuld is", async ({ page, context
     S.rt = { [l + "-rek"]: { id: "rek", at: 1, feel: 1 } };
     S.meas = { [l]: { splitL: "28", splitR: "30" } };
     S.daily[l] = { feel: 2, ready: 80 };
-    S.habits["h1-" + l] = true;
     S.ci[w + "-0"] = "Mijn antwoord";
     S.ci[w + "-core-score"] = 9; S.ci[w + "-core-dir"] = 2; S.ci[w + "-core-av"] = { Ma: 1, Wo: 2 }; S.ci[w + "-core-note"] = "Vrijdag niet";
     S.rate[WEEKS[w].food.rec[0]] = { v: 0, n: "heerlijk", w };
@@ -53,7 +52,7 @@ test("knop kopieert de export met alles wat ingevuld is", async ({ page, context
   expect(txt).toContain("Rekroutine");
   expect(txt).toContain("meting spagaat L 28 cm · R 30 cm");
   expect(txt).toContain("readiness 80");
-  expect(txt).toMatch(/3 maaltijden, niets overgeslagen: 1\/7/);
+  expect(txt).not.toContain("GEWOONTES");
   expect(txt).toContain("heerlijk");
   expect(txt).toContain("Cijfer week: 9/10");
   expect(txt).toContain("Richting: Tandje erbij");

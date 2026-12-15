@@ -12,7 +12,9 @@ test("alle vier de tabbladen laden met inhoud en zonder fouten", async ({ page }
   await expect(page.locator("#wtitle")).not.toBeEmpty();
   await expect(page.locator("#todayDay .day")).toHaveCount(1);
   await expect(page.locator("#days .day")).not.toHaveCount(0);
-  await expect(page.locator("#rosary svg .bead")).toHaveCount(await page.evaluate(() => WEEKS.length));
+  // Weekbalk: één blokje per training (rustdagen tellen niet mee); geen kralenketting meer op de weektab
+  await expect(page.locator("#wbar i")).toHaveCount(await page.evaluate(() => WEEKS[W].days.filter(d => d.type !== "rust").length));
+  await expect(page.locator("#tab-week #rosary")).toHaveCount(0);
 
   await tab(page, "training");
   await expect(page.locator("#phases")).not.toBeEmpty();
@@ -36,16 +38,18 @@ test("alle vier de tabbladen laden met inhoud en zonder fouten", async ({ page }
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("elke week (ook vergrendeld en concept) is te openen via de kralenketting", async ({ page }) => {
+test("elke week (ook vergrendeld en concept) is te openen met ‹ en ›", async ({ page }) => {
   await openApp(page, { date: day.iso });
   const n = await page.evaluate(() => WEEKS.length);
+  while (await page.locator("#wPrev").isEnabled()) await page.locator("#wPrev").click();
   for (let w = 0; w < n; w++) {
-    await page.locator(`#rosary .bead[data-w="${w}"]`).dispatchEvent("click");
+    if (w > 0) await page.locator("#wNext").click();
     await expect(page.locator("#kicker")).toContainText(String(w === 0 ? "Week 0" : w));
     const locked = await page.evaluate(w => isLocked(w), w);
     if (locked) await expect(page.locator("#weekLocked")).toContainText("volgt na je check-in");
     else await expect(page.locator("#days .day, #todayDay .day")).toHaveCount(await page.evaluate(w => WEEKS[w].days.length, w));
   }
+  await expect(page.locator("#wNext")).toBeDisabled();
   await tab(page, "eten");
   for (let w = 0; w < n; w++) {
     await page.locator(`#fsel .bead[data-w="${w}"]`).dispatchEvent("click");

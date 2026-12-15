@@ -69,11 +69,6 @@ input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;bord
 .ex-main{flex:1;min-width:0}.ex-name{font-weight:600;font-size:.95rem}.ex-dose{font-size:.83rem;color:var(--muted)}
 .vid{flex:none;font-size:.76rem;font-weight:700;text-decoration:none;color:#000;background:var(--ink);border-radius:999px;padding:6px 10px;white-space:nowrap}
 /* habits */
-.habits{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 14px}
-.habit{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.habit:last-child{border-bottom:0}
-.habit .ico{font-size:1.25rem;width:28px;text-align:center}
-.habit .txt{flex:1;font-size:.9rem}.habit .txt small{display:block;color:var(--muted);font-size:.76rem}
 .dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:132px}
 .dot{width:34px;height:34px;border-radius:50%;border:2px solid #3a3a3a;font-size:.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer}
 .dot.on{background:var(--pilates);border-color:var(--pilates);color:#000}
@@ -191,7 +186,6 @@ h1,h2,.when,.focus b,.card>b,.feel button span,.rate button span,.tb.on span,.ki
 .badge.t-kracht{color:var(--kracht);border-color:color-mix(in srgb,var(--kracht) 45%,#000)}.badge.t-loop{color:var(--loop);border-color:color-mix(in srgb,var(--loop) 45%,#000)}.badge.t-pilates{color:var(--pilates);border-color:color-mix(in srgb,var(--pilates) 45%,#000)}.badge.t-tennis{color:var(--tennis);border-color:color-mix(in srgb,var(--tennis) 45%,#000)}.badge .ic{width:24px;height:24px}
 .tb span .ic{width:22px;height:22px}.tb span{filter:none;opacity:.55}.tb.on span{opacity:1}
 .feel button span .ic,.rate button span .ic{width:24px;height:24px;margin:2px auto 4px;display:block}
-.habit .ico .ic{width:22px;height:22px}
 .rosary{margin:14px 0 4px}.rosary svg{width:100%;height:auto;display:block}
 .rosary .bead{cursor:pointer}
 .rosary .cur{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -274,12 +268,7 @@ h2:after{margin-top:6px}
 .whead{position:relative;padding:var(--s2) 0 var(--s4);border-bottom:1px solid #222;overflow:visible}
 .whead:before{content:"";position:absolute;right:-4px;top:-8px;width:110px;height:180px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200' fill='none' stroke='%23ece8e1' stroke-width='1' stroke-linecap='round'><path d='M60 14V186'/><path d='M60 2l3 7-3 6-3-6z M60 198l3-7-3-6-3 6z' fill='%23ece8e1'/><path d='M28 70H92'/><path d='M24 70l4-2 0 4z M96 70l-4-2 0 4z' fill='%23ece8e1'/><circle cx='60' cy='70' r='7'/><circle cx='60' cy='70' r='2' fill='%23ece8e1'/><path d='M60 38c10 3 16 11 10 20-2-4-6-6-10-4M60 38c-10 3-16 11-10 20 2-4 6-6 10-4'/><path d='M60 108c13 2 19 13 11 24M60 108c-13 2-19 13-11 24'/><path d='M71 132l2 8M49 132l-2 8'/><path d='M8 26Q34 82 60 70M112 26Q86 82 60 70' stroke-dasharray='0.5 5' stroke-width='1.6'/><path d='M60 150c6 4 6 10 0 14-6-4-6-10 0-14z'/></svg>") no-repeat center/contain;opacity:.18;pointer-events:none}
 .whead .kicker{font-size:var(--fs-xs);letter-spacing:.2em;color:var(--muted);max-width:75%}
-.whead-row{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s2)}
 .whead h1{font-size:var(--fs-xl);margin:0;flex:1;line-height:1.05}
-.whead-prog{display:flex;align-items:center;gap:6px;font-size:var(--fs-s);color:var(--muted);margin-right:84px}
-.whead-prog .ring{width:34px;height:34px}.whead-prog b{color:var(--ink)}
-.whead .intro{margin:var(--s2) 0 0;color:#d8d2c8;font-size:var(--fs-s);max-width:80%}
-.whead-meta{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin-top:var(--s3);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 /* dagbericht lichter */
 /* rozenkrans compact */
 .rosary{margin:var(--s4) 0 0!important}
@@ -300,7 +289,6 @@ h2:after{margin-top:6px}
 .day-head{padding:var(--s3) var(--s3)}
 .badge{width:42px;height:42px}
 .day-name{font-size:1rem}
-.habits{background:none!important;border:0!important;padding:0!important}
 #calBtn .btn{margin-top:var(--s2)}
 .foot{border-top:1px solid #222;padding-top:var(--s4)}
 
@@ -367,15 +355,8 @@ input[type=number],input[type=text],textarea{background:#0e0e0e;border-color:#2a
 @media (prefers-reduced-motion: reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* ===== v4: rust ===== */
-.whead-prog,#progMsg,.whead .intro{display:none!important}
 .whead h1{margin-right:96px}
 /* gewoontes vandaag */
-.hab-today{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.hab-today button{background:#141414;border:1px solid #262626;border-radius:8px;color:var(--muted);font:inherit;font-size:.72rem;font-weight:600;padding:12px 4px 10px;min-height:76px;cursor:pointer;line-height:1.25}
-.hab-today button .ic{display:block;width:22px;height:22px;margin:0 auto 6px}
-.hab-today button.on{border-color:var(--pilates);color:var(--ink);background:#132219}
-.hab-week{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:.86rem;color:#d8d2c8}
-.hab-week span:nth-child(even){color:var(--muted);text-align:right}
 /* check-in inklapbaar */
 #ciDet>summary .s-main{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;font-weight:600}
 #ciDet .dbody{padding-top:8px}
@@ -423,8 +404,6 @@ button.lnk{background:none;border:0;color:var(--ink);text-decoration:underline;p
 .daydone svg{flex:none}.daydone b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;font-weight:600;line-height:1.2}
 .daydone span{display:block;font-size:.85rem;color:var(--muted);margin-top:2px;line-height:1.4}
 .exlist{margin-top:10px}
-.todayhab{margin:14px 0 4px}.todayhab .tf-label{margin-bottom:8px}
-.daytodo{font-size:.85rem;color:var(--muted);margin:0 0 10px;padding:8px 12px;border:1px dashed var(--line);border-radius:10px}
 .dt-n{color:var(--ink);font-weight:700;margin-right:6px}
 .idea{margin:14px 0 6px;padding:14px;border:1px solid var(--ink);border-radius:16px;background:var(--soft)}
 .idea-top{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
@@ -504,9 +483,71 @@ input,select,textarea{font-size:16px!important}
 .rt-feelhere i{width:10px;height:10px;border-radius:50%;background:#ff9db4;opacity:.8;flex:none}
 .rt-feelhere b{color:var(--ink);font-weight:600}
 .rt-li .feel{color:#ffb8c8}
-.headbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.headbtns .swaphead{margin-top:0;padding:4px 8px;font-size:.7rem;white-space:nowrap}
 .xtag{border-style:dashed}
 .day .srpe-dots{display:grid!important;grid-template-columns:repeat(5,32px);gap:8px!important;justify-content:start}.day .srpe-dots .dot{margin:0!important}
 .xtra{margin:0 0 4px}.xcard{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:2px 0 12px}
 .xtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.xtop b{font-size:.92rem}
 .xtop button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 10px;font:inherit;font-size:.74rem;cursor:pointer}
+
+/* ===== Weektab v5 (dec 2026): Vandaag bovenaan, compacte weeklijst, weekbalk ===== */
+.whead:before{display:none}
+.whead{padding:var(--s2) 0 var(--s4)}
+.wnav{display:flex;align-items:center;gap:10px}
+.wnav .kicker{flex:1;text-align:center;max-width:none!important;font-size:.68rem;letter-spacing:.14em}
+.wnb{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #333;background:none;color:var(--ink);font:inherit;font-size:1.1rem;line-height:1;cursor:pointer}
+.wnb:disabled{opacity:.25;cursor:default}
+.whead h1{margin:10px 0 12px!important;font-size:2rem;text-align:center}
+.wbar{display:flex;gap:4px}
+.wbar i{flex:1;height:6px;border-radius:3px;background:#2a2a2a}
+.wbar i.on{background:var(--ink)}
+.wbar i.now:not(.on){box-shadow:0 0 0 1px #8a857d inset}
+.wbar-t{display:flex;justify-content:space-between;margin-top:8px;font-size:.78rem;color:var(--muted)}
+.wbar-t b{color:var(--ink)}
+#todayDay{margin-top:var(--s4)}
+/* vandaag: één grote kaart */
+#todayDay .day{border:1px solid #3a3733;border-radius:18px!important;background:var(--card);margin-bottom:10px}
+#todayDay .day-head{padding:16px}
+#todayDay .dd{display:none}
+#todayDay .day-name{font-size:1.25rem}
+#todayDay .badge{width:46px!important;height:46px!important}
+#todayDay .day-body{border-top:0;padding:0 16px 16px}
+#todayDay .btn.go{margin-top:12px}
+.altrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.altrow>details{flex:1 1 40%;margin:0!important}
+.altrow>details[open]{flex-basis:100%}
+.altrow>details>summary{display:block;text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-decoration:none!important;color:var(--muted);font-size:.82rem}
+.altrow>details[open]>summary{color:var(--ink);border-color:#555}
+/* weeklijst: één regel per dag */
+#days .day{background:none;border:0;border-bottom:1px solid #222;border-radius:0!important;margin:0}
+#days .day:first-child{border-top:1px solid #222}
+#days .day-head{padding:12px 2px;gap:10px}
+#days .day-date{display:none}
+#days .badge{width:28px!important;height:28px!important;border:0!important}
+#days .badge .ic{width:18px;height:18px}
+#days .day-name{font-size:.95rem}
+#days .day-sub{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#days .check{width:30px!important;height:30px!important}
+#days .chev{display:none}
+#days .rt-tag{display:none}
+#days .rt-tag.xtag{display:inline-block}
+#days .day.open{background:#101010}
+#days .day-body{border-top:0}
+.dd{width:40px;flex:none;font-size:.78rem;color:var(--muted)}
+.dtime{color:#d8d2c8}
+/* gevoel + Oura: één regel */
+.todayfeel{margin:0 0 var(--s3)!important}
+.feelrow{display:flex;gap:8px;align-items:stretch}
+.feelrow .feel{flex:1;margin:0;gap:6px}
+.todayfeel .feel button{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 4px!important;font-size:.8rem!important;border-radius:10px}
+.todayfeel .feel button span{display:inline}
+.todayfeel .feel button span .ic{width:16px!important;height:16px!important;margin:0!important;display:inline-block}
+.feelrow input{width:70px;flex:none;text-align:center;padding:6px}
+.todayfeel .light{margin-top:8px;padding:8px 12px;font-size:.84rem}
+.daydone{padding:10px 14px;margin:0 0 10px}
+.daydone b{font-size:1.05rem}
+/* herstelvenster: compact */
+.fuel{padding:12px 14px;margin:0 0 12px}
+.fuel .t{font-size:1.4rem}
+.fuel ul{margin:6px 0 8px;font-size:.84rem}
+.fuel .btn{padding:10px}
+.todayfeel .feel button span{display:inline-flex!important}

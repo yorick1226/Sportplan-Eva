@@ -68,7 +68,6 @@ test("opgeslagen data van de vorige versie blijft zichtbaar en bruikbaar", async
 
   // 3. En het is zichtbaar
   await expect(page.locator("#todayDay .check")).toHaveClass(/\bon\b/);
-  await expect(page.locator('#habits [data-hk^="h0-"]')).toHaveClass(/\bon\b/);
   await expect(page.locator("#todayDay .xtag")).toContainText("Wandelen");
   await expect(page.locator('#feel button[data-f="1"]')).toHaveClass(/\bon\b/);
   expect(await page.evaluate(() => buildExport())).toContain("readiness 70");
