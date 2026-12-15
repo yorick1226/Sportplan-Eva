@@ -116,7 +116,7 @@ test("sync naar de Sheet (live host nagebootst): training, sets en extra komen i
   await lx.locator('input[data-s="0"][data-f="kg"]').fill("15");
   await lx.locator('input[data-s="0"][data-f="r"]').fill("10");
   await lx.locator('.sok[data-s="0"]').click();
-  await page.locator("#tStop").click(); // de rusttimer ligt over de dock-knop
+  await expect(page.locator("#timer")).toBeVisible(); // rusttimer loopt en ligt niet meer over de dock-knop
   await page.locator("#mDockDone").click();
   await page.evaluate(() => { const k = iso(new Date()); S.extra = { [k]: [{ t: "wandel", min: "30" }] }; syncExtra(k, W); });
   await page.clock.fastForward(2000);
