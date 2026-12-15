@@ -18,4 +18,4 @@ Eva's gegevens (vinkjes, logs, records, check-in, beoordelingen) staan in `local
 
 ## Controle voor elke push
 1. `npm test` (eenmalig eerst `npm install`). Dit controleert onder meer dat een opgeslagen staat van de live versie in de nieuwe versie zichtbaar blijft (vinkjes, logboek, records, check-in-antwoorden), dat er geen JS-fouten zijn en dat de export compleet is.
-2. Telefoon-screenshot van Week, Training, Eten en Gids als er iets zichtbaars verandert.
+2. Telefoon-screenshot van Week, Groei, Eten en Gids als er iets zichtbaars verandert.
