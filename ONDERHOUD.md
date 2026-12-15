@@ -13,8 +13,7 @@ Eva's gegevens (vinkjes, logs, records, check-in, beoordelingen) staan in `local
 - Nieuwe velden toevoegen, met een standaardwaarde als ze ontbreken.
 - Nieuwe week vrijgeven (alles in `data/weeks.js`): `PUBLISHED` ophogen, `WEEKS[n]` invullen, persoonlijke zin in `MSG[n]`.
 - Bij een nieuwe versie: `node tools/bump_version.js` (APPV, `?v=` en het cachenummer in `sw.js`).
-- Dagbericht: eigen zin van Yorick voor een datum in `DAILY_OVERRIDE` (`data/weeks.js`) (bv. `"2026-11-16": "..."`). Nooit over uiterlijk.
-- Complimenten: eigen zin voor een speciale datum in `LOVE_DATES` (`data/weeks.js`) (bv. `"2027-01-03": "..."`); verschijnt als dagbericht en als scherm.
+- Tip van de dag: eigen zin van Yorick voor een datum in `TIP_OVERRIDE` of `DAILY_OVERRIDE` (`data/weeks.js`) (bv. `"2026-11-16": "..."`). Nooit over uiterlijk.
 - Agenda per week: tijden in `opts.time` (bv. "07:30") op basis van de beschikbaarheid uit de check-in, dan `node tools/make_week_ics.js N` en N toevoegen aan `ICSWEEKS`.
 
 ## Controle voor elke push

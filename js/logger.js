@@ -53,7 +53,7 @@ function openLogger(w, di){
       const k=b.dataset.k, x=EX[k], prev=bestOf(k, LOGCTX.key), e=(S.logs[k]||[]).find(z=>z.key===LOGCTX.key), st=e&&e.sets[+b.dataset.s];
       startTimer(x.r, x.n); syncSession(LOGCTX.key);
       const isAlt=(((S.flags||{})[LOGCTX.key]||{})[k]||{}).alt;
-      if (!isAlt && prev && st && st.r && (x.nokg || st.kg) && setScore(x,st) > prev.sc){ S.newpr=S.newpr||{}; S.newpr[k]=LOGCTX.key; save(); enqueue("Records", k, [x.n, x.nokg? st.r : st.kg+" kg × "+st.r, e.date]); celebrate("Nieuw record"); setTimeout(()=>showLove("Na je nieuwe record"), 1900); }
+      if (!isAlt && prev && st && st.r && (x.nokg || st.kg) && setScore(x,st) > prev.sc){ S.newpr=S.newpr||{}; S.newpr[k]=LOGCTX.key; save(); enqueue("Records", k, [x.n, x.nokg? st.r : st.kg+" kg × "+st.r, e.date]); celebrate("Nieuw record"); }
     }
   }));
   const WU = (d.session==="C" ? WUCD.pilates.wu : WUCD.kracht.wu);

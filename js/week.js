@@ -120,7 +120,7 @@ function renderWeek(){
     div.innerHTML = `<div class="day-head"><div class="badge t-${d.type}">${ic(ICONS[d.icon]?d.icon:d.type)}</div><div class="day-title"><div class="day-date">${isToday?'Vandaag · ':''}${fmt(dt)}</div><div class="day-name">${d.name}</div><div class="day-sub">${d.sub}</div>${rid?`<span class="rt-tag">${ROUT[rid].e} ${ROUT[rid].n} · ${rtMinutes(rid,W)} min${(S.rt||{})[key+"-"+rid]?" ✓":""}</span>`:""}${((S.extra||{})[key]||[]).length?`<span class="rt-tag xtag">➕ ${((S.extra||{})[key]).map(xName).join(", ")}</span>`:""}${(isToday || dt < new Date()) ? `<div class="headbtns">${!d.swapped?`<button class="swaphead" data-swopen>↔ Iets anders</button>`:""}<button class="swaphead" data-xopen>➕ Extra</button></div>` : ""}</div><div class="check" role="button" aria-label="Afvinken">✓</div><div class="chev">▶</div></div><div class="day-body">${body}</div>`;
     const chk = div.querySelector(".check");
     const paint = (user)=>{ chk.classList.toggle("on",!!S.days[key]); div.classList.toggle("done",!!S.days[key]); updateProg(); if(isToday){ if(user) setTimeout(()=>div.classList.toggle("open",!S.days[key]), S.days[key]?1400:0); renderDayDone(user); } };
-    chk.addEventListener("click", e=>{ e.stopPropagation(); const wasDone=weekDone(W); S.days[key]=!S.days[key]; save(); syncDay(key, syncName(d,key), W); syncBackup(); paint(true); renderRosary(); if(S.days[key]){ celebrate(); if(!wasDone && weekDone(W)) setTimeout(()=>showLove("Je kraal van deze week is vol 🐒"), 1900); if(d.type!=="rust" && key===TODAY) startFuel(); } });
+    chk.addEventListener("click", e=>{ e.stopPropagation(); S.days[key]=!S.days[key]; save(); syncDay(key, syncName(d,key), W); syncBackup(); paint(true); renderRosary(); if(S.days[key]){ celebrate(); if(d.type!=="rust" && key===TODAY) startFuel(); } });
     div.querySelector(".day-head").addEventListener("click", ()=>div.classList.toggle("open"));
     div.querySelectorAll("[data-run]").forEach(inp=>{ inp.addEventListener("click",e=>e.stopPropagation()); inp.addEventListener("input",()=>{ S.runs=S.runs||{}; S.runs[key]=S.runs[key]||{}; S.runs[key][inp.dataset.f]=inp.value; save(); const rr=S.runs[key]; if(rr.km){ enqueue("Lopen", key, [key, rr.km, rr.min||"", rr.min?pace(rr).replace("Tempo: ","").split(" ")[0]:""]); syncBackup(); } div.querySelector("[data-pace]").textContent=pace(S.runs[key]); }); });
     div.querySelectorAll("[data-pm]").forEach(b=>b.addEventListener("click",e=>{ e.stopPropagation(); S.pmode=S.pmode||{}; S.pmode[key]=b.dataset.pm; renderWeek._last=key; save(); syncDay(key, syncName(d,key)+" ("+(b.dataset.pm==="studio"?"studio":"thuis")+")", W); renderWeek(); }));
@@ -206,30 +206,10 @@ function updateProg(){
 
 /* today / oura */
 const FEELS = [["rust","Moe"],["dash","Oké"],["flame","Fit"]];
-const MORNING = [
-  ["Water eerst","Begin met een groot glas water, nog vóór je koffie. Je hebt de hele nacht niets gedronken."],
-  ["Ontbijt met eiwit","Skyr, kwark of een ei bij je ontbijt houdt je langer vol tot de lunch."],
-  ["Even naar buiten","10 minuten ochtendlicht, bijvoorbeeld op de fiets of lopend, helpt je vanavond beter in slaap te vallen."],
-  ["Tas klaarzetten","Pak nu je waterfles en een snack voor vandaag, dan hoef je er straks niet meer aan te denken."],
-  ["Twee minuten los","Rek even naast je bed: knieën naar je borst, rustig je heupen en schouders rond."],
-  ["Rustig aan","Geen haast vanochtend. Eén ding tegelijk, de rest komt vanzelf."],
-  ["Plan je eten","Weet je al wat je vanavond eet? Even kijken bij Eten scheelt straks keuzestress."]
-];
+/* Eén tip per dag, alleen als Yorick er een zette (TIP_OVERRIDE of DAILY_OVERRIDE in data/weeks.js). */
 function renderNudge(){
-  const h = new Date().getHours(); let wkI = curWeek(), msg = null;
-  const dayN = Math.floor(Date.now()/864e5);
-  if (!isLocked(wkI)){ const ds = dayDates(wkI), i = ds.findIndex(d=>iso(d)===TODAY), d = i>=0 ? effDay(wkI, i) : null;
-    const trainToday = d && d.type!=="rust" && !S.days[TODAY];
-    if (h >= 5 && h < 12){
-      if (TIP_OVERRIDE[TODAY]) msg = ["☀️","Ochtendtip", TIP_OVERRIDE[TODAY]];
-      else if (trainToday) msg = ["☀️","Ochtendtip","Train je vanochtend? Eet 30–60 min vooraf iets kleins: een banaan, krentenbol of glas chocomelk. Nooit nuchter trainen."];
-      else if (!(S.daily[TODAY]||{}).ready && dayN%3===0) msg = ["☀️","Ochtendtip","Kijk even naar je Oura-score en vul hem hieronder in. Dan weet je hoe zwaar je vandaag kunt gaan."];
-      else { const m = MORNING[dayN % MORNING.length]; msg = ["☀️","Ochtendtip · "+m[0], m[1]]; }
-    }
-    else if (h >= 12 && h < 18 && trainToday) msg = ["💧","Middagtip","Training vandaag? Drink nu alvast een glas water en neem een snack mee voor erna."];
-    else if (h >= 21 || h < 2) msg = ["🌙","Avondtip","Bijna bedtijd. Een bakje kwark nu helpt je spieren vannacht herstellen. Slaap lekker."];
-  }
-  $("nudge").innerHTML = msg ? `<div class="nudge"><span class="nudge-e" aria-hidden="true">${msg[0]}</span><div><div class="nudge-k">${msg[1]}</div>${msg[2]}</div></div>` : "";
+  const t = TIP_OVERRIDE[TODAY] || DAILY_OVERRIDE[TODAY];
+  $("nudge").innerHTML = t ? `<div class="nudge"><span class="nudge-e" aria-hidden="true">💡</span><div><div class="nudge-k">Vandaag</div>${t}</div></div>` : "";
   tipPriority();
 }
 function renderToday(){

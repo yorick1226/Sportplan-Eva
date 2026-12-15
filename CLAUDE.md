@@ -24,7 +24,7 @@ Geen build-stap en geen framework. `index.html` bevat de HTML en laadt de code a
 | `js/ui.js` | `ICONS`, `ic`, `$`, `celebrate`, `toast`, `esc`, `fmtSec` |
 | `data/exercises.js` | `EX`, `SESS`, `ALT`, `EQ`, `NEED`, `WUCD`, `SUPER`, `sesList`, `SESSNAME`, videolinks `MW`/`EXTV`, hints `CUE` |
 | `data/recipes.js` | `R` |
-| `data/weeks.js` | `START` en datumhulpjes, `WEEKS`, `PUBLISHED`, `MSG`, `ICSWEEKS`, `ANCH`, `HABITS`, `TIP_OVERRIDE`, `DAILY_OVERRIDE`, `LOVE_DATES` |
+| `data/weeks.js` | `START` en datumhulpjes, `WEEKS`, `PUBLISHED`, `MSG`, `ICSWEEKS`, `ANCH`, `HABITS`, `TIP_OVERRIDE`, `DAILY_OVERRIDE` |
 | `js/state.js` | `KEY`, `S`, `save()`, `W`, `TODAY`, `dayDates` |
 | `js/sync.js` | Sheet-sync (`SHEET`, `LIVE_HOST`, `shareOn`, `enqueue`, `flush`, `sync*`), `renderShare` |
 | `js/week.js` | Weektab: `renderWeek`, vandaag, gewoontes, gevoel, kralenketting, check-in, toch iets anders (`SWAPS`, `effDay`), extra (`XTRA`) |
@@ -34,7 +34,7 @@ Geen build-stap en geen framework. `index.html` bevat de HTML en laadt de code a
 | `js/pages.js` | Vaste inhoud Training en Gids (draait bij het laden) |
 | `js/food.js` | Eten-tab en idee voor vandaag |
 | `js/export.js` | `buildExport` en de knop "Stuur mijn week" |
-| `js/main.js` | Tabs, herstelvenster, rondleiding, weekopening, dagbericht, liefdesberichten, opstarten (als laatste) |
+| `js/main.js` | Tabs, herstelvenster, rondleiding, weekopening, opstarten (als laatste) |
 
 - In `index.html` staan verder alleen de versiecheck (`APPV`, blijft daar: de app leest hem uit de live `index.html`) en de zoomblokkering.
 - Elk lokaal script en stylesheet heeft `?v=APPV`, zodat de browsercache nooit oude en nieuwe bestanden mengt. Ophogen met `node tools/bump_version.js` (doet `APPV`, alle `?v=` en `CACHE` in `sw.js` tegelijk).
@@ -49,7 +49,7 @@ Geen build-stap en geen framework. `index.html` bevat de HTML en laadt de code a
 - `START`: maandag van week 1 (16 nov 2026). `WEEKS[n]`: per week `days` (7× `D(naam, sub, type, icon, sessie, opts)`), `checkin`, `food`.
   - `opts.time` = tijd voor de agenda, `opts.note` = tip op de dagkaart, `opts.only` = eigen lijst oefeningen.
 - `PUBLISHED`: hoogste week die Eva mag zien. `MSG[n]`: openingszin van de week. `ICSWEEKS`: weken met agendabestand.
-- `DAILY_OVERRIDE` en `TIP_OVERRIDE`: eigen dagbericht en ochtendtip per datum.
+- `TIP_OVERRIDE` en `DAILY_OVERRIDE`: Yoricks eigen tip voor een datum (verschijnt als enige tip bovenaan Week; TIP_OVERRIDE gaat voor). Geen automatische dagberichten of liefdesschermen meer (op verzoek weggehaald, dec 2026).
 - `EX`: oefeningen. Codes A1–A7, B1–B7(b) (kracht), C1–C9 (oude pilates), P1–P9 (pilates thuis A), Q1–Q8 (thuis B). Een bestaande code nooit hergebruiken voor een andere oefening, want logs hangen eraan.
 - `SESS`: sessies (`A`, `B`, `K`, `C`, `CB`). `sesList(d, w)`: pilates thuis A in even weken, B in oneven weken vanaf week 5.
 - `MOVES`: eigen geanimeerde lijnfiguren (SVG). Engine: `mvSolve`, `mvSVG`, `mvAt`, `mvPlay`, `mvBox`, props in `PR`, gloed "voel je/werkt" in `feel`, tweede camerahoek in `v2`.

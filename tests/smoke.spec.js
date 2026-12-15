@@ -10,7 +10,6 @@ test.beforeAll(async ({ browser }) => {
 test("alle vier de tabbladen laden met inhoud en zonder fouten", async ({ page }) => {
   await openApp(page, { date: day.iso });
   await expect(page.locator("#wtitle")).not.toBeEmpty();
-  await expect(page.locator("#daily")).toContainText("Eva");
   await expect(page.locator("#todayDay .day")).toHaveCount(1);
   await expect(page.locator("#days .day")).not.toHaveCount(0);
   await expect(page.locator("#rosary svg .bead")).toHaveCount(await page.evaluate(() => WEEKS.length));
@@ -89,4 +88,12 @@ test("weekopening verschijnt één keer voor een nieuwe week", async ({ page }) 
   await page.reload();
   await page.waitForTimeout(300);
   await expect(page.locator("#opening")).not.toHaveClass(/\bon\b/);
+});
+
+test("geen dagberichten of liefdesschermen meer; alleen Yoricks eigen tip van de dag", async ({ page }) => {
+  await openApp(page, { date: day.iso });
+  await expect(page.locator("#daily, #love, #sig, #starHit")).toHaveCount(0);
+  const tip = await page.evaluate(d => TIP_OVERRIDE[d] || DAILY_OVERRIDE[d] || "", day.iso);
+  if (tip) await expect(page.locator("#nudge")).toContainText(tip.replace(/<[^>]+>/g, "").slice(0, 20));
+  else await expect(page.locator("#nudge")).toBeEmpty();
 });

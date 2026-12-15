@@ -14,7 +14,7 @@ test.beforeAll(async ({ browser }) => {
 /* Alle tekst die Eva kan zien: de pagina zelf en alle data waaruit schermen worden opgebouwd. */
 async function allText(page) {
   return page.evaluate(() => {
-    const data = [WEEKS, R, EX, MSG, DAILY, LOVE, DAILY_OVERRIDE, TIP_OVERRIDE, LOVE_DATES, PRAISE, ROUT, TL, MORNING, CUE, ALT, EQ, WUCD, FUELIDEAS, TOUR.map(f => f())];
+    const data = [WEEKS, R, EX, MSG, DAILY_OVERRIDE, TIP_OVERRIDE, ROUT, TL, CUE, ALT, EQ, WUCD, FUELIDEAS, TOUR.map(f => f())];
     return document.body.textContent + "\n" + JSON.stringify(data);
   });
 }

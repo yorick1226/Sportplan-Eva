@@ -143,5 +143,3 @@ const DAILY_OVERRIDE = {
   "2026-11-18": "Spierpijn van gisteren is normaal en trekt binnen een paar dagen weg. Geniet van je loopje met Noa.",
   "2026-11-19": "Rustdag met je startmeting. Vink ook je gewoontes af als je ze gewoon doet: dan zie je wat er allemaal al lukt."
 };
-/* Eigen momenten van Yorick (verjaardag, jaardag): "2027-01-03": "tekst" */
-const LOVE_DATES = {};
