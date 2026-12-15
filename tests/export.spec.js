@@ -7,14 +7,17 @@ test.beforeAll(async ({ browser }) => {
   krachtDay = await findDay(browser, (d, w) => w === PUBLISHED && d.session && d.session !== "C");
 });
 
-const SECTIONS = ["🏋️ TRAININGEN", "📒 LOGBOEK", "⚠️ BIJZONDERHEDEN TRAINING", "👟 LOPEN", "🧘 REKKEN & MOBILITEIT",
-  "☀️ GEVOEL / OURA", "🥗 ETEN", "🧭 VOLGENDE WEEK", "💬 CHECK-IN"];
+const BASE = ["🏋️ TRAININGEN", "📒 LOGBOEK", "👟 LOPEN", "🧘 REKKEN & MOBILITEIT", "🥗 ETEN", "🧭 VOLGENDE WEEK", "💬 CHECK-IN"];
+const OPTIONAL = ["⚠️ BIJZONDERHEDEN TRAINING", "☀️ GEVOEL / OURA"]; // alleen als er iets ingevuld is
+const SECTIONS = [...BASE, ...OPTIONAL];
 
-test("lege week: export bevat alle secties", async ({ page }) => {
+test("lege week: export bevat de vaste secties, lege extra secties vallen weg", async ({ page }) => {
   await openApp(page, { date: loopDay.iso });
   const txt = await page.evaluate(() => buildExport());
-  for (const s of SECTIONS) expect(txt).toContain(s);
+  for (const s of BASE) expect(txt).toContain(s);
+  for (const s of OPTIONAL) expect(txt).not.toContain(s);
   expect(txt).toContain("(niets gelogd)");
+  expect(txt).toContain("Beschikbaar: -");
 });
 
 test("knop kopieert de export met alles wat ingevuld is", async ({ page, context }) => {
