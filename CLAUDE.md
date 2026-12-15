@@ -30,6 +30,7 @@ Geen build-stap en geen framework. `index.html` bevat de HTML en laadt de code a
 | `js/week.js` | Weektab: `renderWeek`, vandaag-kaart, weeklijst, weekbalk met ‹ › (`renderWeekNav`, `updateProg`), gevoel/Oura, check-in, kralenketting voor Eten (`renderRosary("fsel")`), toch iets anders (`SWAPS`, `effDay`), extra (`XTRA`) |
 | `js/routines.js` | `ROUT`, routinespeler (`openRoutine`, `rtUpdate`, ...) |
 | `js/logger.js` | Logger, rusttimer, records, logboek |
+| `js/growth.js` | Tab Groei (id `tab-training`): `renderGrowth`, kalender, km per week, rustig tempo (`EASY_PACE` 5:45), spagaat |
 | `js/moves.js` | `MOVES` en de animatie-engine, hints, `openMove` |
 | `js/pages.js` | Vaste inhoud Training en Gids (draait bij het laden) |
 | `js/food.js` | Eten-tab en idee voor vandaag |

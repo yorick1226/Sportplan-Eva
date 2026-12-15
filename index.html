@@ -55,16 +55,17 @@
 <!-- ================= TRAINING ================= -->
 <section class="tab" id="tab-training">
   <div class="hero" style="--glow:#ece8e155">
-    <div class="kicker">Trainingsschema · 12 weken</div>
-    <h1>Sterker in 3 fases </h1>
-    <p>16 nov 2026 – 7 feb 2027. Elke zondag stemmen we de week af, dus alles mag schuiven.</p>
+    <div class="kicker">Groei · 16 nov 2026 – 7 feb 2027</div>
+    <h1>Jouw groei</h1>
+    <p>Wat je al gedaan hebt, in één oogopslag.</p>
   </div>
+  <div id="growth"></div>
   <div class="when" data-when="w2"><button class="whenx" aria-label="Verbergen">✕</button><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg> <b>Wanneer kijk je hier?</b> Vóór elke krachttraining (uitleg + bewegend voorbeeld) en erna in je logboek. Loggen zelf doe je via <b>Week → Start &amp; log</b>.</div>
-  <h2>Records</h2>
+  <h2>Kracht</h2>
   <div class="small muted" id="shareLine"></div>
-  <p class="small muted">Wat jouw lichaam kan. Per oefening je beste set.</p>
+  <p class="small muted">Je records: per oefening je beste set. Daaronder je logboek per oefening.</p>
   <div id="records"></div>
-  <h2>Mijn logboek</h2>
+  <h3 class="gh">Logboek</h3>
   <div class="card" id="logbook"></div>
 
   <h2>Je standaardweek</h2>
@@ -271,7 +272,7 @@
 
 <nav class="tabbar"><div class="tabbar-in">
   <button class="tb on" data-t="week"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span>Week</button>
-  <button class="tb" data-t="training"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg></span>Training</button>
+  <button class="tb" data-t="training"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg></span>Groei</button>
   <button class="tb" data-t="eten"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg></span>Eten</button>
   <button class="tb" data-t="gids"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg></span>Gids</button>
 </div></nav>
@@ -285,6 +286,7 @@
 <script src="js/week.js?v=51"></script>
 <script src="js/routines.js?v=51"></script>
 <script src="js/logger.js?v=51"></script>
+<script src="js/growth.js?v=51"></script>
 <script src="js/moves.js?v=51"></script>
 <script src="js/pages.js?v=51"></script>
 <script src="js/food.js?v=51"></script>

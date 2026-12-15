@@ -56,7 +56,7 @@ Elke zondag hoeft dan alleen `data/weeks.js` te veranderen. Optioneel: een klein
 
 ## Stap 1: visueler (hoogste plezier voor Eva)
 
-### 1.1 Scherm "Jouw groei"
+### 1.1 Scherm "Jouw groei" ✅ (dec 2026, `js/growth.js`)
 Nieuw tabblad of bovenaan Training. Alles uit data die er al is:
 - **Kracht:** per oefening een lijngrafiek van het zwaarste gewicht × herhalingen per week, uit `S.logs`, met "+4 kg sinds start".
 - **Lopen:** afstand per week (staafjes) en tempo van de rustige loopjes. Laat zien of ze echt rustig liep.

@@ -17,6 +17,7 @@ test("alle vier de tabbladen laden met inhoud en zonder fouten", async ({ page }
   await expect(page.locator("#tab-week #rosary")).toHaveCount(0);
 
   await tab(page, "training");
+  await expect(page.locator("#growth .gstats")).toHaveCount(1);
   await expect(page.locator("#phases")).not.toBeEmpty();
   await expect(page.locator("#strip")).not.toBeEmpty();
   await expect(page.locator("#exA")).not.toBeEmpty();
