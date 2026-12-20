@@ -21,12 +21,12 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:w6-20261221T000000-0@sportplan-eva
+UID:w6-20261222T000000-1@sportplan-eva
 DTSTAMP:20261220T000000Z
-DTSTART;TZID=Europe/Amsterdam:20261221T083000
-DTEND;TZID=Europe/Amsterdam:20261221T091500
+DTSTART;TZID=Europe/Amsterdam:20261222T083000
+DTEND;TZID=Europe/Amsterdam:20261222T091500
 SUMMARY:👟 Bergloop
-DESCRIPTION:08:30 · 35–40 min op gevoel, vóór het skiën\n\nLopen in de bergen: je tempo zegt deze week niets. Door de hoogte\, heuvels en sneeuw loop je makkelijk 1–2 minuten per km langzamer. Loop op praattempo en kijk naar je tijd.\\nBergop korte pasjes\, bergaf kleine pasjes en niet remmen met je hielen.\\nIjs en sneeuw: geruimde paden\, voeten onder je lichaam\, gladde stukken wandelen. Schoenen met profiel of spikes\, alleen bij daglicht.\\nDaarna lekker skiën\, en drink extra water.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+DESCRIPTION:08:30 · 35–40 min op gevoel\n\nLopen in de bergen: je tempo zegt deze week niets. Door de hoogte\, heuvels en sneeuw loop je makkelijk 1–2 minuten per km langzamer. Loop op praattempo en kijk naar je tijd.\\nBergop korte pasjes\, bergaf kleine pasjes en niet remmen met je hielen.\\nIjs en sneeuw: geruimde paden\, voeten onder je lichaam\, gladde stukken wandelen. Schoenen met profiel of spikes\, alleen bij daglicht.\\nLoop je liever na het skiën? Prima\, maar wel vóór het donker (rond 16:30). Drink extra water.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
 URL:https://yorick1226.github.io/Sportplan-Eva/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -35,10 +35,10 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:w6-20261222T000000-1@sportplan-eva
+UID:w6-20261223T000000-2@sportplan-eva
 DTSTAMP:20261220T000000Z
-DTSTART;TZID=Europe/Amsterdam:20261222T180000
-DTEND;TZID=Europe/Amsterdam:20261222T190000
+DTSTART;TZID=Europe/Amsterdam:20261223T180000
+DTEND;TZID=Europe/Amsterdam:20261223T190000
 SUMMARY:🧘 Core + bovenlichaam (kamer)
 DESCRIPTION:18:00 · 25 min, 3 rondes, geen materiaal\n\nOp je kamer\, zonder materiaal: een handdoek als matje is genoeg. Skiën traint je benen\, dus dit is core en bovenlichaam. 3 rondes\, rust 30 sec. Uitdaging: push-ups op je tenen als dat lukt\, en bij de leg pull 2 tellen boven vasthouden.\n\nPilates C:\n• P3 Push-up-progressie\n• Q3 Leg pull front\n• Q2 Zijplank met beenlift\n• P4 Criss-cross\n• P9 Swan\n• P7 Double-leg stretch\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
 URL:https://yorick1226.github.io/Sportplan-Eva/
@@ -49,10 +49,10 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:w6-20261223T000000-2@sportplan-eva
+UID:w6-20261224T000000-3@sportplan-eva
 DTSTAMP:20261220T000000Z
-DTSTART;TZID=Europe/Amsterdam:20261223T083000
-DTEND;TZID=Europe/Amsterdam:20261223T091500
+DTSTART;TZID=Europe/Amsterdam:20261224T083000
+DTEND;TZID=Europe/Amsterdam:20261224T091500
 SUMMARY:👟 Heuvelloop
 DESCRIPTION:08:30 · ± 35 min · 8 × 45 sec bergop\n\nZo doe je het: 15 minuten rustig inlopen naar een geruimde helling. Dan 8 keer 45 seconden stevig bergop (een paar woorden kunnen zeggen\, geen zinnen)\, en steeds rustig terug naar beneden wandelen. Daarna 10 minuten rustig uitlopen.\\nHeuvels maken je sterk voor de 10 km\, en zijn zachter voor je enkels dan sprinten op vlak.\\nHelling glad of ijzig? Dan geen heuvels\, maar 30 minuten rustig met 6 keer 30 seconden iets sneller op een vlak\, geruimd stuk.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
 URL:https://yorick1226.github.io/Sportplan-Eva/
@@ -63,30 +63,16 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:w6-20261224T000000-3@sportplan-eva
-DTSTAMP:20261220T000000Z
-DTSTART;TZID=Europe/Amsterdam:20261224T180000
-DTEND;TZID=Europe/Amsterdam:20261224T190000
-SUMMARY:🧘 Pilates flow (kamer)
-DESCRIPTION:18:00 · 25 min, 3 rondes\n\nPilates op je kamer\, zonder ring of halters. Je buik werkt hard\, en je benen worden na het skiën weer los. 3 rondes. Uitdaging: bij de teaser 2 tellen boven vasthouden.\n\nPilates C:\n• P1 The Hundred\, benen gestrekt\n• Q1 Teaser-voorbereiding\n• Q4 Saw\n• Q5 Single-leg kick\n• Q6 Glute bridge op 1 been\n• Q2 Zijplank met beenlift\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
-URL:https://yorick1226.github.io/Sportplan-Eva/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Over 30 min: Pilates flow (kamer). Eet iets kleins 🍌
-TRIGGER:-PT30M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:w6-20261225T000000-4@sportplan-eva
 DTSTAMP:20261220T000000Z
 DTSTART;TZID=Europe/Amsterdam:20261225T100000
-DTEND;TZID=Europe/Amsterdam:20261225T104500
-SUMMARY:👟 Kerstloopje 
-DESCRIPTION:Optioneel · 20–30 min, genieten\n\nFijne kerst\, monkey! Zin in een kerstloopje door de sneeuw? 20–30 minuten\, helemaal op gevoel en zonder doel. Geen zin? Dan is een wandeling ook perfect.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+DTEND;TZID=Europe/Amsterdam:20261225T110000
+SUMMARY:🧘 Kerst + pilates flow
+DESCRIPTION:10:00 · optioneel, 20–25 min rustig\n\nFijne kerst\, monkey! Geen loop vandaag\, je benen rusten uit voor de lange loop van morgen. Zin om te bewegen? Een rustige pilates flow op je kamer\, zonder ring of halters. Je buik werkt hard\, en je benen worden na het skiën weer los. 3 rondes. Uitdaging: bij de teaser 2 tellen boven vasthouden.\n\nPilates C:\n• P1 The Hundred\, benen gestrekt\n• Q1 Teaser-voorbereiding\n• Q4 Saw\n• Q5 Single-leg kick\n• Q6 Glute bridge op 1 been\n• Q2 Zijplank met beenlift\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
 URL:https://yorick1226.github.io/Sportplan-Eva/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Over 30 min: Kerstloopje . Eet iets kleins 🍌
+DESCRIPTION:Over 30 min: Kerst + pilates flow. Eet iets kleins 🍌
 TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
