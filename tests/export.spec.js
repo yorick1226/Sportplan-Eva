@@ -1,10 +1,12 @@
 // Export ("Stuur mijn week naar Yorick"): bevat alle secties en wat Eva invulde. Plus eten en de veiligheid van de Sheet-sync.
 const { test, expect, findDay, openApp, stored, tab } = require("./helpers");
 
-let loopDay, krachtDay;
+let loopDay, krachtDay, kgDay;
 test.beforeAll(async ({ browser }) => {
   loopDay = await findDay(browser, (d, w) => w === PUBLISHED && d.type === "loop" && !d.session && !d.opts.done);
-  krachtDay = await findDay(browser, (d, w) => w === PUBLISHED && d.session && d.session !== "C");
+  krachtDay = await findDay(browser, (d, w) => w === PUBLISHED && d.session && (d.session !== "C" || !!d.opts.only));
+  kgDay = await findDay(browser, d => (d.session === "A" || d.session === "B") && !d.opts.only && !d.opts.done); // oefening mét gewicht
+
 });
 
 const BASE = ["🏋️ TRAININGEN", "📒 LOGBOEK", "👟 LOPEN", "🧘 REKKEN & MOBILITEIT", "🥗 ETEN", "🧭 VOLGENDE WEEK", "💬 CHECK-IN"];
@@ -48,7 +50,7 @@ test("knop kopieert de export met alles wat ingevuld is", async ({ page, context
   const txt = await page.evaluate(() => navigator.clipboard.readText());
   for (const s of SECTIONS) expect(txt).toContain(s);
   expect(txt).toContain(`${firstEx} `);
-  expect(txt).toContain("14kg×10, 14kg×9");
+  expect(txt).toMatch(/14kg×10, 14kg×9|: 10, 9/); // kg-oefening of oefening zonder gewicht
   expect(txt).toContain("voelde niet goed: knie");
   expect(txt).toContain("5 km in 30 min (6:00 min/km)");
   expect(txt).toContain("➕ Extra: Fietsen / spinning · 20 min · zwaarte 4/10");
@@ -112,7 +114,7 @@ test("back-upcode herstellen voegt gegevens samen", async ({ page }) => {
 
 test("sync naar de Sheet (live host nagebootst): training, sets en extra komen in de verzending", async ({ page, context }) => {
   context._sheetAllow = true; // onderschept: er gaat niets echt naar buiten
-  await openApp(page, { date: krachtDay.iso });
+  await openApp(page, { date: kgDay.iso });
   await page.evaluate(() => { shareOn = () => true; });
   await page.locator("#todayDay [data-log]").click();
   const lx = page.locator("#mBody .lx").first();

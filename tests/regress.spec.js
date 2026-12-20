@@ -27,7 +27,7 @@ test.beforeAll(async ({ browser }) => {
     execSync(`git archive ${ref} | tar -x -C "${tmp}"`, { cwd: ROOT, shell: "/bin/bash" });
     try { fs.renameSync(tmp, dir); } catch (e) { fs.rmSync(tmp, { recursive: true, force: true }); }
   }
-  day = await findDay(browser, (d, w) => w === PUBLISHED && d.session && d.session !== "C");
+  day = await findDay(browser, (d, w) => w === PUBLISHED && d.session && (d.session !== "C" || !!d.opts.only));
 });
 
 test("opgeslagen data van de vorige versie blijft zichtbaar en bruikbaar", async ({ page }) => {

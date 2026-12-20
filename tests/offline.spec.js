@@ -4,7 +4,7 @@ const { test, expect, findDay, openApp, tab } = require("./helpers");
 
 let day;
 test.beforeAll(async ({ browser }) => {
-  day = await findDay(browser, (d, w) => w === PUBLISHED && d.session && d.session !== "C");
+  day = await findDay(browser, (d, w) => w === PUBLISHED && d.session && (d.session !== "C" || !!d.opts.only));
 });
 
 test("na één bezoek werkt de app offline, ook de losse js/css-bestanden", async ({ page, context }) => {

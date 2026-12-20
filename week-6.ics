@@ -1,0 +1,93 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Eva Sportplan//NL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Europe/Amsterdam
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:w6-20261221T000000-0@sportplan-eva
+DTSTAMP:20261220T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261221T083000
+DTEND;TZID=Europe/Amsterdam:20261221T091500
+SUMMARY:👟 Verkenningsloop
+DESCRIPTION:08:30 · 25–30 min op gevoel\n\nReisdag of eerste dag? Dan mag dit ook een wandeling worden.\\nLopen in de bergen: je tempo zegt deze week niets. Door de hoogte\, heuvels en sneeuw loop je makkelijk 1–2 minuten per km langzamer. Loop op praattempo en kijk naar je tijd\, niet naar je km.\\nBergop mag je wandelen. Bergaf: kleine pasjes\, niet remmen met je hielen.\\nIjs en sneeuw: loop op geruimde paden\, kleine pasjes\, voeten onder je lichaam. Gladde stukken: gewoon wandelen. Schoenen met profiel (trail)\, of spikes onder je schoenen als je die hebt. Alleen bij daglicht.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Verkenningsloop. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w6-20261222T000000-1@sportplan-eva
+DTSTAMP:20261220T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261222T180000
+DTEND;TZID=Europe/Amsterdam:20261222T190000
+SUMMARY:🧘 Core + bovenlichaam (kamer)
+DESCRIPTION:18:00 · 20–25 min, geen materiaal\n\nEen training voor op je kamer: geen halters\, geen ring nodig\, alleen een handdoek als matje. Skiën traint je benen al\, dus vandaag core en bovenlichaam. 3 rondes\, rust 30 sec.\n\nPilates C:\n• P3 Push-up-progressie\n• Q3 Leg pull front\n• Q2 Zijplank met beenlift\n• P4 Criss-cross\n• P9 Swan\n• P7 Double-leg stretch\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Core + bovenlichaam (kamer). Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w6-20261223T000000-2@sportplan-eva
+DTSTAMP:20261220T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261223T083000
+DTEND;TZID=Europe/Amsterdam:20261223T091500
+SUMMARY:👟 Rustige loop
+DESCRIPTION:08:30 · 30–40 min op gevoel\n\nOp praattempo\, en op tijd\, niet op afstand. Kies een route met een paar heuvels: bergop korte pasjes of wandelen\, boven even uitblazen. Geen ijs: anders draaien.\\nNa een dag skiën zware benen? Dan 20 minuten of een wandeling. Drink extra water: in de bergen droog je sneller uit.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Rustige loop. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w6-20261224T000000-3@sportplan-eva
+DTSTAMP:20261220T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261224T180000
+DTEND;TZID=Europe/Amsterdam:20261224T190000
+SUMMARY:🧘 Pilates flow (kamer)
+DESCRIPTION:18:00 · 25 min, geen materiaal\n\nRustige pilates op je kamer\, zonder ring of halters. Fijn op kerstavond: rustig\, maar je buik werkt wel. 3 rondes.\n\nPilates C:\n• P1 The Hundred\, benen gestrekt\n• Q1 Teaser-voorbereiding\n• Q4 Saw\n• Q5 Single-leg kick\n• Q6 Glute bridge op 1 been\n• Q2 Zijplank met beenlift\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Pilates flow (kamer). Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w6-20261226T000000-5@sportplan-eva
+DTSTAMP:20261220T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261226T090000
+DTEND;TZID=Europe/Amsterdam:20261226T094500
+SUMMARY:👟 Loop of skidag
+DESCRIPTION:Optioneel · 30 min op gevoel\n\nAlleen als je zin hebt en je benen goed voelen. Ga je de hele dag skiën? Dan is dat je training en laat je de loop zitten. Een extra loop of skidag kun je toevoegen met ➕ Extra.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Loop of skidag. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -41,11 +41,11 @@ const SWAPS = {
   loop:{n:"Hardlopen", type:"loop", e:"👟"}, A:{n:"Kracht A", type:"kracht", session:"A", e:"🏋️"}, B:{n:"Kracht B", type:"kracht", session:"B", e:"🏋️"},
   pthuis:{n:"Pilates thuis", type:"pilates", session:"C", pm:"thuis", e:"🧘‍♀️"}, pstudio:{n:"Pilates-les", type:"pilates", session:"C", pm:"studio", e:"📍"},
   tennis:{n:"Tennis", type:"tennis", e:"🎾"}, wandel:{n:"Wandelen", type:"rust", icon:"steps", e:"🚶‍♀️"}, fiets:{n:"Fietsen / spinning", type:"rust", icon:"dash", e:"🚲"},
-  rust:{n:"Rust genomen", type:"rust", e:"🌙"}, anders:{n:"Iets anders", type:"rust", icon:"star", e:"✨"}
+  ski:{n:"Skiën / snowboarden", type:"rust", icon:"star", e:"⛷️"}, rust:{n:"Rust genomen", type:"rust", e:"🌙"}, anders:{n:"Iets anders", type:"rust", icon:"star", e:"✨"}
 };
 /* Extra training bovenop het plan (meerdere per dag mogelijk) */
 const XTRA = {loop:{n:"Hardlopen",e:"👟"}, kracht:{n:"Krachttraining",e:"🏋️"}, pilates:{n:"Pilates",e:"🧘‍♀️"}, tennis:{n:"Tennis",e:"🎾"},
-  wandel:{n:"Wandelen",e:"🚶‍♀️"}, fiets:{n:"Fietsen / spinning",e:"🚲"}, rek:{n:"Rekken / yoga",e:"🤸‍♀️"}, anders:{n:"Iets anders",e:"✨"}};
+  wandel:{n:"Wandelen",e:"🚶‍♀️"}, fiets:{n:"Fietsen / spinning",e:"🚲"}, rek:{n:"Rekken / yoga",e:"🤸‍♀️"}, ski:{n:"Skiën / snowboarden",e:"⛷️"}, anders:{n:"Iets anders",e:"✨"}};
 const xName = x => (x.t==="anders" && x.label) ? x.label : (XTRA[x.t]||XTRA.anders).n;
 const xLine = x => xName(x)+(x.min?" · "+x.min+" min":"")+(x.km?" · "+x.km+" km":"")+(x.rpe?" · zwaarte "+x.rpe+"/10":"");
 function effDay(w, i){
@@ -69,18 +69,19 @@ function renderWeek(){
     const d = effDay(W, i);
     const div = document.createElement("div"); div.className = "day"+(isToday?" today"+(S.days[key]?"":" open"):"")+(renderWeek._last===key && !(isToday && !S.days[key])?" open":"");
     let body = d.opts.note ? `<div class="tip">${d.opts.note}</div>` : "", wuH = "", prep = "", main = "";
-    const wType = d.session==="K" ? "kracht" : (d.session==="C" ? ((S.pmode||{})[key]==="thuis" ? "pilates" : null) : (WUCD[d.type] ? d.type : null));
+    const fixedHome = d.session==="C" && !!d.opts.only; /* vaste thuistraining (bv. op vakantie): geen keuze les/thuis */
+    const wType = d.session==="K" ? "kracht" : (d.session==="C" ? ((fixedHome || (S.pmode||{})[key]==="thuis") ? "pilates" : null) : (WUCD[d.type] ? d.type : null));
     const isTennisDay = /tennis/i.test(d.name) && d.type!=="tennis";
     if (wType) wuH = wucd(wType,"wu", isTennisDay?"lopen":"") + (isTennisDay ? wucd("tennis","wu","tennis") : "");
     const isPil = d.session==="C";
-    const pm = (S.pmode||{})[key];
-    if (isPil){
+    const pm = fixedHome ? "thuis" : (S.pmode||{})[key];
+    if (isPil && !fixedHome){
       body += `<p class="small" style="margin-top:10px"><b>Hoe doe je pilates deze keer?</b></p><div class="pmode"><button data-pm="studio" class="${pm==='studio'?'on':''}"><span>📍</span>Les in een studio</button><button data-pm="thuis" class="${pm==='thuis'?'on':''}"><span>🏠</span>Thuis met schema</button></div>`;
       if (!pm) body += `<p class="small muted" style="margin-top:8px"><b>Aanrader: een les bij een studio</b> (matpilates of reformer). Zwaarder, en een docent let op je techniek. Thuis? Dan volg je het schema hieronder, met je pilatesring en 2 lichte halters.</p>`;
       if (pm==="studio") body += `<div class="tip">📍 Geniet van je les! Geen schema nodig. Zin in iets extra's? Doe na de les alleen de push-ups en de bridge met ring, 2 sets.</div>` + ["P3","P5"].map(k=>exRow(k,"2 sets, optioneel")).join("") + `<p class="small muted" style="margin-top:8px">Tip: matpilates is goedkoper en lijkt op dit schema; reformer is pittiger en werkt met veren. Beide zijn prima.</p>`;
     }
     if (d.session && (!isPil || pm==="thuis")){
-      if (isPil) prep += `<div class="tip">🧺 <b>Nodig thuis:</b> yogamat, mini-band, lange weerstandsband. Zie Gids → Naslag → Benodigdheden.</div>`;
+      if (isPil) prep += fixedHome ? `<div class="tip">🧺 <b>Geen materiaal nodig:</b> een matje of handdoek is genoeg.</div>` : `<div class="tip">🧺 <b>Nodig thuis:</b> yogamat, pilatesring en 2 lichte halters. Zie Gids → Naslag → Benodigdheden.</div>`;
       const list = sesList(d, W);
       prep += `<details class="exlist"><summary><span class="s-main">🏋️ ${list.length} oefeningen<span class="s-sub">Uitleg en voorbeeld per oefening</span></span></summary>` + list.map(k=>{ const t=targetFor(k,W,d.opts); return exRow(k, t.sets+" × "+t.reps+" · rust "+fmtSec(t.rest)); }).join("") + `</details>`;
       main += `<button class="btn go" data-log="${key}">▶ Start & log training</button>`;
