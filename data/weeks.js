@@ -132,6 +132,15 @@ const ANCH = {4:" Fase 1 klaar",6:" Kerst · wintersport",7:" Oud & nieuw",8:" I
 const PHASENAME = w => w===0?"Proefweek":(w<=4?"Fase 1 · techniek leren":(w<=8?"Fase 2 · opbouwen":"Fase 3 · sterker worden"));
 const HABITS = [["steps","10.000+ stappen","Dat doe je al, ga zo door"],["plate","3 maaltijden, niets overgeslagen","Gemist? Kijk bij Eten → Maaltijd vergeten"],["egg","Eiwit bij elk eetmoment","Skyr, kwark, ei, kip, tofu…"],["drop","Fles water mee","Lichtgele plas = goed"]];
 /* Ochtendtip voor een specifieke datum (gaat voor de standaardtip) */
+/* Persoonlijke kaart van Yorick: verschijnt bovenaan Week op deze datums (dicht, Eva tikt om te openen). */
+const LETTERS = [
+  { dates:["2026-12-25","2026-12-26"], title:"Kerstpost voor jou 💌", sub:"Van Yorick · tik om te openen", body:[
+    "Lieve Eva,",
+    "Wat ben ik blij dat jij weer een mooie plek in mijn leven hebt. Ik geniet van alle kleine en grote momenten samen en kijk met een warm gevoel terug op het afgelopen jaar. Ik hoop dat we nog heel veel mooie herinneringen mogen maken. Heel veel succes straks ook in Berlijn, je bent een topper.",
+    "Hele fijne kerst, lieve Monkey. ❤️",
+    "Liefs, Yorick"] }
+];
+
 const TIP_OVERRIDE = {
   "2026-12-18": "Vandaag eerst de InBody-scan, dus nog even niet ontbijten. Banaan in je tas: die eet je direct na de scan, minstens 20 minuten voor je gaat trainen.",
   "2026-11-24": "Vandaag eerst de InBody-scan, dus nog even niet ontbijten. Neem een banaan mee in je tas: die eet je direct na de scan, minstens 20 minuten voor je gaat trainen.",

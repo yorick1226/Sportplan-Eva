@@ -14,7 +14,7 @@
 <title>Eva's sportplan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=57">
+<link rel="stylesheet" href="css/app.css?v=58">
 </head>
 <body>
 <div class="wrap">
@@ -28,6 +28,7 @@
     <div class="wbar-t"><span id="progTxt"></span><span id="countdown"></span></div></div>
   </header>
 
+  <div id="letter"></div>
   <div id="todayDay"></div>
   <div id="dayDone"></div>
   <div class="todayfeel" id="todayCard">
@@ -289,24 +290,24 @@
   <button class="tb" data-t="gids"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg></span>Gids</button>
 </div></nav>
 
-<script src="js/ui.js?v=57"></script>
-<script src="data/exercises.js?v=57"></script>
-<script src="data/recipes.js?v=57"></script>
-<script src="data/weeks.js?v=57"></script>
-<script src="js/state.js?v=57"></script>
-<script src="js/sync.js?v=57"></script>
-<script src="js/week.js?v=57"></script>
-<script src="js/routines.js?v=57"></script>
-<script src="js/logger.js?v=57"></script>
-<script src="js/growth.js?v=57"></script>
-<script src="js/moves.js?v=57"></script>
-<script src="js/pages.js?v=57"></script>
-<script src="js/food.js?v=57"></script>
-<script src="js/export.js?v=57"></script>
-<script src="js/main.js?v=57"></script>
+<script src="js/ui.js?v=58"></script>
+<script src="data/exercises.js?v=58"></script>
+<script src="data/recipes.js?v=58"></script>
+<script src="data/weeks.js?v=58"></script>
+<script src="js/state.js?v=58"></script>
+<script src="js/sync.js?v=58"></script>
+<script src="js/week.js?v=58"></script>
+<script src="js/routines.js?v=58"></script>
+<script src="js/logger.js?v=58"></script>
+<script src="js/growth.js?v=58"></script>
+<script src="js/moves.js?v=58"></script>
+<script src="js/pages.js?v=58"></script>
+<script src="js/food.js?v=58"></script>
+<script src="js/export.js?v=58"></script>
+<script src="js/main.js?v=58"></script>
 <script>if("serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 /* Staat de app nog open van eerder? Bij terugkomen even kijken of er een nieuwe versie is, en dan verversen (niet tijdens een training). */
-const APPV = "57"; let lastCheck = Date.now();
+const APPV = "58"; let lastCheck = Date.now();
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState!=="visible" || location.protocol!=="https:" || Date.now()-lastCheck < 60000) return; lastCheck = Date.now();
   fetch("./?v="+Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const APPV = "(\d+)"/); if(m && m[1]!==APPV && !document.getElementById("modal").classList.contains("on")) location.reload(); }).catch(()=>{}); });</script>
 <div id="mvov" class="mvov"></div>

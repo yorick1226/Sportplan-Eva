@@ -216,8 +216,12 @@ function renderFeelVis(){
   const train = ti>=0 && effDay(cw,ti) && effDay(cw,ti).type!=="rust", st = S.daily[TODAY] || {};
   $("todayCard").style.display = (train || st.feel!==undefined || st.ready) ? "" : "none";
 }
+function renderLetter(){
+  const l = (typeof LETTERS!=="undefined" ? LETTERS : []).find(x=>x.dates.includes(TODAY));
+  $("letter").innerHTML = l ? `<details class="letter"><summary><span class="s-main">${esc(l.title)}<span class="s-sub">${esc(l.sub)}</span></span></summary><div class="letter-body">${l.body.map((p,i)=>`<p${i===l.body.length-1?' class="sig"':''}>${esc(p)}</p>`).join("")}</div></details>` : "";
+}
 function renderToday(){
-  renderNudge();
+  renderNudge(); renderLetter();
   const st = S.daily[TODAY] || {};
   $("feel").innerHTML = FEELS.map((f,i)=>`<button data-f="${i}" class="${st.feel===i?'on':''}"><span>${ic(f[0])}</span>${f[1]}</button>`).join("");
   $("feel").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ S.daily[TODAY]=Object.assign(S.daily[TODAY]||{}, {feel:+b.dataset.f}); save(); renderToday(); }));
