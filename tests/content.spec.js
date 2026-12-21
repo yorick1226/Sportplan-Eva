@@ -29,6 +29,12 @@ test("nooit 'dik', 'steviger', kcal of calorieën", async ({ page }) => {
   expect(bad).toEqual([]);
 });
 
+test("geen wegen of uiterlijk: 'weegschaal', 'strakker'", async ({ page }) => {
+  await openApp(page, { date: day.iso });
+  const bad = (await allText(page)).match(/.{0,30}(weegschaal|strakker).{0,30}/gi) || [];
+  expect(bad).toEqual([]);
+});
+
 test("geen walnoot in recepten (alleen als waarschuwing)", async ({ page }) => {
   await openApp(page, { date: day.iso });
   const recipes = await page.evaluate(() => JSON.stringify(R));

@@ -14,7 +14,7 @@
 <title>Eva's sportplan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=58">
+<link rel="stylesheet" href="css/app.css?v=59">
 </head>
 <body>
 <div class="wrap">
@@ -92,7 +92,7 @@
   <div class="hero" style="--glow:#c4bdb355">
     <div class="kicker">Gids</div>
     <h1>Zo werkt je programma </h1>
-    <p>Sterker, strakker en leniger in 12 weken, met een plan dat in je week past.</p>
+    <p>Sterker, fitter en leniger in 12 weken, met een plan dat in je week past.</p>
   </div>
   <div class="when" data-when="w3"><button class="whenx" aria-label="Verbergen">✕</button><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg> <b>Wanneer kijk je hier?</b> Eén keer rustig doorlezen in week 0. Daarna alleen terugkijken als je iets wilt weten (meten, InBody, rust, cyclus).</div>
   <h2>Jouw avontuur</h2>
@@ -142,8 +142,8 @@
     <p>'Toned' is <b>spier die vorm geeft</b>, plus een goede houding. Spier en vet zijn twee verschillende dingen. Dit programma bouwt spier.</p>
     <div id="fatmuscle"></div>
     <ul class="small">
-      <li><b>Een kilo is een kilo</b>, maar spier is compacter. Je kunt zwaarder worden en er strakker uitzien.</li>
-      <li><b>De weegschaal meet alles:</b> water, eten, vocht in je spieren. 1–2 kg schommeling per dag is normaal.</li>
+      <li><b>Sterker worden is het doel</b>, geen getal. Meer spier maakt tillen, lopen en pilates makkelijker.</li>
+      <li><b>Meet wat je kan:</b> zwaarder tillen, langer lopen, dieper in je spagaat. Dat zie je terug in Groei.</li>
       <li><b>'Skinny fat' en 'toned' kunnen hetzelfde wegen.</b> Het verschil is de spier eronder.</li>
       <li><b>Extreem gespierd word je niet per ongeluk.</b></li>
     </ul>
@@ -154,7 +154,7 @@
   <div class="card">
     <div class="phase" style="border-left-color:var(--loop)"><b>Na 4 weken</b><span class="small">Techniek zit erin, gewichten gaan omhoog, meer energie.</span></div>
     <div class="phase" style="border-left-color:var(--pilates)"><b>Na 8 weken</b><span class="small">Duidelijk sterker, kleding zit anders, misschien je eerste push-up.</span></div>
-    <div class="phase" style="border-left-color:var(--kracht)"><b>Na 12 weken</b><span class="small">Sterker en strakker, betere houding. Een grote zichtbare verandering kost meestal 6–12 maanden: dit is het begin.</span></div>
+    <div class="phase" style="border-left-color:var(--kracht)"><b>Na 12 weken</b><span class="small">Sterker, fitter en een betere houding. Sterker worden stopt niet na 12 weken: dit is het begin.</span></div>
   </div>
   </div></details>
   <details class="exdet"><summary><span class="s-main">Herstel, slaap & Oura</span></summary><div class="dbody">
@@ -290,24 +290,24 @@
   <button class="tb" data-t="gids"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg></span>Gids</button>
 </div></nav>
 
-<script src="js/ui.js?v=58"></script>
-<script src="data/exercises.js?v=58"></script>
-<script src="data/recipes.js?v=58"></script>
-<script src="data/weeks.js?v=58"></script>
-<script src="js/state.js?v=58"></script>
-<script src="js/sync.js?v=58"></script>
-<script src="js/week.js?v=58"></script>
-<script src="js/routines.js?v=58"></script>
-<script src="js/logger.js?v=58"></script>
-<script src="js/growth.js?v=58"></script>
-<script src="js/moves.js?v=58"></script>
-<script src="js/pages.js?v=58"></script>
-<script src="js/food.js?v=58"></script>
-<script src="js/export.js?v=58"></script>
-<script src="js/main.js?v=58"></script>
+<script src="js/ui.js?v=59"></script>
+<script src="data/exercises.js?v=59"></script>
+<script src="data/recipes.js?v=59"></script>
+<script src="data/weeks.js?v=59"></script>
+<script src="js/state.js?v=59"></script>
+<script src="js/sync.js?v=59"></script>
+<script src="js/week.js?v=59"></script>
+<script src="js/routines.js?v=59"></script>
+<script src="js/logger.js?v=59"></script>
+<script src="js/growth.js?v=59"></script>
+<script src="js/moves.js?v=59"></script>
+<script src="js/pages.js?v=59"></script>
+<script src="js/food.js?v=59"></script>
+<script src="js/export.js?v=59"></script>
+<script src="js/main.js?v=59"></script>
 <script>if("serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 /* Staat de app nog open van eerder? Bij terugkomen even kijken of er een nieuwe versie is, en dan verversen (niet tijdens een training). */
-const APPV = "58"; let lastCheck = Date.now();
+const APPV = "59"; let lastCheck = Date.now();
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState!=="visible" || location.protocol!=="https:" || Date.now()-lastCheck < 60000) return; lastCheck = Date.now();
   fetch("./?v="+Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const APPV = "(\d+)"/); if(m && m[1]!==APPV && !document.getElementById("modal").classList.contains("on")) location.reload(); }).catch(()=>{}); });</script>
 <div id="mvov" class="mvov"></div>
