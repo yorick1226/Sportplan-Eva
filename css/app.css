@@ -641,3 +641,82 @@ body.t-winter #todayDay .day:before{content:"";position:absolute;left:10px;right
 .bd.now{box-shadow:inset 0 0 0 1px var(--ink),0 0 0 3px var(--bg),0 0 0 4px var(--ag)}
 .bd.cp{background:transparent;box-shadow:none;border:1px dashed var(--edge)}
 .knot{display:inline-block;flex:none;vertical-align:middle}
+
+/* ===== Noir Argent · stap 1: logger ===== */
+#modal{background:var(--bg)}
+#modal .m-head{background:rgba(7,7,7,.96)!important;border-bottom:1px solid var(--line)}
+#modal .m-head b{font-family:var(--disp)!important;font-weight:400!important;font-size:1.35rem!important;letter-spacing:-.005em}
+#modal .m-back{color:var(--pt);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.lv-bar{display:flex;flex-direction:column;gap:12px;margin:4px 0 18px}
+.lv-seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid #3A3A3F}
+.lv-seg button{min-height:46px;background:none;border:0;border-right:1px solid var(--line);color:var(--pt);font:inherit;font-size:.9rem;cursor:pointer}
+.lv-seg button:last-child{border-right:0}
+.lv-seg button[aria-pressed=true]{background:var(--ink);color:#070707;font-weight:600}
+.lv-beads{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:12px}.lv-beads .gap{width:8px}
+/* lijst: geen kaarten maar haarlijnen */
+#modal .lx{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:20px 0 18px!important;margin:0!important}
+#modal .lx-h .ex-name b{font-family:var(--disp);font-weight:400;font-size:1.45rem;line-height:1.1;letter-spacing:-.005em}
+#modal .ex-n{background:none!important;color:var(--ag);border:1px solid #3A3A3F;border-radius:0;padding:3px 6px;font-size:.7rem;letter-spacing:.08em}
+#modal .lx-h .vid{background:none;border:1px solid #3A3A3F;border-radius:0;color:var(--pt);min-height:36px}
+#modal .target span{background:none!important;border-radius:0;padding:0 10px 0 0;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ag)}
+#modal .prev{color:var(--ag)}
+#modal .sugg{background:none;border:0;border-left:1px solid var(--edge);border-radius:0;padding:4px 0 4px 12px;color:var(--pt)}
+#modal .same{order:4;align-self:flex-start;background:none;border:0;color:var(--pt);font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0;cursor:pointer}
+#modal .setrow.hdr{font-size:.68rem;letter-spacing:.16em;color:var(--ag)}
+#modal .setrow .sn{font-family:var(--disp);font-size:1.3rem;font-weight:400;color:var(--ink)}
+#modal .setrow input{background:transparent;border:0;border-bottom:1px solid #3A3A3F;border-radius:0;color:var(--ink);font-family:var(--sans);font-size:1.15rem;font-weight:500}
+#modal .setrow input:focus{outline:0;border-bottom-color:var(--ink)}
+#modal .setrow input::placeholder{color:var(--ox)}
+/* ✓ wordt een kraal: leeg = nog te doen, zilver = gedaan */
+#modal .sok{width:46px;height:46px;border:0!important;background:none!important;color:transparent!important;position:relative;border-radius:50%}
+#modal .sok::before{content:"";position:absolute;inset:10px;border-radius:50%;background:#121214;box-shadow:inset 0 0 0 1px var(--edge),inset 4px 4px 0 -2px rgba(255,255,255,.07);transition:background .25s,box-shadow .25s}
+#modal .sok.on::before{background:var(--pt);box-shadow:inset 0 0 0 1px #F4F4F6,inset 0 0 0 5px var(--pt),inset 0 0 0 6px #7E7E85;animation:beadpop .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes beadpop{0%{transform:scale(.7)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
+#modal .restbtn{background:none;border:1px solid #3A3A3F;border-radius:0!important;color:var(--pt);font-weight:500}
+#modal .exopts{border-top:1px solid var(--line)!important}
+#modal .altbox{background:none;border:0;border-left:1px solid var(--pt);border-radius:0;color:var(--pt)}
+#modal details,#modal .card{background:none;border:0;border-top:1px solid var(--line);border-radius:0!important}
+/* afronden-knop en terug */
+.m-dock{background:linear-gradient(to top,#070707 60%,rgba(7,7,7,0))!important}
+.m-dock .rt-main{background:var(--ink)!important;color:#070707!important;border-radius:0!important;font-weight:600;letter-spacing:.02em}
+.m-dock .rt-sec{background:none!important;border:1px solid #3A3A3F!important;color:var(--ink)!important;border-radius:0!important}
+/* rusttimer */
+.timer{background:#0E0E10!important;border:1px solid #3A3A3F!important;border-radius:0!important}
+.timer .t{font-family:var(--disp)!important;font-size:2.1rem!important;font-variant-numeric:tabular-nums lining-nums}
+.timer .lab{color:var(--ag)!important;letter-spacing:.04em}
+.timer button{background:none!important;border:1px solid #3A3A3F!important;border-radius:0!important;min-height:44px}
+.timer .tbar{background:#1C1C1F!important}.timer #tBar{background:var(--pt)!important}
+/* één set, groot */
+#mBody.one>:not(.lv-bar):not(#oneV){display:none!important}
+.lv-one{text-align:center;padding-bottom:12px}
+.lv-kick{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ag);margin:6px 0 0}
+.lv-name{font-family:var(--disp);font-weight:400;font-size:clamp(1.9rem,8vw,2.3rem);line-height:1.05;margin:10px 0 0}
+.lv-alt{font-size:.9rem;color:var(--pt);border-left:1px solid var(--pt);text-align:left;padding:4px 0 4px 12px;margin:14px 0 0}
+.lv-set{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ag);margin:20px 0 4px}
+.lv-num{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:8px;margin-top:10px}
+.lv-step{width:64px;height:64px;border:1px solid #3A3A3F;background:none;color:var(--pt);font:300 1.8rem/1 var(--sans);cursor:pointer}
+.lv-step:active{background:var(--ink);color:#070707}
+.lv-v{font-family:var(--disp);font-size:clamp(4.4rem,22vw,6.2rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.lv-num+.lv-num .lv-v{font-size:clamp(3.6rem,17vw,4.8rem)}
+.lv-l{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ag);margin-top:4px}
+.lv-prev{font-size:.88rem;color:var(--ag);margin:16px 0 0}
+.lv-cta{display:block;width:100%;height:58px;margin-top:18px;background:var(--ink);color:#070707;border:0;font:600 1rem var(--sans);letter-spacing:.02em;cursor:pointer}
+.lv-links{display:flex;justify-content:space-between;gap:6px;margin-top:6px}
+.lv-links button{background:none;border:0;color:var(--pt);font:inherit;font-size:.86rem;min-height:44px;padding:0 2px;cursor:pointer}
+.lv-links button[disabled]{opacity:.35}
+.lv-done{text-align:center;padding:24px 0}.lv-done .knot{display:block;margin:0 auto}
+.lv-done h2{font-family:var(--disp);font-weight:400;font-size:2rem;margin:16px 0 6px}
+@media (prefers-reduced-motion:reduce){#modal .sok.on::before{animation:none}}
+.timer .lab{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* in "Eén set, groot" ligt de rusttimer over de onderste balk (Terug / Training klaar), zodat hij "Set gedaan" en de weergaveknoppen vrij laat */
+body.lv-on .modal.on ~ .timer{bottom:0;left:0;right:0;border-width:1px 0 0!important;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+@media (max-height:760px){.lv-v{font-size:clamp(3.8rem,19vw,5rem)}.lv-num+.lv-num .lv-v{font-size:clamp(3.2rem,15vw,4rem)}.lv-step{width:56px;height:56px}.lv-num{grid-template-columns:56px minmax(0,1fr) 56px}.lv-set{margin-top:14px}}
+.lv-num label{display:block}
+input.lv-v{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid transparent;border-radius:0;padding:0;color:var(--ink);text-align:center;-moz-appearance:textfield}
+input.lv-v::-webkit-outer-spin-button,input.lv-v::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input.lv-v:focus{outline:0;border-bottom-color:var(--ag)}
+input.lv-v::placeholder{color:var(--edge)}
+.lv-l{display:block}
+#oneV input.lv-v{font-family:var(--disp);font-weight:400;font-size:clamp(4.4rem,22vw,6.2rem)!important;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:lining-nums;height:auto;min-height:0;box-shadow:none}
+#oneV .lv-num+.lv-num input.lv-v{font-size:clamp(3.6rem,17vw,4.8rem)!important}
+@media (max-height:760px){#oneV input.lv-v{font-size:clamp(3.8rem,19vw,5rem)!important}#oneV .lv-num+.lv-num input.lv-v{font-size:clamp(3.2rem,15vw,4rem)!important}}

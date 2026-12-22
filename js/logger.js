@@ -11,7 +11,7 @@ function openLogger(w, di){
   const d = effDay(w, di), key = iso(dayDates(w)[di]), list = sesList(d, w);
   LOGCTX = {w, di, key};
   $("mTitle").textContent = SESSNAME[d.session] + " · " + fmt(dayDates(w)[di]);
-  $("mBody").innerHTML = `<details style="margin-bottom:12px"><summary><span class="s-main">🔥 Warming-up · ${d.session==="C"?"3":"8"} min<span class="s-sub">Tik af wat je gedaan hebt</span></span></summary><div class="dbody" id="wu"></div></details><div class="tip"> Vul per set je gewicht en herhalingen in en tik ✓ als de set klaar is. Dan start de rusttimer vanzelf.</div>` + list.map(k=>{
+  $("mBody").innerHTML = `<div class="lv-bar"><div class="lv-seg" role="group" aria-label="Weergave"><button data-lv="lijst" aria-pressed="true">Alle sets</button><button data-lv="een" aria-pressed="false">Eén set, groot</button></div><div class="lv-beads" id="lvBeads" role="img"></div></div><div id="oneV" aria-live="polite"></div><details style="margin-bottom:12px"><summary><span class="s-main">🔥 Warming-up · ${d.session==="C"?"3":"8"} min<span class="s-sub">Tik af wat je gedaan hebt</span></span></summary><div class="dbody" id="wu"></div></details><div class="tip"> Vul per set je gewicht en herhalingen in en tik ✓ als de set klaar is. Dan start de rusttimer vanzelf.</div>` + list.map(k=>{
     const x = EX[k], t = targetFor(k,w,d.opts), prev = lastLog(k,key), fl = ((S.flags||{})[key]||{})[k]||{};
     const cur = (S.logs[k]||[]).find(e=>e.key===key);
     let prevTxt = "Nog geen vorige keer. Begin licht en vind je startgewicht.", sugg = "";
@@ -26,7 +26,7 @@ function openLogger(w, di){
     let rows = `<div class="setrow hdr"><span>Set</span><span>${x.nokg?'':'kg'}</span><span>${x.nokg?'herh./sec':'herh.'}</span><span></span></div>`;
     for (let s=0; s<t.sets; s++){
       const cs = cur && cur.sets[s] ? cur.sets[s] : {};
-      rows += `<div class="setrow"><span class="sn">${s+1}</span>${x.nokg?'<span></span>':`<input type="number" inputmode="decimal" step="0.5" data-k="${k}" data-s="${s}" data-f="kg" value="${cs.kg||''}" placeholder="${pkg}">`}<input type="number" inputmode="numeric" data-k="${k}" data-s="${s}" data-f="r" value="${cs.r||''}" placeholder="${(t.reps.match(/\d+/)||[''])[0]}"><button class="sok${cs.ok?' on':''}" data-k="${k}" data-s="${s}">✓</button></div>`;
+      rows += `<div class="setrow"><span class="sn">${s+1}</span>${x.nokg?'<span></span>':`<input type="number" inputmode="decimal" step="0.5" data-k="${k}" data-s="${s}" data-f="kg" value="${cs.kg||''}" placeholder="${pkg}">`}<input type="number" inputmode="numeric" data-k="${k}" data-s="${s}" data-f="r" value="${cs.r||''}" placeholder="${(t.reps.match(/\d+/)||[''])[0]}"><button class="sok${cs.ok?' on':''}" data-k="${k}" data-s="${s}" aria-pressed="${!!cs.ok}" aria-label="Set ${s+1} gedaan">✓</button></div>`;
     }
     return `<div class="lx${fl.skip?' skipped':''}" id="lx-${k}"><div class="lx-h"><span class="ex-n" style="background:var(--${x.t})">${k}</span><span class="ex-name"><b>${x.n}</b></span><button class="vid" data-mv="${k}" aria-label="Bekijk de beweging">▶ Bekijk</button></div>${cueHTML(k, LOGCTX&&LOGCTX.key)}
       <div class="exopts"><button data-opt="alt" data-k="${k}" class="${fl.alt?'on':''}">🔁 Bezet</button><button data-opt="skip" data-k="${k}" class="${fl.skip?'on':''}">⏭ Overslaan</button><button data-opt="pain" data-k="${k}" class="${fl.pain?'on warn':''}">⚠️ Niet goed</button></div>
@@ -34,14 +34,14 @@ function openLogger(w, di){
       ${fl.pain?`<input type="text" class="painnote" data-k="${k}" placeholder="Wat voelde niet goed? (bv. enkel rechts, onderrug)" value="${esc(fl.note||'')}"><div class="small muted painhelp">Pijn is een stopteken: doe deze oefening lichter of sla hem over. Yorick ziet dit zondag.</div>`:""}
       <div class="target"><span>${ic("target")} ${t.sets} × ${t.reps}</span><span>${ic("clock")} rust ${fmtSec(t.rest)}</span>${x.t==='kracht'?'<span>RPE '+(PH(w)===0?'6–7':'7–8')+'</span>':''}</div>
       ${EQ[k]?`<details class="eqd"><summary>🔧 Welk apparaat / hoe instellen?</summary><div class="small" style="padding:6px 2px">${EQ[k]}</div></details>`:""}
-      <div class="prev">${prevTxt}</div>${sugg?`<div class="sugg">${sugg}</div>`:""}${rows}
+      <div class="prev">${prevTxt}</div>${prev&&prev.sets.some(z=>z&&z.r)?`<button class="same" data-same="${k}">Zelfde als vorige keer</button>`:""}${sugg?`<div class="sugg">${sugg}</div>`:""}${rows}
       ${SUPER[k]?`<div class="small muted supernote">🔁 ${SUPER[k]}</div>`:""}
       <input type="text" class="setting" data-set="${k}" placeholder="Instelling onthouden (bv. stoel 4, rugleuning 2)" value="${esc((S.mset||{})[k]||'')}" style="margin-top:10px;font-size:.85rem">
       <button class="restbtn" data-rest="${t.rest}" data-name="${x.n}">⏱ Start rust (${fmtSec(t.rest)})</button></div>`;
   }).join("") + `<div class="card small" style="margin-top:6px"><b>🧊 Cooling-down · ${d.session==="C"?"3":"5"} min</b><ol style="margin:6px 0 4px;padding-left:18px">${(d.session==="C"?WUCD.pilates.cd:WUCD.kracht.cd).map(x=>`<li>${x}</li>`).join("")}</ol>Daarna: eten binnen een uur 🍽️</div><div class="card"><b>Hoe zwaar was deze training?</b><div class="dots" id="srpe" style="max-width:none!important;justify-content:flex-start;margin-top:8px"></div><div class="small muted" style="margin-top:6px">1 = heel licht · 10 = alles gegeven</div></div><button class="btn go" id="mDone">Training klaar ✓</button>`;
   $("mBody").querySelectorAll("input").forEach(inp=>inp.addEventListener("input",()=>setVal(inp.dataset.k,+inp.dataset.s,inp.dataset.f,inp.value)));
   $("mBody").querySelectorAll(".sok").forEach(b=>b.addEventListener("click",()=>{
-    const on = !b.classList.contains("on"); b.classList.toggle("on",on); setVal(b.dataset.k,+b.dataset.s,"ok",on);
+    const on = !b.classList.contains("on"); b.classList.toggle("on",on); b.setAttribute("aria-pressed",String(on)); setVal(b.dataset.k,+b.dataset.s,"ok",on); lvBeads();
     // fill placeholder kg if empty
     const kgIn = $("mBody").querySelector(`input[data-k="${b.dataset.k}"][data-s="${b.dataset.s}"][data-f="kg"]`);
     const prevSetKg = $("mBody").querySelector(`input[data-k="${b.dataset.k}"][data-s="${+b.dataset.s-1}"][data-f="kg"]`);
@@ -67,12 +67,13 @@ function openLogger(w, di){
   }));
   $("mBody").querySelectorAll(".painnote").forEach(inp=>inp.addEventListener("input",()=>{ S.flags[LOGCTX.key][inp.dataset.k].note=inp.value; save(); }));
   $("mBody").querySelectorAll(".setting").forEach(inp=>inp.addEventListener("input",()=>{ S.mset=S.mset||{}; S.mset[inp.dataset.set]=inp.value; save(); }));
+  $("mBody").querySelectorAll("[data-same]").forEach(b=>b.addEventListener("click",()=>sameAsLast(b.dataset.same)));
   $("mBody").querySelectorAll(".restbtn").forEach(b=>b.addEventListener("click",()=>startTimer(+b.dataset.rest,b.dataset.name)));
   S.srpe=S.srpe||{};
   const paintR=()=>{ $("srpe").innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>`<div class="dot${S.srpe[key]===n?' on':''}" data-n="${n}">${n}</div>`).join(""); $("srpe").querySelectorAll(".dot").forEach(o=>o.addEventListener("click",()=>{ S.srpe[key]=+o.dataset.n; save(); paintR(); })); };
   paintR();
   $("mDone").addEventListener("click",()=>{ S.days[key]=true; save(); syncSession(key); syncDay(key, d.name, w); syncBackup(); closeLogger(); celebrate(); startFuel(); show("week"); renderDayDone(true); });
-  $("modal").classList.add("on"); document.body.style.overflow="hidden"; $("modal").scrollTop=0;
+  $("modal").classList.add("on"); document.body.style.overflow="hidden"; $("modal").scrollTop=0; lvApply();
 }
 function setVal(k,s,f,v){
   const {w,key} = LOGCTX; S.logs[k] = S.logs[k]||[];
@@ -83,7 +84,7 @@ function setVal(k,s,f,v){
 function closeLogger(fromPop){
   $("bk").classList.remove("on");
   if(!$("modal").classList.contains("on")) return;
-  $("modal").classList.remove("on"); document.body.style.overflow=""; stopTimer(); renderWeek(); renderLogbook();
+  $("modal").classList.remove("on"); document.body.style.overflow=""; document.body.classList.remove("lv-on"); stopTimer(); renderWeek(); renderLogbook();
   if(!fromPop && history.state && history.state.logger){ closeLogger._skip=true; history.back(); }
 }
 /* Is er in deze training al iets ingevuld? */
@@ -153,3 +154,85 @@ function renderLogbook(){ renderRecords(); if($("shareLine")) $("shareLine").tex
   }).join("");
 }
 
+
+/* Zelfde als vorige keer: lege velden krijgen de kilo's en herhalingen van de vorige training (nog niet afgevinkt). */
+function sameAsLast(k){
+  const prev = lastLog(k, LOGCTX.key); if(!prev) return;
+  const done = prev.sets.filter(z=>z&&z.r), el = $("lx-"+k); if(!el||!done.length) return;
+  el.querySelectorAll(".sok").forEach((b,i)=>{ const p = prev.sets[i]&&prev.sets[i].r ? prev.sets[i] : done[done.length-1];
+    [["kg",p.kg],["r",p.r]].forEach(([f,v])=>{ const inp = el.querySelector(`input[data-s="${i}"][data-f="${f}"]`); if(inp && inp.value==="" && v!==undefined && v!==""){ inp.value=v; setVal(k,i,f,String(v)); } }); });
+  toast("Ingevuld zoals vorige keer"); if(lvOne()) lvRender();
+}
+
+/* ===== Weergave van de logger: "Alle sets" (lijst) of "Eén set, groot" (S.lview = "lijst" | "een").
+   De grote weergave leest en schrijft via dezelfde invoervelden en ✓-knoppen als de lijst,
+   dus logs, records, rusttimer en sync werken precies hetzelfde. ===== */
+const LV = { key:null, k:null, show:null };
+const lvOne = () => (LV.show || S.lview) === "een";
+const lvNum = v => String(v).replace(".", ",");
+function lvExes(){
+  return [...$("mBody").querySelectorAll(".lx")].map(el=>{ const oks=[...el.querySelectorAll(".sok")];
+    return { k:el.id.slice(3), el, oks, skip:el.classList.contains("skipped"), done:oks.filter(b=>b.classList.contains("on")).length }; });
+}
+function lvCur(){
+  const ex = lvExes(); if(LV.key!==LOGCTX.key){ LV.key=LOGCTX.key; LV.k=null; LV.show=null; }
+  let c = LV.k && ex.find(e=>e.k===LV.k); if(!c || c.skip) c = ex.find(e=>!e.skip && e.done<e.oks.length);
+  return { ex, c };
+}
+function lvBeads(){
+  const el = $("lvBeads"); if(!el) return; const ex = lvExes();
+  const d = ex.filter(e=>!e.skip).reduce((a,e)=>a+e.done,0), t = ex.filter(e=>!e.skip).reduce((a,e)=>a+e.oks.length,0);
+  el.setAttribute("aria-label", d+" van "+t+" sets gedaan");
+  el.innerHTML = ex.map(e=>e.oks.map(b=>bead(e.skip?"cp":(b.classList.contains("on")?"on":""),9)).join("")).join('<span class="gap"></span>');
+}
+function lvApply(){
+  const one = lvOne(); if(!LOGCTX) return; if(LV.key!==LOGCTX.key){ LV.key=LOGCTX.key; LV.k=null; LV.show=null; }
+  $("mBody").classList.toggle("one", lvOne()); document.body.classList.toggle("lv-on", lvOne());
+  $("mBody").querySelectorAll(".lv-seg button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lv===(lvOne()?"een":"lijst"))));
+  lvBeads(); if(lvOne()) lvRender(); else $("oneV").innerHTML="";
+}
+function lvField(c, s, f){ return c.el.querySelector(`input[data-s="${s}"][data-f="${f}"]`); }
+function lvVal(inp){ return inp ? (inp.value!=="" ? inp.value : inp.placeholder) : ""; }
+function lvRender(){
+  const box = $("oneV"); if(!box) return; const { ex, c } = lvCur(); lvBeads();
+  if(!c){ box.innerHTML = `<div class="lv-done">${knot(40)}<h2>Alles gelogd</h2><p class="muted">Vul nog in hoe zwaar het voelde. Tik daarna op Training klaar.</p><button class="lv-cta" data-lvgo="srpe">Naar afronden</button></div>`; return; }
+  const x = EX[c.k], j = c.oks.findIndex(b=>!b.classList.contains("on")), s = j<0 ? c.oks.length-1 : j, idx = ex.indexOf(c);
+  const kgIn = lvField(c,s,"kg"), rIn = lvField(c,s,"r");
+  let kg = lvVal(kgIn); if(kgIn && kg==="" && s>0) kg = lvVal(lvField(c,s-1,"kg"));
+  const r = lvVal(rIn), tgt = (c.el.querySelector(".target span")||{}).textContent||"", prev = (c.el.querySelector(".prev")||{}).textContent||"";
+  const alt = c.el.querySelector(".altbox"), live = c.el.querySelector('[data-opt="pain"].on');
+  const big = (f, v, lab, step) => `<div class="lv-num"><button class="lv-step" data-lvd="${f}" data-v="${-step}" aria-label="${lab} min ${lvNum(step)}">−</button><label><input class="lv-v" type="number" inputmode="decimal" step="${f==="kg"?"0.5":"1"}" min="0" data-lvin="${f}" value="${v}" placeholder="–" aria-label="${lab}"><span class="lv-l">${lab}</span></label><button class="lv-step" data-lvd="${f}" data-v="${step}" aria-label="${lab} plus ${lvNum(step)}">+</button></div>`;
+  box.innerHTML = `<div class="lv-one" data-k="${c.k}" data-s="${s}">
+    <p class="lv-kick">Oefening ${idx+1} van ${ex.length} · ${esc(tgt.trim())}</p>
+    <h2 class="lv-name">${esc(x.n)}</h2>
+    ${alt?`<p class="lv-alt">${alt.innerHTML}</p>`:""}${live?'<p class="lv-alt">Je gaf aan dat iets niet goed voelde. Doe het lichter of sla over.</p>':""}
+    <p class="lv-set">Set ${s+1} van ${c.oks.length}${j<0?" · alles gedaan":""}</p>
+    ${kgIn?big("kg", kg, "kilo", 1):""}${big("r", r, x.nokg?"herh. of sec":"herhalingen", 1)}
+    <p class="lv-prev">${esc(prev)}</p>
+    ${j<0 ? `<button class="lv-cta" data-lvnav="1">${idx<ex.length-1?"Volgende oefening":"Klaar met deze"}</button>` : `<button class="lv-cta" data-lvok="1">Set ${s+1} gedaan</button>`}
+    <div class="lv-links"><button data-lvnav="-1"${idx?"":" disabled"}>Vorige</button><button data-lvact="mv">Uitleg</button><button data-lvact="alt">Toestel bezet?</button><button data-lvact="skip">Overslaan</button></div></div>`;
+}
+$("mBody").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b || !LOGCTX) return;
+  if(b.dataset.lv){ S.lview = b.dataset.lv; LV.show = null; save(); lvApply(); $("modal").scrollTop = 0; return; }
+  const one = b.closest(".lv-one"), { c } = one ? lvCur() : {};
+  if(b.dataset.lvd && c){ const s = +one.dataset.s, f = b.dataset.lvd, inp = lvField(c,s,f); if(!inp) return;
+    let v = lvVal(inp); if(v==="" && f==="kg" && s>0) v = lvVal(lvField(c,s-1,"kg"));
+    const nv = Math.max(0, Math.round(((+v||0) + (+b.dataset.v))*2)/2); inp.value = String(nv); setVal(c.k, s, f, String(nv)); lvRender(); return; }
+  if(b.dataset.lvok && c){ const s = +one.dataset.s;
+    ["kg","r"].forEach(f=>{ const inp = lvField(c,s,f); if(!inp) return; let v = lvVal(inp); if(v==="" && f==="kg" && s>0) v = lvVal(lvField(c,s-1,"kg")); if(inp.value==="" && v!==""){ inp.value = v; setVal(c.k, s, f, String(v)); } });
+    c.oks[s].click(); if(c.oks.every(z=>z.classList.contains("on"))){ toast(EX[c.k].n+" klaar"); LV.k = null; } else LV.k = c.k; lvRender(); return; }
+  if(b.dataset.lvnav && c){ const ex = lvExes().filter(z=>!z.skip), i = ex.findIndex(z=>z.k===c.k), n = ex[i + (+b.dataset.lvnav)];
+    if(n) LV.k = n.k; else if(+b.dataset.lvnav>0){ LV.k = null; } lvRender(); return; }
+  if(b.dataset.lvact && c){ if(b.dataset.lvact==="mv"){ const m = c.el.querySelector("[data-mv]"); if(m) m.click(); return; }
+    LV.k = b.dataset.lvact==="skip" ? null : c.k; const o = c.el.querySelector(`[data-opt="${b.dataset.lvact}"]`); if(o) o.click(); return; }
+  if(b.dataset.lvgo){ LV.show = "lijst"; lvApply(); const r = $("srpe"); if(r) r.scrollIntoView({block:"center"}); }
+});
+
+/* In de grote weergave kun je de cijfers ook typen; dat schrijft naar hetzelfde veld in de lijst. */
+$("mBody").addEventListener("input", e=>{
+  const inp = e.target.closest("[data-lvin]"); if(!inp || !LOGCTX) return;
+  const one = inp.closest(".lv-one"), { c } = lvCur(); if(!c || c.k!==one.dataset.k) return;
+  const s = +one.dataset.s, f = inp.dataset.lvin, t = lvField(c,s,f); if(!t) return;
+  t.value = inp.value; setVal(c.k, s, f, inp.value);
+});
