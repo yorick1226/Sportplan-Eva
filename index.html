@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#070707">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +15,7 @@
 <title>Eva's sportplan</title>
 <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=69">
+<link rel="stylesheet" href="css/app.css?v=70">
 </head>
 <body>
 <div class="wrap">
@@ -49,6 +50,8 @@
   <details id="ciDet"><summary><span class="s-main">Check-in zondag<span class="s-sub" id="ciSub">Vul je in op zaterdag of zondag</span></span></summary><div class="dbody"><div class="small muted">Op basis hiervan maken we samen je volgende week: hoe vaak, welke dagen en hoe zwaar.</div><div id="core"></div><div id="checkin"></div>
     <button class="btn go" id="share"> Stuur mijn week naar Yorick</button>
     <div class="small muted" style="margin-top:6px;text-align:center">Kopieert je trainingen, logboek, eetfeedback en antwoorden. Plak het daarna in WhatsApp.</div>
+    <button class="btn ghost copybtn" data-copy>Bewaar een kopie</button>
+    <div class="small muted copyInfo" style="margin-top:6px;text-align:center"></div>
   </div></details>
   <div class="foot">Alles wordt bewaard op dit apparaat. Stuur je week elke zondag naar Yorick als back-up.<br><button class="reset" id="reset">Vinkjes van deze week wissen</button></div>
   </div>
@@ -188,8 +191,11 @@
   <h2>Delen & back-up</h2>
   <div class="card small" id="shareCard"></div>
   <details><summary><span class="s-main">Gegevens herstellen<span class="s-sub">Nieuwe telefoon of alles kwijt?</span></span></summary><div class="dbody small">
-    <p>Vraag Yorick om de back-upcode uit zijn sheet (tabblad Backup, kolom C). Plak hem hieronder.</p>
-    <textarea id="restoreTa" placeholder="Plak hier de back-upcode"></textarea><button class="btn ghost" id="restoreBtn">Herstel mijn gegevens</button></div></details>
+    <p>Heb je een eigen kopie bewaard? Kies dat bestand. Of vraag Yorick om de back-upcode uit zijn sheet (tabblad Backup, kolom C) en plak die hieronder. Je ziet eerst wat er gevonden is, en herstellen kun je een week lang ongedaan maken.</p>
+    <label class="btn ghost filebtn">Kies een kopie (.json)<input type="file" id="restoreFile" accept=".json,application/json"></label>
+    <textarea id="restoreTa" placeholder="Of plak hier de back-upcode"></textarea><button class="btn ghost" id="restoreBtn">Controleer en herstel</button>
+    <div id="restorePrev" aria-live="polite"></div><div id="restoreUndo"></div></div></details>
+  <div class="card small copycard"><b>Eigen kopie</b><div class="muted">Een bestand met al je gegevens, ook je check-ins en eten. Bewaar het in Bestanden of iCloud: dan heb je altijd een back-up in eigen hand.</div><button class="btn ghost copybtn" data-copy>Bewaar een kopie</button><div class="small muted copyInfo"></div></div>
   <h2>Uitleg</h2>
   <div class="card small">Hoe werkt de app ook alweer? <button class="linkbtn" id="tourAgain">Bekijk de rondleiding opnieuw</button></div>
   <div class="card small"><b>Herinneringen</b>: elke ochtend 07:30, avond 20:30 en zondag 19:00 een seintje in je agenda. Zelf aan te passen of te verwijderen.<a class="btn ghost" href="herinneringen.ics" style="text-decoration:none;color:var(--ink)">Zet in mijn agenda</a></div>
@@ -290,32 +296,26 @@
   <button class="tb" data-t="gids"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg></span>Gids</button>
 </div></nav>
 
-<script src="js/ui.js?v=69"></script>
-<script src="data/exercises.js?v=69"></script>
-<script src="data/recipes.js?v=69"></script>
-<script src="data/weeks.js?v=69"></script>
-<script src="js/state.js?v=69"></script>
-<script src="js/sync.js?v=69"></script>
-<script src="js/week.js?v=69"></script>
-<script src="js/routines.js?v=69"></script>
-<script src="js/logger.js?v=69"></script>
-<script src="js/growth.js?v=69"></script>
-<script src="js/moves.js?v=69"></script>
-<script src="js/pages.js?v=69"></script>
-<script src="js/food.js?v=69"></script>
-<script src="js/export.js?v=69"></script>
-<script src="js/main.js?v=69"></script>
-<script>if("serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
-/* Staat de app nog open van eerder? Bij terugkomen even kijken of er een nieuwe versie is, en dan verversen (niet tijdens een training). */
-const APPV = "69"; let lastCheck = Date.now();
-document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState!=="visible" || location.protocol!=="https:" || Date.now()-lastCheck < 60000) return; lastCheck = Date.now();
-  fetch("./?v="+Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const APPV = "(\d+)"/); if(m && m[1]!==APPV && !document.getElementById("modal").classList.contains("on")) location.reload(); }).catch(()=>{}); });</script>
+<script src="js/ui.js?v=70"></script>
+<script src="data/exercises.js?v=70"></script>
+<script src="data/recipes.js?v=70"></script>
+<script src="data/weeks.js?v=70"></script>
+<script src="data/blocks.js?v=70"></script>
+<script src="js/state.js?v=70"></script>
+<script src="js/sync.js?v=70"></script>
+<script src="js/week.js?v=70"></script>
+<script src="js/routines.js?v=70"></script>
+<script src="js/logger.js?v=70"></script>
+<script src="js/growth.js?v=70"></script>
+<script src="js/moves.js?v=70"></script>
+<script src="js/pages.js?v=70"></script>
+<script src="js/food.js?v=70"></script>
+<script src="js/export.js?v=70"></script>
+<script src="js/backup.js?v=70"></script>
+<script src="js/main.js?v=70"></script>
+<script type="text/plain" id="appv">const APPV = "70";</script>
+<script src="js/boot.js?v=70"></script>
 <div id="mvov" class="mvov"></div>
 <div id="rt" class="rt"></div>
-<script>/* iPhone negeert user-scalable soms: knijp-zoom en ctrl+scroll-zoom tegenhouden */
-["gesturestart","gesturechange","gestureend"].forEach(ev=>document.addEventListener(ev, e=>e.preventDefault(), {passive:false}));
-document.addEventListener("touchmove", e=>{ if(e.touches && e.touches.length>1) e.preventDefault(); }, {passive:false});
-document.addEventListener("wheel", e=>{ if(e.ctrlKey) e.preventDefault(); }, {passive:false});
-document.addEventListener("keydown", e=>{ if((e.ctrlKey||e.metaKey) && ["+","-","=","0"].includes(e.key)) e.preventDefault(); });</script>
 </body>
 </html>

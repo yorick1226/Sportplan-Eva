@@ -18,7 +18,9 @@ function openLogger(w, di){
     if (prev){
       prevTxt = "Vorige keer ("+prev.date+"): " + prev.sets.filter(s=>s.r).map(s=> (x.nokg?"":(s.kg||0)+" kg × ")+s.r).join(" · ");
       const top = topReps(t.reps), done = prev.sets.filter(s=>s.r);
-      if (!x.nokg && top && done.length && done.every(s=>+s.r>=top)) sugg = " Alle sets "+top+" gehaald: probeer nu de kleinste stap zwaarder (+1–2 kg) en begin weer onderaan.";
+      if (t.progressie==="geen") sugg = "";
+      else if (t.progressie==="vasthouden") sugg = done.length ? (x.nokg ? " Deze week: zelfde als vorige keer, rustig." : " Deze week: zelfde gewicht als vorige keer, niet zwaarder. Het mag licht voelen.") : "";
+      else if (!x.nokg && top && done.length && done.every(s=>+s.r>=top)) sugg = " Alle sets "+top+" gehaald: probeer nu de kleinste stap zwaarder (+1–2 kg) en begin weer onderaan.";
       else if (!x.nokg && done.length) sugg = " Probeer bij dezelfde kg 1 herhaling meer dan vorige keer.";
       else if (x.nokg && done.length) sugg = " Probeer 1 herhaling of een paar seconden meer.";
     }
@@ -32,7 +34,7 @@ function openLogger(w, di){
       <div class="exopts"><button data-opt="alt" data-k="${k}" class="${fl.alt?'on':''}">Bezet</button><button data-opt="skip" data-k="${k}" class="${fl.skip?'on':''}">⏭ Overslaan</button><button data-opt="pain" data-k="${k}" class="${fl.pain?'on warn':''}">Niet goed</button></div>
       ${fl.alt&&ALT[k]?`<div class="altbox">Doe in plaats hiervan: <b>${ALT[k]}</b>. Log het gewoon hieronder; het telt niet mee voor je records.</div>`:""}
       ${fl.pain?`<input type="text" class="painnote" data-k="${k}" placeholder="Wat voelde niet goed? (bv. enkel rechts, onderrug)" value="${esc(fl.note||'')}"><div class="small muted painhelp">Pijn is een stopteken: doe deze oefening lichter of sla hem over. Yorick ziet dit zondag.</div>`:""}
-      <div class="target"><span>${ic("target")} ${t.sets} × ${t.reps}</span><span>${ic("clock")} rust ${fmtSec(t.rest)}</span>${x.t==='kracht'?'<span>RPE '+(PH(w)===0?'6–7':'7–8')+'</span>':''}</div>
+      <div class="target"><span>${ic("target")} ${t.sets} × ${t.reps}</span><span>${ic("clock")} rust ${fmtSec(t.rest)}</span>${x.t==='kracht'?'<span>RPE '+t.rpe+'</span>':''}</div>
       ${EQ[k]?`<details class="eqd"><summary>Welk apparaat / hoe instellen?</summary><div class="small" style="padding:6px 2px">${EQ[k]}</div></details>`:""}
       <div class="prev">${prevTxt}</div>${prev&&prev.sets.some(z=>z&&z.r)?`<button class="same" data-same="${k}">Zelfde als vorige keer</button>`:""}${sugg?`<div class="sugg">${sugg}</div>`:""}${rows}
       ${SUPER[k]?`<div class="small muted supernote">${SUPER[k]}</div>`:""}

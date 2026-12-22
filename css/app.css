@@ -940,3 +940,15 @@ a{color:var(--pt)}
 #tab-gids .hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(2.3rem,10.5vw,2.9rem);line-height:1;letter-spacing:-.015em;margin:14px 0 10px;max-width:none}
 #tab-gids .hero p{color:var(--ag)}
 .rt-vid,.rt-pill,#rt a[data-rtvid],#rt .rt-li a,.rt-sec,.rt-main{border-radius:0!important}
+/* Back-up en herstel (A-1, A-3) en opslagmelding (A-2) */
+.filebtn{position:relative;overflow:hidden}
+.filebtn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
+#restoreTa{margin-top:10px}
+.rs-ok,.rs-bad{margin-top:12px;padding:12px 14px;border:1px solid var(--edge);border-left:2px solid var(--ag);background:var(--card);line-height:1.45}
+.rs-bad{border-left-color:var(--gr2)}
+.rs-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.copycard{margin-top:14px}
+.copybtn{margin-top:10px}
+.copyInfo{margin-top:6px}
+.save-err{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:9999;padding:12px 14px;background:#140a0c;color:var(--ink);border:1px solid var(--gr2);font-size:.88rem;line-height:1.4;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.save-err[hidden]{display:none}

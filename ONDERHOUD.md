@@ -14,6 +14,8 @@ Eva's gegevens (vinkjes, logs, records, check-in, beoordelingen) staan in `local
 - Nieuwe week vrijgeven (alles in `data/weeks.js`): `PUBLISHED` ophogen, `WEEKS[n]` invullen, persoonlijke zin in `MSG[n]`.
 - Bij een nieuwe versie: `node tools/bump_version.js` (APPV, `?v=` en het cachenummer in `sw.js`).
 - Tip van de dag: eigen zin van Yorick voor een datum in `TIP_OVERRIDE` of `DAILY_OVERRIDE` (`data/weeks.js`) (bv. `"2026-11-16": "..."`). Nooit over uiterlijk.
+- **Weekinstellingen in `data/blocks.js`** (niet in `weeks.js`): is een week licht, een raceweek of anders dan de standaard per fase? Zet dan `BLOCKS[n] = {soort, rpe, progressie, perOef}`. De logger toont dan de RPE en het advies van de planning. Staat er in de kaarttekst "RPE x" of "N × a–b", dan moet dat kloppen met `BLOCKS` (`npm test` controleert het). Nooit een kaarttekst aanpassen om de test groen te krijgen: klopt het niet, vraag Yorick wat de bedoeling is.
+- **Knoplabels in weeknotities**: gebruik de namen zoals ze nu in de app staan: "+ Extra", "Iets anders", "Les in een studio" (niet meer "➕ Extra" of "🏢 Les").
 - Agenda per week: tijden in `opts.time` (bv. "07:30") op basis van de beschikbaarheid uit de check-in, dan `node tools/make_week_ics.js N` en N toevoegen aan `ICSWEEKS`.
 
 ## Controle voor elke push

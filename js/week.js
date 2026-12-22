@@ -14,8 +14,13 @@ function targetFor(k, w, opts){
   let sets = m ? +(m[2]||m[1]) : 3, reps = m ? m[3] : f;
   if (opts && opts.sets) sets = opts.sets;
   if (opts && opts.reps) reps = opts.reps;
-  return {sets, reps, rest:x.r};
+  /* Weekinstellingen uit data/blocks.js gaan voor de fase-standaard (de goedgekeurde planning is leidend). */
+  const b = blockFor(w), po = b && b.perOef && b.perOef[k];
+  if (po && po.sets) sets = po.sets;
+  if (po && po.reps) reps = po.reps;
+  return {sets, reps, rest:x.r, rpe: rpeFor(w, opts), progressie: (opts && opts.progressie) || (b && b.progressie) || "erbij"};
 }
+function rpeFor(w, opts){ const b = blockFor(w); return (opts && opts.rpe) || (b && b.rpe) || (PH(w)===0 ? "6–7" : "7–8"); }
 function lockedHtml(w, what){
   const st = weekStart(w), sun = new Date(st.getTime()-DAYMS);
   return `<div class="card" style="text-align:center;padding:26px 18px"><div style="font-size:2.2rem"></div><h3 style="font-family:var(--disp);font-size:1.25rem">${what} volgt na je check-in</h3>
@@ -46,12 +51,12 @@ const SWAPS = {
 /* Extra training bovenop het plan (meerdere per dag mogelijk) */
 const XTRA = {loop:{n:"Hardlopen",e:"👟"}, kracht:{n:"Krachttraining",e:"🏋️"}, pilates:{n:"Pilates",e:"🧘‍♀️"}, tennis:{n:"Tennis",e:"🎾"},
   wandel:{n:"Wandelen",e:"🚶‍♀️"}, fiets:{n:"Fietsen / spinning",e:"🚲"}, rek:{n:"Rekken / yoga",e:"🤸‍♀️"}, ski:{n:"Skiën / snowboarden",e:"⛷️"}, anders:{n:"Iets anders",e:"✨"}};
-const xName = x => (x.t==="anders" && x.label) ? x.label : (XTRA[x.t]||XTRA.anders).n;
+const xName = x => (x.t==="anders" && x.label) ? noTags(x.label) : (XTRA[x.t]||XTRA.anders).n;
 const xLine = x => xName(x)+(x.min?" · "+x.min+" min":"")+(x.km?" · "+x.km+" km":"")+(x.rpe?" · zwaarte "+x.rpe+"/10":"");
 function effDay(w, i){
   const d = WEEKS[w].days[i]; if(!d) return d;
   const key = iso(dayDates(w)[i]), sw = (S.swap||{})[key]; if(!sw || !SWAPS[sw.t]) return d;
-  const o = SWAPS[sw.t], name = sw.t==="anders" && sw.label ? sw.label : o.n;
+  const o = SWAPS[sw.t], name = sw.t==="anders" && sw.label ? noTags(sw.label) : o.n;
   return {name, sub:"In plaats van: "+d.name, type:o.type, icon:o.icon||o.type, session:o.session||null, opts:{}, swapped:sw.t, orig:d};
 }
 function renderWeek(){
@@ -95,14 +100,14 @@ function renderWeek(){
       ? `<div class="swapbar"><span>↔ Aangepast: <b class="sw-n">${d.name}</b> in plaats van ${d.orig.name}</span><button data-swreset>Terug naar plan</button></div>`
       : (d.type!=="rust" || isToday || dt < new Date() ? `<details class="swapq"><summary>↔ Iets anders</summary><p class="small muted" style="margin:8px 0">Kies wat je echt gedaan hebt. Dan log je dat, en nemen we het mee in je volgende week.</p><div class="swapopts">${Object.entries(SWAPS).filter(([k,o])=>!(o.session && o.session===d.session) && !(o.type===d.type && !o.session && k!=="anders" && k!=="wandel" && k!=="fiets")).map(([k,o])=>`<button data-swap="${k}">${o.n}</button>`).join("")}</div></details>` : "");
     const canX = isToday || dt < new Date(), XL=(S.extra||{})[key]||[];
-    const xHtml = canX ? `<div class="xtra">${XL.map((x,j)=>`<div class="xcard"><div class="xtop"><b>Extra: <span class="xn">${xName(x)}</span></b><button data-xdel="${j}">Verwijder</button></div>
-        ${x.t==="anders"?`<div class="runf"><div style="flex:1"><label>Wat heb je gedaan?</label><input type="text" data-xf="label" data-xi="${j}" value="${(x.label||"").replace(/"/g,"&quot;")}" placeholder="Bijv. yoga, dansles, zwemmen"></div></div>`:""}
+    const xHtml = canX ? `<div class="xtra">${XL.map((x,j)=>`<div class="xcard"><div class="xtop"><b>Extra: <span class="xn">${esc(xName(x))}</span></b><button data-xdel="${j}">Verwijder</button></div>
+        ${x.t==="anders"?`<div class="runf"><div style="flex:1"><label>Wat heb je gedaan?</label><input type="text" data-xf="label" data-xi="${j}" value="${esc(x.label||"")}" placeholder="Bijv. yoga, dansles, zwemmen"></div></div>`:""}
         <div class="runf"><div><label>Hoe lang (min)</label><input type="number" inputmode="numeric" data-xf="min" data-xi="${j}" value="${x.min||""}" placeholder="30"></div>${x.t==="loop"?`<div><label>Afstand (km)</label><input type="number" inputmode="decimal" step="0.1" data-xf="km" data-xi="${j}" value="${x.km||""}" placeholder="5"></div>`:""}</div>
         <p class="small" style="margin:10px 0 6px">Hoe zwaar voelde het? <span class="muted">(1 = heel licht, 10 = alles gegeven)</span></p>
         <div class="dots srpe-dots">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div class="dot ${x.rpe==n?"on":""}" role="button" data-xr="${n}" data-xi="${j}">${n}</div>`).join("")}</div></div>`).join("")}</div>` : "", xAdd = canX ? `<details class="swapq xadd"><summary>＋ ${XL.length?"Nog een extra":"Extra"}</summary><p class="small muted" style="margin:8px 0">Iets gedaan bovenop je plan? Voeg het toe. Je planning van vandaag blijft staan, en we tellen het mee voor volgende week.</p><div class="swapopts">${Object.entries(XTRA).map(([k,o])=>`<button data-xadd="${k}">${o.n}</button>`).join("")}</div></details>` : "";
     const sw = (S.swap||{})[key];
     if (sw && !d.session && d.type!=="loop" && sw.t!=="rust"){
-      main += `${sw.t==="anders"?`<div class="runf"><div style="flex:1"><label>Wat heb je gedaan?</label><input type="text" data-sw="label" value="${(sw.label||"").replace(/"/g,"&quot;")}" placeholder="Bijv. yoga, dansles, zwemmen"></div></div>`:""}
+      main += `${sw.t==="anders"?`<div class="runf"><div style="flex:1"><label>Wat heb je gedaan?</label><input type="text" data-sw="label" value="${esc(sw.label||"")}" placeholder="Bijv. yoga, dansles, zwemmen"></div></div>`:""}
         <div class="runf"><div><label>Hoe lang (min)</label><input type="number" inputmode="numeric" data-sw="min" value="${sw.min||""}" placeholder="45"></div></div>
         <p class="small" style="margin:10px 0 6px">Hoe zwaar voelde het? <span class="muted">(1 = heel licht, 10 = alles gegeven)</span></p>
         <div class="dots srpe-dots">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<div class="dot ${((S.srpe||{})[key]==n)?"on":""}" role="button" data-swr="${n}">${n}</div>`).join("")}</div>`;

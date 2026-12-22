@@ -103,6 +103,8 @@ test("back-upcode herstellen voegt gegevens samen", async ({ page }) => {
   const code = JSON.stringify({ days: { "2026-11-20": true }, logs: { A1: [{ key: "2026-11-20", week: 1, date: "Vr 20 nov", iso: "2026-11-20", sets: [{ kg: "8", r: "12" }] }] } });
   await page.locator("#restoreTa").fill(code);
   await page.locator("#restoreBtn").click();
+  await expect(page.locator("#restorePrev")).toContainText("1 afgevinkte training, 1 set"); // eerst een voorbeeld
+  await page.locator("#restoreYes").click();
   await expect(page.locator("#toast")).toContainText("Hersteld");
   const s = await stored(page);
   expect(s.days["2026-11-20"]).toBe(true);

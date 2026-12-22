@@ -25,7 +25,8 @@ Geen build-stap en geen framework. `index.html` bevat de HTML en laadt de code a
 | `data/exercises.js` | `EX`, `SESS`, `ALT`, `EQ`, `NEED`, `WUCD`, `SUPER`, `sesList`, `SESSNAME`, videolinks `MW`/`EXTV`, hints `CUE` |
 | `data/recipes.js` | `R` |
 | `data/weeks.js` | `START` en datumhulpjes, `WEEKS`, `PUBLISHED`, `MSG`, `ICSWEEKS`, `ANCH`, `HABITS`, `TIP_OVERRIDE`, `DAILY_OVERRIDE` |
-| `js/state.js` | `KEY`, `S`, `save()`, `W`, `TODAY`, `dayDates` |
+| `data/blocks.js` | `BLOCKS` en `blockFor(w)`: per week soort (licht/race), RPE, progressie (erbij/vasthouden/geen) en afwijkende herhalingen per oefening. **Leidend voor de logger**; `tests/plan.spec.js` eist dat de kaarttekst in `weeks.js` hiermee klopt |
+| `js/state.js` | `KEY`, `S`, `save()` (geeft `true`/`false`, toont `#saveErr` bij een fout), `cleanState` (getalvelden alleen cijfers), `W`, `TODAY`, `dayDates`. Onleesbare opslag wordt eerst bewaard als `eva-app-v2-kapot-<tijd>` |
 | `js/sync.js` | Sheet-sync (`SHEET`, `LIVE_HOST`, `shareOn`, `enqueue`, `flush`, `sync*`), `renderShare` |
 | `js/week.js` | Weektab: `renderWeek`, vandaag-kaart, weeklijst, weekbalk met ‹ › (`renderWeekNav`, `updateProg`), gevoel/Oura, check-in, kralenketting voor Eten (`renderRosary("fsel")`), toch iets anders (`SWAPS`, `effDay`), extra (`XTRA`) |
 | `js/routines.js` | `ROUT`, routinespeler (`openRoutine`, `rtUpdate`, ...) |
@@ -35,9 +36,12 @@ Geen build-stap en geen framework. `index.html` bevat de HTML en laadt de code a
 | `js/pages.js` | Vaste inhoud Training en Gids (draait bij het laden) |
 | `js/food.js` | Eten-tab en idee voor vandaag. `recName(id)` = receptnaam zonder emoji; `RIMG` = render per recept (bestanden in `img/`, ook in `CORE`). Alleen een render koppelen als hij echt dat recept laat zien |
 | `js/export.js` | `buildExport` en de knop "Stuur mijn week" |
-| `js/main.js` | Tabs, herstelvenster, rondleiding, weekopening, opstarten (als laatste) |
+| `js/backup.js` | Herstellen met controle (`checkRestore`: schema, geen HTML, geen onbekende oefeningen), voorbeeld, samenvoegen, 7 dagen ongedaan maken (`eva-app-v2-herstel`); eigen kopie als `.json` (`saveCopy`, knoppen `[data-copy]`) |
+| `js/main.js` | Tabs, rondleiding, weekopening, opstarten |
+| `js/boot.js` | Service worker, `navigator.storage.persist()`, versiecheck, zoomblokkering (stond eerst inline) |
 
-- In `index.html` staan verder alleen de versiecheck (`APPV`, blijft daar: de app leest hem uit de live `index.html`) en de zoomblokkering.
+- **Content-Security-Policy** (meta in `index.html`): `script-src 'self'`. Dus **geen inline scripts en geen inline event-handlers** (`onclick="…"`); gebruik `addEventListener` in een `.js`-bestand. `APPV` staat als niet-uitvoerbare tekst in `<script type="text/plain" id="appv">const APPV = "NN";</script>`: oudere versies lezen hem daar voor de updatecheck, `js/boot.js` leest hem uit dat blok. Niet weghalen.
+- **Invoer is onbetrouwbaar** (een back-up kan van buiten komen): vrije tekst van Eva altijd via `esc()` in HTML, eigen namen via `noTags()`. Herstellen alleen via `checkRestore`. `tests/security.spec.js` zet HTML in alle velden en eist dat er nergens code draait.
 - Elk lokaal script en stylesheet heeft `?v=APPV`, zodat de browsercache nooit oude en nieuwe bestanden mengt. Ophogen met `node tools/bump_version.js` (doet `APPV`, alle `?v=` en `CACHE` in `sw.js` tegelijk).
 - `fonts/`: Bodoni Moda (koppen, grote cijfers) en Inter (de rest), zelf meegeleverd (OFL-licentie erbij) zodat ze offline werken. Geen Google Fonts meer. Kleuren en lettertypen staan als variabelen in `:root` van `css/app.css` (`--disp`, `--sans`, `--pt`, `--gr` …).
 - Redesign Noir Argent wordt scherm voor scherm gebouwd (stap 0 fundament, 1 logger, 2 Vandaag/Week, 3 Groei, 4 Eten, 5 afwerking). In de raceweek (11–17 jan 2027) gaat er niets nieuws live.
@@ -48,7 +52,7 @@ Geen build-stap en geen framework. `index.html` bevat de HTML en laadt de code a
 
 ### Belangrijke constanten en structuren
 - `KEY = "eva-app-v2"`: localStorage-sleutel. Nooit hernoemen of leegmaken. Staat `S` wordt hierin bewaard (`save()`).
-- `const APPV = "NN"` (in `index.html`): versienummer; de app herlaadt zichzelf als de live-versie nieuwer is. Bij elke release `node tools/bump_version.js`.
+- `const APPV = "NN"` (in `index.html`, in het `text/plain`-blok): versienummer; de app herlaadt zichzelf als de live-versie nieuwer is. Bij elke release `node tools/bump_version.js`.
 - `START`: maandag van week 1 (16 nov 2026). `WEEKS[n]`: per week `days` (7× `D(naam, sub, type, icon, sessie, opts)`), `checkin`, `food`.
   - `opts.time` = tijd voor de agenda, `opts.note` = tip op de dagkaart, `opts.only` = eigen lijst oefeningen.
 - `PUBLISHED`: hoogste week die Eva mag zien. `MSG[n]`: openingszin van de week. `ICSWEEKS`: weken met agendabestand.

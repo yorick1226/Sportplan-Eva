@@ -5,6 +5,8 @@ const $ = id => document.getElementById(id);
 const CW=["Gedaan","Sterk","Prachtig","Weer een","Trots"];
 function celebrate(word){ const c=$("cele"); $("celeWord").textContent=word||CW[Math.floor(Math.random()*CW.length)]; c.classList.remove("on"); void c.offsetWidth; c.classList.add("on"); try{navigator.vibrate&&navigator.vibrate(30);}catch(e){} clearTimeout(celebrate._t); celebrate._t=setTimeout(()=>c.classList.remove("on"),1700); }
 function toast(t){ const el=$("toast"); el.textContent=t; el.style.display="block"; clearTimeout(toast._t); toast._t=setTimeout(()=>el.style.display="none",2200); }
+/* Tekst die Eva zelf typt (eigen namen) zonder < en >: zo kan geen HTML meeliften, ook niet via een herstelde back-up. */
+function noTags(s){ return String(s).replace(/[<>]/g,""); }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function fmtSec(s){ return s>=60 ? (s%60? Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" min" : (s/60)+" min") : s+" sec"; }
 
