@@ -896,3 +896,47 @@ body.t-winter .wbar i.now{outline-color:var(--ice)}
 #tab-eten details{border-radius:0!important}
 #tab-eten .tip{border-radius:0!important;background:none!important;border:0!important;border-left:1px solid var(--edge)!important;padding:4px 0 4px 12px!important}
 #shop .chk i{font-size:0!important}
+
+/* ===== Noir Argent · stap 5: afwerking (geldt overal) ===== */
+details{background:var(--card)!important;border:1px solid #2B2B2E!important;border-radius:0!important}
+details details{background:transparent!important}
+summary .s-main{font-weight:600}
+summary:after{color:var(--ag)!important;font-weight:300!important}
+.card{border-radius:0!important}
+.tip{background:none!important;border-radius:0!important;border-left:1px solid var(--edge);padding:4px 0 4px 12px!important;color:var(--pt)}
+.btn{border-radius:0!important}
+.btn.go{background:var(--ink)!important;color:#070707!important}
+.btn.ghost{background:none!important;border:1px solid #3A3A3F!important;color:var(--ink)!important}
+.swapopts button,.rt-tag,.chip{border-radius:0!important}
+.swapopts button{border-color:#3A3A3F!important;color:var(--pt)!important;min-height:40px}
+.rt-tag{border-color:#3A3A3F!important;color:var(--ag)!important}
+.ex-n{background:none!important;color:var(--ag)!important;border:1px solid #3A3A3F;border-radius:0!important}
+.pmode button{border-radius:0!important;background:none!important;border:1px solid #3A3A3F!important;color:var(--pt)!important}
+.pmode button.on{background:var(--ink)!important;color:#070707!important}
+.pmode button span{display:none}
+.runf input,.xcard input{border-radius:0!important;background:transparent!important;border:0!important;border-bottom:1px solid #3A3A3F!important}
+.xcard,.swapbar{border-radius:0!important}
+/* tijdlijn in de Gids: kralen */
+.tl:before{border-left:1px solid #3A3A3F!important;left:9px!important}
+.tl-i:before{width:14px!important;height:14px!important;left:-27px!important;border:0!important;background:#121214!important;box-shadow:inset 0 0 0 1px var(--edge)}
+.tl-i.done:before,.tl-i.on:before{background:var(--pt)!important;box-shadow:inset 0 0 0 1px #F4F4F6,inset 0 0 0 3px var(--pt),inset 0 0 0 4px #7E7E85}
+/* routines */
+.rt-e{display:flex;align-items:center}
+.rt-dock .rt-main{background:var(--ink)!important;color:#070707!important;border-radius:0!important}
+.rt-dock .rt-sec{background:none!important;border:1px solid #3A3A3F!important;color:var(--ink)!important;border-radius:0!important}
+/* rondleiding, weekopening, meldingen */
+.tour .st{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:14px 0!important;align-items:center!important}
+.tour .st .n{min-width:14px}
+.tour-skip,.tour-next,.opening button{border-radius:0!important}
+.tour-skip{border-color:#3A3A3F!important;color:var(--pt)!important}
+.tour-dots i.on{background:var(--ink)!important}
+.toast{border-radius:0!important;font-weight:600!important;letter-spacing:.01em}
+.when{color:var(--ag)!important}
+.tl-i:before{background:var(--pt)!important;box-shadow:inset 0 0 0 1px #F4F4F6,inset 0 0 0 3px var(--pt),inset 0 0 0 4px #7E7E85!important}
+a{color:var(--pt)}
+#tab-gids .hero:before{display:none}
+#tab-gids .hero{border-bottom:1px solid var(--line)!important;padding:8px 0 20px!important}
+#tab-gids .hero .kicker{color:var(--ag);font-weight:500}
+#tab-gids .hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(2.3rem,10.5vw,2.9rem);line-height:1;letter-spacing:-.015em;margin:14px 0 10px;max-width:none}
+#tab-gids .hero p{color:var(--ag)}
+.rt-vid,.rt-pill,#rt a[data-rtvid],#rt .rt-li a,.rt-sec,.rt-main{border-radius:0!important}

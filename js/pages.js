@@ -24,10 +24,10 @@ function exCard(k){
   const x = EX[k];
   return `<div class="exc"><div class="exc-h"><span class="ex-n" style="background:var(--${x.t})">${k}</span><span class="ex-name"><b>${x.n}</b></span><button class="vid" data-mv="${k}" aria-label="Bekijk de beweging">▶ Bekijk</button></div>${cueHTML(k)}
   ${x.fig?fig(x.fig):""}<div class="dose"><div><b>Fase 1</b>${x.f[0]}</div><div><b>Fase 2</b>${x.f[1]}</div><div><b>Fase 3</b>${x.f[2]}</div></div>
-  ${EQ[k]?`<div class="eqbox">🔧 <b>Zo pak je hem:</b> ${EQ[k]}</div>`:""}<div class="kv">🧺 <b>Nodig:</b> ${NEED[k]||"-"}${k==="B7"?` · <button class="lnk" data-mv="B7b">zijplank bekijken</button>`:""}</div><div class="kv">${x.m?`<b>Spieren:</b> ${x.m} · `:""}<b>Rust:</b> ${fmtSec(x.r)}</div><div class="kv"><b>Zo:</b> ${x.u}</div>
+  ${EQ[k]?`<div class="eqbox"><b>Zo pak je hem:</b> ${EQ[k]}</div>`:""}<div class="kv"><b>Nodig:</b> ${NEED[k]||"-"}${k==="B7"?` · <button class="lnk" data-mv="B7b">zijplank bekijken</button>`:""}</div><div class="kv">${x.m?`<b>Spieren:</b> ${x.m} · `:""}<b>Rust:</b> ${fmtSec(x.r)}</div><div class="kv"><b>Zo:</b> ${x.u}</div>
   ${x.e?`<div class="kv"><b>Let op:</b> ${x.e}</div>`:""}${x.mk?`<div class="kv"><b>Makkelijker:</b> ${x.mk} · <b>Moeilijker:</b> ${x.md}</div>`:""}</div>`;
 }
-$("wucdAll").innerHTML = [["kracht","🏋️ Kracht"],["loop","👟 Hardlopen"],["tennis","🎾 Tennis"],["pilates","🧘 Pilates thuis"]].map(([t,l])=>`<p class="small" style="margin:12px 0 4px"><b>${l}</b></p>`+wucd(t,"wu")+wucd(t,"cd")).join("");
+$("wucdAll").innerHTML = [["kracht","Kracht"],["loop","Hardlopen"],["tennis","Tennis"],["pilates","Pilates thuis"]].map(([t,l])=>`<p class="small" style="margin:12px 0 4px"><b>${l}</b></p>`+wucd(t,"wu")+wucd(t,"cd")).join("");
 $("exA").innerHTML = SESS.A.map(exCard).join("") + `<div class="tip">A6 + A7 als superset: om en om, dan rust.</div>`;
 $("exB").innerHTML = SESS.B.map(exCard).join("") + `<div class="tip">B5 + B6 als superset.</div>`;
 $("exC").innerHTML = `<p class="small" style="margin:6px 0"><b>Thuis A</b> (even weken)</p>` + SESS.C.map(exCard).join("") + `<p class="small" style="margin:14px 0 6px"><b>Thuis B</b> (oneven weken, vanaf week 5)</p>` + SESS.CB.filter(k=>k!=="P3").map(exCard).join("");

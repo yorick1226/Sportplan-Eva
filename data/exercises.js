@@ -60,7 +60,7 @@ const WUCD = {
 function wucd(type, which, label){
   const t = WUCD[type]; if(!t) return "";
   const list = which==="wu" ? t.wu : t.cd, time = which==="wu" ? t.wut : t.cdt;
-  return `<details class="wucd"><summary><span class="s-main">${which==="wu"?"🔥 Warming-up":"🧊 Cooling-down"}${label?" "+label:""} · ${time}<span class="s-sub">${which==="wu"?"Eerst even opwarmen":"Rustig afbouwen en rekken"}</span></span></summary><div class="dbody small"><ol>${list.map(x=>`<li>${x}</li>`).join("")}</ol></div></details>`;
+  return `<details class="wucd"><summary><span class="s-main">${which==="wu"?"Warming-up":"Cooling-down"}${label?" "+label:""} · ${time}<span class="s-sub">${which==="wu"?"Eerst even opwarmen":"Rustig afbouwen en rekken"}</span></span></summary><div class="dbody small"><ol>${list.map(x=>`<li>${x}</li>`).join("")}</ol></div></details>`;
 }
 const SUPER = {A6:"Superset met A7: om en om, daarna pas rust.",A7:"Superset met A6.",B5:"Superset met B6: om en om, daarna pas rust.",B6:"Superset met B5."};
 /* Pilates thuis wisselt per week: A in even weken, B in oneven weken vanaf week 5 */

@@ -80,7 +80,7 @@ const RT_VID = {
 const rtVid = n => RT_VID[n] || "";
 const rtFeelTxt = n => { const m=MOVES[RT_MV[n]]; return m&&m.feel ? ` <span class="feel">● Voel je: ${m.feel.label}.</span>` : ""; };
 const RT_VNOTE = {"Heupcirkels":"Video van Physitrack (platform voor fysiotherapeuten), zonder reclame. Let op: gratis tot 5 video's per maand.","Spagaat op blokken":"De video toont de volledige spagaat (einddoel). Jij doet hem met blokken en zakt zo ver als prettig is."};
-function rtVidLink(n){ const u=rtVid(n); return u ? `<a class="rt-vid" href="${u}" target="_blank" rel="noopener" data-rtvid>🎥 Video</a>` : ""; }
+function rtVidLink(n){ const u=rtVid(n); return u ? `<a class="rt-vid" href="${u}" target="_blank" rel="noopener" data-rtvid>Video</a>` : ""; }
 function rtThumb(n, cls){ const k=RT_MV[n], m=MOVES[k]; if(!m) return ""; return `<svg class="${cls||"rt-th"}" viewBox="${mvBox(m)}" aria-hidden="true">${mvSVG(mvSolve(mvAt(m, m.thumbT ?? (m.seq[0].hold||0)+(m.seq[0].go||1)+.05).p), m)}</svg>`; }
 /* Wekelijkse opbouw van de houdtijd (vasthouden), plus aanpassing op haar eigen gevoel */
 function rtPhase(w){ return Math.min(25, Math.floor(w/2)*5); }          // elke 2 weken +5 sec: week 0-1 +0 … week 10-12 +25
@@ -111,10 +111,10 @@ function rtFor(d){
 function rtCard(id, key, w){
   const R0=ROUT[id], done=(S.rt||{})[key+"-"+id], min=rtMinutes(id,w), ph=rtPhase(w)+rtAdj(id);
   return `<div class="rtcard${done?" done":""}">
-    <div class="rt-h"><span class="rt-e">${R0.e}</span><div><b>${R0.n} · ${min} min</b><span>${done?"✓ Gedaan"+(done.feel!==undefined?" · "+RT_FEEL[done.feel][0]:""):"Nodig: "+R0.need}</span></div></div>
-    <p class="small muted" style="margin:6px 0 10px">📈 Week ${w}: ${ph>0?"je houdt elke rek "+ph+" sec langer vast dan bij de start":"basistijden, rustig wennen"}${rtActive(w)&&id==="mob"?" · met actief rekken":""}. Stap voor stap met timer.</p>
+    <div class="rt-h"><span class="rt-e">${knot(22)}</span><div><b>${R0.n} · ${min} min</b><span>${done?"✓ Gedaan"+(done.feel!==undefined?" · "+RT_FEEL[done.feel][0]:""):"Nodig: "+R0.need}</span></div></div>
+    <p class="small muted" style="margin:6px 0 10px">Week ${w}: ${ph>0?"je houdt elke rek "+ph+" sec langer vast dan bij de start":"basistijden, rustig wennen"}${rtActive(w)&&id==="mob"?" · met actief rekken":""}. Stap voor stap met timer.</p>
     <button class="btn go" data-rt="${id}" data-rtkey="${key}">${done?"↻ Nog een keer":"▶ Start "+R0.n.toLowerCase()}</button>
-    <details class="exlist"><summary><span class="s-main">📋 ${R0.steps.length} oefeningen<span class="s-sub">Bekijk wat je gaat doen</span></span></summary>
+    <details class="exlist"><summary><span class="s-main">${R0.steps.length} oefeningen<span class="s-sub">Bekijk wat je gaat doen</span></span></summary>
       ${R0.steps.map(st=>`<div class="rt-li">${rtThumb(st.n)}<div><b>${st.n}</b> <span class="muted">· ${rtStepText(st,w,id)}</span> ${rtVidLink(st.n)}<div class="small muted">${st.how}${rtFeelTxt(st.n)}</div></div></div>`).join("")}
     </details></div>`;
 }
@@ -166,15 +166,15 @@ function rtRender(){
   const el=$("rt"); if(!RTS){ el.innerHTML=""; return; } const R0=ROUT[RTS.id], tl=RTS.tl, w=RTS.w;
   if(RTS.stopMv){ RTS.stopMv(); RTS.stopMv=null; } RTS.shown=null;
   if(RTS.phase==="intro"){
-    el.innerHTML=`<div class="rt-in rt-pad"><div class="kicker" style="margin-top:6px">${R0.e} ${R0.when}</div><h2 style="margin:4px 0 2px">${R0.n} · ${rtMinutes(RTS.id,w)} min</h2>
+    el.innerHTML=`<div class="rt-in rt-pad"><div class="kicker" style="margin-top:6px">${R0.when}</div><h2 style="margin:4px 0 2px">${R0.n} · ${rtMinutes(RTS.id,w)} min</h2>
       <p class="small muted">Nodig: ${R0.need}. Leg je telefoon naast je op de mat: de app telt af, piept bij elke wissel en het poppetje doet het voor.</p>
-      <div class="tip">📈 <b>Week ${w}:</b> ${rtPhase(w)>0?"je houdt de rekken "+rtPhase(w)+" sec langer vast dan in week 0":"basistijden, rustig wennen"}${rtAdj(RTS.id)?` · ${rtAdj(RTS.id)>0?"+":""}${rtAdj(RTS.id)} sec op jouw niveau`:""}${rtActive(w)&&RTS.id==="mob"?" · met actief rekken bij de halve spagaat":""}.</div>
+      <div class="tip"><b>Week ${w}:</b> ${rtPhase(w)>0?"je houdt de rekken "+rtPhase(w)+" sec langer vast dan in week 0":"basistijden, rustig wennen"}${rtAdj(RTS.id)?` · ${rtAdj(RTS.id)>0?"+":""}${rtAdj(RTS.id)} sec op jouw niveau`:""}${rtActive(w)&&RTS.id==="mob"?" · met actief rekken bij de halve spagaat":""}.</div>
       <div class="rt-list">${R0.steps.map((st,i)=>`<div class="rt-li">${rtThumb(st.n)}<div style="flex:1"><b>${i+1}. ${st.n}</b><div class="small muted">${rtStepText(st,w,RTS.id)}</div></div>${rtVidLink(st.n)}</div>`).join("")}</div>
-      <p class="small muted" style="margin-top:8px">🎥 = echte video zonder reclame (Hinge Health of MuscleWiki, Engels). Bij Hinge Health: eerste keer cookies → “Accept Only Necessary”; hun eigen knoppen (“Check eligibility”) kun je negeren.</p>
+      <p class="small muted" style="margin-top:8px">"Video" = echte video zonder reclame (Hinge Health of MuscleWiki, Engels). Bij Hinge Health: eerste keer cookies → “Accept Only Necessary”; hun eigen knoppen (“Check eligibility”) kun je negeren.</p>
       <p class="small muted" style="text-align:center;margin-top:10px">Rekken mag trekken, nooit pijn doen. Adem rustig door.</p></div>
       <div class="rt-dock"><button class="rt-sec" data-rtx>${BACK_SVG} Terug</button><button class="rt-main" data-rtgo>▶ Start</button></div>`;
   } else if(RTS.phase==="done"){
-    el.innerHTML=`<div class="rt-in"><div style="text-align:center;margin:18px 0 8px"><div style="font-size:2.4rem">✨</div><h2 class="h-c" style="margin:6px 0">${R0.n} klaar</h2><p class="muted small">Lekker gedaan. Hoe voelde het?</p></div>
+    el.innerHTML=`<div class="rt-in"><div style="text-align:center;margin:18px 0 8px"><div>${knot(40)}</div><h2 class="h-c" style="margin:6px 0">${R0.n} klaar</h2><p class="muted small">Lekker gedaan. Hoe voelde het?</p></div>
       ${RTS.id==="mob"?`<div class="card"><b>Meting (optioneel, 1× per week)</b><p class="small muted" style="margin:4px 0 10px">Spagaat op blokken: afstand van je heup/kruis tot de vloer, per kant. Hoe kleiner, hoe beter. Squat: hoe diep kom je met je hielen aan de grond?</p>
         <div class="runf"><div><label>Spagaat links (cm)</label><input type="number" inputmode="numeric" data-meas="splitL" placeholder="bijv. 30"></div><div><label>Spagaat rechts (cm)</label><input type="number" inputmode="numeric" data-meas="splitR" placeholder="bijv. 32"></div></div>
         <div class="runf"><div style="flex:1"><label>Diepe squat</label><select data-meas="squat"><option value="">–</option><option>hielen los</option><option>hielen net aan grond</option><option>diep, hielen plat</option></select></div></div>
@@ -212,8 +212,8 @@ function rtUpdate(){
     $("rtStage").classList.toggle("mirror", st.side==="rechts");
     $("rtName").textContent=st.n; $("rtGrp").textContent=st.grp; { const mm=MOVES[RT_MV[st.n]]; $("rtFeelHere").innerHTML = mm&&mm.feel ? `<i></i><span>Voel je: <b>${mm.feel.label}</b></span>` : ""; } $("rtHow").textContent=st.how; $("rtCue").textContent=st.cue;
     $("rtSide").innerHTML=(st.side?`<span class="rt-pill">${st.side==="links"?"Linkerkant":"Rechterkant"}</span>`:"")+(st.sets>1?`<span class="rt-round">ronde ${st.set} van ${st.sets}</span>`:"");
-    $("rtVid").innerHTML=rtVid(st.n)?`<a class="rt-vid rt-vid-big" href="${rtVid(st.n)}" target="_blank" rel="noopener" data-rtvid>🎥 Bekijk echte video <span>(timer pauzeert)</span></a>${RT_VNOTE[st.n]?`<div class="small muted" style="margin-top:6px;text-align:center">${RT_VNOTE[st.n]}</div>`:""}`:"";
-    $("rtActive").innerHTML=st.active?`<div class="tip" style="margin-top:8px">💪 ${st.active}</div>`:"";
+    $("rtVid").innerHTML=rtVid(st.n)?`<a class="rt-vid rt-vid-big" href="${rtVid(st.n)}" target="_blank" rel="noopener" data-rtvid>Bekijk echte video <span>(timer pauzeert)</span></a>${RT_VNOTE[st.n]?`<div class="small muted" style="margin-top:6px;text-align:center">${RT_VNOTE[st.n]}</div>`:""}`:"";
+    $("rtActive").innerHTML=st.active?`<div class="tip" style="margin-top:8px">${st.active}</div>`:"";
     $("rtNext").textContent=next?`Hierna: ${next.n}${next.side?" · "+next.side:""}`:"Laatste stap!";
     $("rtCount").textContent=`Stap ${RTS.i+1} van ${tl.length}`; $("rtBar").style.width=(RTS.i/tl.length*100).toFixed(1)+"%";
   }
@@ -232,4 +232,4 @@ document.addEventListener("click", e=>{ const a=e.target.closest("[data-rtvid]")
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-rt]"); if(!b) return; e.preventDefault(); e.stopPropagation(); openRoutine(b.dataset.rt, b.dataset.rtkey||TODAY); }, true);
 
 function renderTrainingRt(){ const el=$("trainRt"); if(!el) return; const w=curWeek();
-  el.innerHTML = rtCard("rek", TODAY, w) + rtCard("mob", TODAY, w) + `<p class="small muted" style="margin-top:6px">Elke week ga je iets langer vasthouden. Na elke routine geef je aan hoe het voelde: dan past de app de tijden aan jouw niveau aan.</p>` + (Object.keys(S.meas||{}).length?`<div class="card small"><b>📏 Je spagaat-metingen</b>${Object.keys(S.meas).sort().map(k=>`<div>${k.slice(8)}-${k.slice(5,7)}: links ${S.meas[k].splitL||"-"} cm · rechts ${S.meas[k].splitR||"-"} cm${S.meas[k].squat?" · squat: "+S.meas[k].squat:""}</div>`).join("")}</div>`:""); }
+  el.innerHTML = rtCard("rek", TODAY, w) + rtCard("mob", TODAY, w) + `<p class="small muted" style="margin-top:6px">Elke week ga je iets langer vasthouden. Na elke routine geef je aan hoe het voelde: dan past de app de tijden aan jouw niveau aan.</p>` + (Object.keys(S.meas||{}).length?`<div class="card small"><b>Je spagaat-metingen</b>${Object.keys(S.meas).sort().map(k=>`<div>${k.slice(8)}-${k.slice(5,7)}: links ${S.meas[k].splitL||"-"} cm · rechts ${S.meas[k].splitR||"-"} cm${S.meas[k].squat?" · squat: "+S.meas[k].squat:""}</div>`).join("")}</div>`:""); }

@@ -155,3 +155,14 @@ test("renders bij recepten: bestaan, staan in de offline-cache, alleen bij hun e
   expect(html.split("|")[1]).toContain('src="img/havermout.jpg"');
   expect(await page.evaluate(() => recName("shakshuka"))).toBe("Shakshuka met feta");
 });
+
+test("rondleiding noemt de knoppen van de logger bij hun echte naam", async ({ page }) => {
+  await openApp(page, { date: "2027-01-06" });
+  const txt = await page.evaluate(() => TOUR.map(f => f()).join(" "));
+  expect(txt).toContain("Tik op Bezet");
+  expect(txt).toContain("Tik op Niet goed");
+  const fs = require("fs"), path = require("path");
+  const lg = fs.readFileSync(path.join(__dirname, "..", "js", "logger.js"), "utf8");
+  expect(lg).toContain('">Bezet</button>');
+  expect(lg).toContain('">Niet goed</button>');
+});
