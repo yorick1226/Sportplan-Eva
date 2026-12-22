@@ -178,17 +178,18 @@ function renderRosary(target){ target = target || "fsel";
   const now = curWeek(), N = WEEKS.length, W0 = 14, W1 = 326, CMP = target==="rosary", Y0 = CMP?26:26, AMP = CMP?14:44;
   const pos = i => { const t = i/(N-1); return [W0 + t*(W1-W0), Y0 + AMP*Math.sin(Math.PI*t)]; };
   let chain = "", beads = "";
-  for (let i=0;i<N-1;i++){ const [x1,y1]=pos(i),[x2,y2]=pos(i+1); chain += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ece8e1" stroke-opacity=".35" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round"/>`; }
+  for (let i=0;i<N-1;i++){ const [x1,y1]=pos(i),[x2,y2]=pos(i+1); chain += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ece8e1" stroke-opacity=".12" stroke-width="1"/>`;   /* Eva: geen kralenketting, alleen een dun lijntje */ }
   for (let i=0;i<N;i++){
     const [x,y]=pos(i), done=weekDone(i), sel=i===W, cur=i===now, big=i===9;
     const r = big?8:6.5, fill = done?"#ece8e1":"#080808", st = (done||cur||sel)?"#ece8e1":"#5a5650";
     const shape = big ? `<path d="M${x} ${y-r-2}L${x+r} ${y}L${x} ${y+r+2}L${x-r} ${y}Z" fill="${fill}" stroke="${st}" stroke-width="1.2"/>` : `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${st}" stroke-width="1.2"/>`;
-    beads += `<g class="bead" data-w="${i}">${sel?`<circle cx="${x}" cy="${y}" r="${r+5}" fill="none" stroke="#ece8e1" stroke-width=".8"/>`:""}${cur&&!done?`<circle class="cur" cx="${x}" cy="${y}" r="${r+2.5}" fill="none" stroke="#ece8e1" stroke-width=".8"/>`:""}${shape}<text x="${x}" y="${y-r-(big?9:7)}" text-anchor="middle" font-size="8" fill="${sel?'#ece8e1':'#8c877f'}" font-family="Inter">${big?'10K':i}</text><rect x="${x-13}" y="${y-26}" width="26" height="46" fill="transparent"/></g>`;
+    const tick = done ? `<path d="M${x-2.6} ${y+.2}l1.9 1.9 3.6-3.9" fill="none" stroke="#080808" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>` : "";
+    beads += `<g class="bead" data-w="${i}">${sel?`<circle cx="${x}" cy="${y}" r="${r+5}" fill="none" stroke="#ece8e1" stroke-width=".8"/>`:""}${cur&&!done?`<circle class="cur" cx="${x}" cy="${y}" r="${r+2.5}" fill="none" stroke="#ece8e1" stroke-width=".8"/>`:""}${shape}${tick}<text x="${x}" y="${y-r-(big?9:7)}" text-anchor="middle" font-size="8" fill="${sel?'#ece8e1':'#8c877f'}" font-family="Inter">${big?'10K':i}</text><rect x="${x-13}" y="${y-26}" width="26" height="46" fill="transparent"/></g>`;
   }
   const [ex,ey]=pos(N-1);
-  const pend = `<path d="M${ex} ${ey+7}V${ey+30}M${ex-6} ${ey+16}H${ex+6}M${ex} ${ey+30}l2 4-2 4-2-4z" stroke="#ece8e1" stroke-width="1" fill="none"/>`;
+  const pend = `<path d="M${ex} ${ey+7}V${ey+30}M${ex-6} ${ey+16}H${ex+6}M${ex} ${ey+30}l2 4-2 4-2-4z" stroke="#ece8e1" stroke-opacity=".3" stroke-width="1" fill="none"/>`;
   const doneN = WEEKS.map((_,i)=>weekDone(i)).filter(Boolean).length;
-  $(target).innerHTML = `<svg viewBox="0 0 340 ${CMP?70:86}" role="img" aria-label="12 weken als kralenketting">${chain}${pend}${beads}</svg><div class="ros-cap"><span>Week ${W}${W===now?' · nu':''}</span><span>${doneN} van ${N} kralen</span></div>`;
+  $(target).innerHTML = `<svg viewBox="0 0 340 ${CMP?70:86}" role="img" aria-label="12 weken, kies een week">${chain}${pend}${beads}</svg><div class="ros-cap"><span>Week ${W}${W===now?' · nu':''}</span><span>${doneN} van ${N} weken klaar</span></div>`;
   $(target).querySelectorAll(".bead").forEach(g=>g.addEventListener("click",()=>{ W=+g.dataset.w; renderWeek(); renderFood(); }));
 }
 /* Weekbalk: één blokje per training (geen rustdagen). Gevuld = gedaan. Eén kleur, dus ook leesbaar zonder kleurzien. */

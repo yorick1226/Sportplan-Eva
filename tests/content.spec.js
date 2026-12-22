@@ -134,7 +134,7 @@ test("lettertypen: uit de app zelf (ook offline), niet van Google", async ({ pag
   }
   await openApp(page, { date: "2027-01-05" });
   await page.evaluate(() => document.fonts.ready);
-  const ok = await page.evaluate(() => [document.fonts.check("400 32px 'Bodoni Moda'"), document.fonts.check("italic 400 32px 'Bodoni Moda'"), document.fonts.check("600 16px Inter")]);
+  const ok = await page.evaluate(() => [document.fonts.check("400 32px 'Cormorant Garamond'"), document.fonts.check("italic 400 32px 'Cormorant Garamond'"), document.fonts.check("600 16px Inter")]);
   expect(ok).toEqual([true, true, true]);
 });
 

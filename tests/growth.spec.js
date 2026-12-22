@@ -48,3 +48,22 @@ test("hoe je week voelde: alleen Eva's eigen check-in-cijfers, niets als ze er g
   await expect(page.locator(".gfeel div")).toHaveCount(1);
   await expect(page.locator(".gfeel div")).toHaveAttribute("aria-label", `Week ${w}: 7 van 10`);
 });
+
+test("Eva's volgorde: Sterker, Lopen, Lenigheid, Van Yorick, dan de rest; Sterker toont eerste en laatste zwaarste set", async ({ page }) => {
+  const state = { logs: {
+    A1: [{ key: "2026-11-17", iso: "2026-11-17", week: 1, date: "Di 17 nov", sets: [{ kg: "6", r: "12" }, { kg: "8", r: "10" }] },
+         { key: "2026-12-15", iso: "2026-12-15", week: 5, date: "Di 15 dec", sets: [{ kg: "12,5", r: "10" }, { kg: "10", r: "12" }] }],
+    B1: [{ key: "2026-11-19", iso: "2026-11-19", week: 1, date: "Do 19 nov", sets: [{ kg: "20", r: "10" }] }] } };   // maar één keer: niet tonen
+  await openApp(page, { date: day.iso, state });
+  await tab(page, "training");
+  const heads = await page.locator("#growth h3.gh").allTextContents();
+  const order = ["Sterker", "Lopen", "Van Yorick", "Je weken"].map(t => heads.indexOf(t));
+  expect(order.every(i => i >= 0)).toBe(true);
+  expect(order).toEqual([...order].sort((a, b) => a - b));
+  const row = page.locator("#growth .gtab tr", { hasText: "8 kg × 10" });
+  await expect(row).toContainText("12,5 kg × 10");
+  await expect(page.locator("#growth .gtab")).not.toContainText("20 kg");
+  const msg = await page.evaluate(() => MSG[1]);
+  await page.locator("#growth .gmsg-more summary").click().catch(() => {});
+  await expect(page.locator("#growth")).toContainText(msg.slice(0, 40));
+});

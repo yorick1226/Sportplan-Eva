@@ -44,9 +44,15 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Over 30 min: ${esc(d.name)}. Eet iets kleins 🍌
 TRIGGER:-PT30M
-END:VALARM
+END:VALARM${morning(N, d, h * 60 + m, time)}
 END:VEVENT`);
 });
+/* Eva koos "herinneringen 's ochtends op trainingsdagen" (vragenlijst dec 2026): om 8:00 een seintje als de training later op de dag is.
+   Pas vanaf week 8, zodat de agendabestanden van eerdere weken (en de test die ze vergelijkt) gelijk blijven. */
+function morning(N, d, startMin, time) {
+  if (N < 8 || d.type === "rust" || startMin <= 9 * 60) return "";
+  return `\nBEGIN:VALARM\nACTION:DISPLAY\nDESCRIPTION:Vandaag om ${time}: ${esc(d.name)}\nTRIGGER:-PT${startMin - 8 * 60}M\nEND:VALARM`;
+}
 const TZ = `BEGIN:VTIMEZONE
 TZID:Europe/Amsterdam
 BEGIN:DAYLIGHT

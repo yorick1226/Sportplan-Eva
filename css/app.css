@@ -1,14 +1,14 @@
 /* Eva's sportplan: alle opmaak. Geladen vanuit index.html (met ?v=APPV tegen oude cache). */
 /* Lettertypen zitten in de app zelf (map fonts/, licentie OFL), zodat ze ook offline werken. */
-@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 900;font-display:swap;src:url(../fonts/bodoni-moda.woff2) format('woff2')}
-@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 900;font-display:swap;src:url(../fonts/bodoni-moda-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/cormorant-garamond.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(../fonts/cormorant-garamond-italic.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter.woff2) format('woff2')}
 :root{
   /* Noir Argent: obsidiaan, onyx, zilver, bot; granaat alleen voor de 10 km */
   --bg:#070707; --card:#111113; --card2:#18181B; --ink:#ECE7DF; --muted:#A9A9B0; --line:#2B2B2E; --soft:#18181B;
   --kracht:#93acdf; --loop:#e0a47e; --pilates:#8fcaa9; --rust:#8a8378; --tennis:#e2c97c; --mob:#b9a6e3; --gold:#D3D3D7; --red:#d27c7c;
   --pt:#D3D3D7; --ag:#A9A9B0; --ox:#8E8E95; --edge:#6E6E74; --gr:#6E2633; --gr2:#BC6573;
-  --disp:'Bodoni Moda',Didot,'Times New Roman',serif; --sans:Inter,system-ui,-apple-system,sans-serif;
+  --disp:'Cormorant Garamond',Garamond,Georgia,serif; --sans:Inter,system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
@@ -952,3 +952,33 @@ a{color:var(--pt)}
 .copyInfo{margin-top:6px}
 .save-err{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:9999;padding:12px 14px;background:#140a0c;color:var(--ink);border:1px solid var(--gr2);font-size:.88rem;line-height:1.4;box-shadow:0 8px 30px rgba(0,0,0,.6)}
 .save-err[hidden]{display:none}
+
+/* ===== Eva's keuze (vragenlijst, dec 2026): gewone vinkjes in plaats van kralen, zilver subtiel ===== */
+/* Leeg = dunne ring. Gedaan = zilveren rondje met een ✓. Geen glans, geen ringen-in-ringen, geen kraal-animatie. */
+#modal .sok::before{display:none!important}
+#modal .sok{width:44px;height:44px;margin:1px;border:1px solid var(--edge)!important;font-size:1.05rem!important;line-height:1;display:flex;align-items:center;justify-content:center}
+#modal .sok.on{background:var(--pt)!important;border-color:var(--pt)!important;color:#070707!important}
+.check{background:transparent!important;box-shadow:inset 0 0 0 1px var(--edge)!important;animation:none!important}
+.check.on{background:var(--pt)!important;box-shadow:none!important;color:#070707!important;font-size:.95rem!important;font-weight:700}
+#shop .chk i,.chk i{background:transparent!important;box-shadow:inset 0 0 0 1px var(--edge)!important}
+#shop .chk.on i,.chk.on i{background:var(--pt)!important;box-shadow:none!important;color:#070707!important;font-size:.7rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.bd{background:transparent!important;box-shadow:inset 0 0 0 1px var(--edge)!important;position:relative}
+.bd.on,.bd.gr{background:var(--pt)!important;box-shadow:none!important}
+.bd.on::after,.bd.gr::after,.wbar i.on::before{content:"";position:absolute;left:50%;top:45%;width:24%;height:46%;border:solid #070707;border-width:0 1.5px 1.5px 0;transform:translate(-50%,-50%) rotate(45deg)}
+.bd.now{box-shadow:inset 0 0 0 1px var(--ink)!important}
+.wbar i{background:transparent!important;box-shadow:inset 0 0 0 1px var(--edge)!important}
+.wbar i.on{background:var(--pt)!important;box-shadow:none!important}
+.gc{box-shadow:inset 0 0 0 1px #2B2B2E!important}
+.gc.on{box-shadow:none!important}
+.tl-i:before{background:transparent!important}
+.tl-i.done:before,.tl-i.on:before{background:var(--pt)!important;box-shadow:none!important}
+/* kruis en ruit: heel subtiel */
+.knot{opacity:.55}
+.sigl{opacity:.6}
+/* Groei: berichten van Yorick */
+.gmsg{border-top:1px solid var(--line);padding:12px 2px}
+.gmsg-w{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ag)}
+.gmsg p{margin:6px 0 0;line-height:1.5}
+.gmsg-more summary{cursor:pointer;color:var(--ag);font-size:.85rem;padding:10px 2px;min-height:44px;display:flex;align-items:center}
+/* Cormorant: rechte cijfers (een 1 mag nooit op een I lijken) */
+html,body,h1,h2,h3,input,button{font-variant-numeric:lining-nums}

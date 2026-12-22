@@ -174,7 +174,7 @@ function rtRender(){
       <p class="small muted" style="text-align:center;margin-top:10px">Rekken mag trekken, nooit pijn doen. Adem rustig door.</p></div>
       <div class="rt-dock"><button class="rt-sec" data-rtx>${BACK_SVG} Terug</button><button class="rt-main" data-rtgo>▶ Start</button></div>`;
   } else if(RTS.phase==="done"){
-    el.innerHTML=`<div class="rt-in"><div style="text-align:center;margin:18px 0 8px"><div>${knot(40)}</div><h2 class="h-c" style="margin:6px 0">${R0.n} klaar</h2><p class="muted small">Lekker gedaan. Hoe voelde het?</p></div>
+    el.innerHTML=`<div class="rt-in"><div style="text-align:center;margin:18px 0 8px"><div>${knot(24)}</div><h2 class="h-c" style="margin:6px 0">${R0.n} klaar</h2><p class="muted small">Lekker gedaan. Hoe voelde het?</p></div>
       ${RTS.id==="mob"?`<div class="card"><b>Meting (optioneel, 1× per week)</b><p class="small muted" style="margin:4px 0 10px">Spagaat op blokken: afstand van je heup/kruis tot de vloer, per kant. Hoe kleiner, hoe beter. Squat: hoe diep kom je met je hielen aan de grond?</p>
         <div class="runf"><div><label>Spagaat links (cm)</label><input type="number" inputmode="numeric" data-meas="splitL" placeholder="bijv. 30"></div><div><label>Spagaat rechts (cm)</label><input type="number" inputmode="numeric" data-meas="splitR" placeholder="bijv. 32"></div></div>
         <div class="runf"><div style="flex:1"><label>Diepe squat</label><select data-meas="squat"><option value="">–</option><option>hielen los</option><option>hielen net aan grond</option><option>diep, hielen plat</option></select></div></div>

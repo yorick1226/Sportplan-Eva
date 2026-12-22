@@ -197,7 +197,7 @@ function lvField(c, s, f){ return c.el.querySelector(`input[data-s="${s}"][data-
 function lvVal(inp){ return inp ? (inp.value!=="" ? inp.value : inp.placeholder) : ""; }
 function lvRender(){
   const box = $("oneV"); if(!box) return; const { ex, c } = lvCur(); lvBeads();
-  if(!c){ box.innerHTML = `<div class="lv-done">${knot(40)}<h2>Alles gelogd</h2><p class="muted">Vul nog in hoe zwaar het voelde. Tik daarna op Training klaar.</p><button class="lv-cta" data-lvgo="srpe">Naar afronden</button></div>`; return; }
+  if(!c){ box.innerHTML = `<div class="lv-done">${knot(24)}<h2>Alles gelogd</h2><p class="muted">Vul nog in hoe zwaar het voelde. Tik daarna op Training klaar.</p><button class="lv-cta" data-lvgo="srpe">Naar afronden</button></div>`; return; }
   const x = EX[c.k], j = c.oks.findIndex(b=>!b.classList.contains("on")), s = j<0 ? c.oks.length-1 : j, idx = ex.indexOf(c);
   const kgIn = lvField(c,s,"kg"), rIn = lvField(c,s,"r");
   let kg = lvVal(kgIn); if(kgIn && kg==="" && s>0) kg = lvVal(lvField(c,s-1,"kg"));
