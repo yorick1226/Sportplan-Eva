@@ -19,9 +19,12 @@ test("kaarttekst en logger-doel zijn gelijk in elke week met weekinstellingen (B
         const rpe = (txt.match(/RPE\s*([\d–-]+)/) || [])[1];
         if (rpe && rpe !== rpeFor(w, d.opts)) out.push(`week ${w} ${d.name}: kaart RPE ${rpe}, logger RPE ${rpeFor(w, d.opts)}`);
         const sr = txt.match(/(\d)\s*×\s*(\d+–\d+)/);
-        if (sr) list.forEach(k => { const t = targetFor(k, w, d.opts);
-          if (String(t.sets) !== sr[1]) out.push(`week ${w} ${d.name} ${k}: kaart ${sr[1]} sets, logger ${t.sets}`);
-          if (b.perOef && b.perOef[k] && t.reps !== sr[2]) out.push(`week ${w} ${d.name} ${k}: kaart ${sr[2]}, logger ${t.reps}`); });
+        // Noemt de kaart een oefening apart ("lat pulldown 4 × 10–12"), dan geldt dat voor die oefening; anders het algemene schema.
+        const own = k => { const nm = EX[k].n.toLowerCase().split(/[ (]/).slice(0, 2).join(" ").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const m = txt.toLowerCase().match(new RegExp(nm + "\\s*(\\d)\\s*×\\s*(\\d+–\\d+)")); return m ? { sets: m[1], reps: m[2] } : null; };
+        if (sr) list.forEach(k => { const t = targetFor(k, w, d.opts), o = own(k), want = o || { sets: sr[1], reps: sr[2] };
+          if (String(t.sets) !== want.sets) out.push(`week ${w} ${d.name} ${k}: kaart ${want.sets} sets, logger ${t.sets}`);
+          if ((o || (b.perOef && b.perOef[k])) && t.reps !== want.reps) out.push(`week ${w} ${d.name} ${k}: kaart ${want.reps}, logger ${t.reps}`); });
         if (b.progressie !== "erbij" && list.some(k => targetFor(k, w, d.opts).progressie === "erbij")) out.push(`week ${w} ${d.name}: progressie 'erbij' in een ${b.soort}e week`);
       });
     }
@@ -61,4 +64,15 @@ test("gewone week zonder weekinstellingen: advies '+1–2 kg' blijft zoals het w
   await page.locator("#todayDay [data-log]").click();
   await expect(page.locator("#lx-A1 .sugg")).toContainText("+1–2 kg");
   await expect(page.locator("#lx-A1 .target")).toContainText("RPE 6–7");
+});
+
+/* Week 8 (meetweek): RPE 8 zoals de kaart, maar wel gewoon opbouwen (geen lichte week). */
+test("week 8: logger toont RPE 8 van de kaart en houdt het advies om op te bouwen", async ({ page, browser }) => {
+  const day = await findDay(browser, `(d, w) => w === 8 && d.type === "kracht" && d.session === "A"`, { onlyPublished: false });
+  const state = { logs: { A1: [{ key: "2026-12-15", week: 5, date: "Di 15 dec", iso: "2026-12-15", sets: [{ kg: "10", r: "12" }, { kg: "10", r: "12" }, { kg: "10", r: "12" }] }] } };
+  await openApp(page, { date: day.iso, state });
+  await page.locator("#todayDay [data-log]").click();
+  await expect(page.locator("#lx-A1 .target")).toContainText("RPE 8");
+  await expect(page.locator("#lx-A1 .sugg")).toContainText("+1–2 kg");
+  await expect(page.locator("#lx-A5 .target")).toContainText("4 × 10–12");
 });
