@@ -138,3 +138,18 @@ test("Noir Argent: grote aftelling, kralen met dagen, tip boven vandaag, stoplic
   await expect(page.locator("#lightBox .lb i")).toHaveCount(3);
   await expect(page.locator("#lightBox .lb i.on")).toHaveCount(1);
 });
+
+test("check-in: beschikbaarheid toont per dag ochtend, avond of hele dag", async ({ page }) => {
+  await openApp(page, { date: loopDay.iso });
+  await page.locator("#ciDet summary").click();
+  const btn = () => page.locator("#core [data-av='Ma']");
+  await expect(btn()).toContainText("–");
+  for (const [n, lab] of [[1, "ochtend"], [2, "avond"], [3, "hele dag"]]) {
+    await btn().click();
+    await expect(btn()).toContainText(lab);
+    await expect(btn()).toHaveAttribute("aria-label", "Ma: " + lab);
+    expect((await stored(page)).ci[`${loopDay.w}-core-av`].Ma).toBe(n);
+  }
+  await btn().click();
+  await expect(btn()).toContainText("–");
+});
