@@ -1,10 +1,17 @@
 /* Eva's sportplan: alle opmaak. Geladen vanuit index.html (met ?v=APPV tegen oude cache). */
+/* Lettertypen zitten in de app zelf (map fonts/, licentie OFL), zodat ze ook offline werken. */
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 900;font-display:swap;src:url(../fonts/bodoni-moda.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 900;font-display:swap;src:url(../fonts/bodoni-moda-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter.woff2) format('woff2')}
 :root{
-  --bg:#0b0b0b; --card:#161616; --card2:#1d1d1d; --ink:#f2eee8; --muted:#aaa49b; --line:#323232; --soft:#202020;
-  --kracht:#93acdf; --loop:#e0a47e; --pilates:#8fcaa9; --rust:#8a8378; --tennis:#e2c97c; --mob:#b9a6e3; --gold:#e6e0d6; --red:#d27c7c;
+  /* Noir Argent: obsidiaan, onyx, zilver, bot; granaat alleen voor de 10 km */
+  --bg:#070707; --card:#111113; --card2:#18181B; --ink:#ECE7DF; --muted:#A9A9B0; --line:#2B2B2E; --soft:#18181B;
+  --kracht:#93acdf; --loop:#e0a47e; --pilates:#8fcaa9; --rust:#8a8378; --tennis:#e2c97c; --mob:#b9a6e3; --gold:#D3D3D7; --red:#d27c7c;
+  --pt:#D3D3D7; --ag:#A9A9B0; --ox:#8E8E95; --edge:#6E6E74; --gr:#6E2633; --gr2:#BC6573;
+  --disp:'Bodoni Moda',Didot,'Times New Roman',serif; --sans:Inter,system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
 .wrap{max-width:540px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 16px calc(110px + env(safe-area-inset-bottom))}
 .tab{display:none}.tab.on{display:block}
 a{color:var(--kracht)}
@@ -12,9 +19,9 @@ a{color:var(--kracht)}
 .hero:before{content:"";position:absolute;right:6px;top:4px;width:120px;height:200px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200' fill='none' stroke='%23ece8e1' stroke-width='1' stroke-linecap='round'><path d='M60 14V186'/><path d='M60 2l3 7-3 6-3-6z M60 198l3-7-3-6-3 6z' fill='%23ece8e1'/><path d='M28 70H92'/><path d='M24 70l4-2 0 4z M96 70l-4-2 0 4z' fill='%23ece8e1'/><circle cx='60' cy='70' r='7'/><circle cx='60' cy='70' r='2' fill='%23ece8e1'/><path d='M60 38c10 3 16 11 10 20-2-4-6-6-10-4M60 38c-10 3-16 11-10 20 2-4 6-6 10-4'/><path d='M60 108c13 2 19 13 11 24M60 108c-13 2-19 13-11 24'/><path d='M71 132l2 8M49 132l-2 8'/><path d='M8 26Q34 82 60 70M112 26Q86 82 60 70' stroke-dasharray='0.5 5' stroke-width='1.6'/><path d='M60 150c6 4 6 10 0 14-6-4-6-10 0-14z'/></svg>") no-repeat center/contain;opacity:.16;pointer-events:none}
 .hero>*{position:relative}
 .kicker{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
-h1{font-weight:600;letter-spacing:.01em;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.9rem;line-height:1.1;margin:6px 0}
+h1{font-weight:400;letter-spacing:.01em;font-family:var(--disp);font-size:1.9rem;line-height:1.1;margin:6px 0}
 .hero p{margin:0;color:#d8d2c8;font-size:.95rem}
-h2{font-weight:600;font-size:1.5rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;margin:28px 0 10px}
+h2{font-weight:400;font-size:1.5rem;font-family:var(--disp);font-size:1.3rem;margin:28px 0 10px}
 h3{font-size:1rem;margin:14px 0 6px}
 p{margin:8px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
@@ -112,7 +119,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 .rate button span{display:block;font-size:1.25rem}
 .rate button.on{border-color:var(--gold);background:#1d1b18}
 .lesson{background:#0d0d0d;border:1px solid #3a3733;border-radius:18px;padding:16px}
-.lesson .big{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;font-weight:700;margin:2px 0 6px}
+.lesson .big{font-family:var(--disp);font-size:1.2rem;font-weight:400;margin:2px 0 6px}
 .foot{text-align:center;color:var(--muted);font-size:.76rem;margin-top:26px}
 .reset{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.76rem;cursor:pointer}
 /* log list */
@@ -145,7 +152,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 .timer{position:fixed;left:0;right:0;bottom:0;background:#000;border-top:1px solid #333;padding:14px 16px calc(14px + env(safe-area-inset-bottom));z-index:60;display:none}
 .timer.on{display:block}
 .timer-in{max-width:540px;margin:0 auto;display:flex;align-items:center;gap:14px}
-.timer .t{font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;font-weight:700;min-width:90px}
+.timer .t{font-family:var(--disp);font-size:2rem;font-weight:400;min-width:90px}
 .timer .lab{flex:1;font-size:.85rem;color:var(--muted)}
 .timer button{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
 .tbar{height:4px;background:#222;border-radius:4px;margin-top:10px;max-width:540px;margin-left:auto;margin-right:auto;overflow:hidden}
@@ -168,7 +175,7 @@ h2:after{content:"";display:block;height:12px;margin-top:4px;background:url("dat
 .wchip.on{background:var(--ink);color:#000}
 .btn.go{background:var(--ink);color:#000;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;border-radius:4px}
 .btn.ghost{border-radius:4px}
-.ex-n{border-radius:3px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:.85rem}
+.ex-n{border-radius:3px;font-family:var(--sans);font-weight:600;font-size:.8rem}
 .tb.on{background:#151515}
 h1,h2,.when,.focus b,.card>b,.feel button span,.rate button span,.tb.on span,.kicker,.lesson,.chip{filter:grayscale(1)}
 .celebrate{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.82);pointer-events:none;opacity:0;transition:opacity .25s}
@@ -176,7 +183,7 @@ h1,h2,.when,.focus b,.card>b,.feel button span,.rate button span,.tb.on span,.ki
 .celebrate svg path:not(.chain),.celebrate svg circle{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
 .celebrate .chain{opacity:0}.celebrate.on .chain{animation:rise .5s .4s forwards}
 .celebrate.on svg path:not(.chain),.celebrate.on svg circle{animation:draw 1s ease forwards}
-.celebrate .word{font-family:'Pinyon Script',cursive;font-size:2.8rem;color:#ece8e1;margin-top:-8px;opacity:0;transform:translateY(8px)}
+.celebrate .word{font-family:var(--disp);font-style:italic;font-weight:400;font-size:2.8rem;color:#ece8e1;margin-top:-8px;opacity:0;transform:translateY(8px)}
 .celebrate.on .word{animation:rise .6s .55s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -194,7 +201,7 @@ h1,h2,.when,.focus b,.card>b,.feel button span,.rate button span,.tb.on span,.ki
 .prw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pr{background:#0d0d0d;border:1px solid #2a2a2a;border-radius:6px;padding:10px 12px;position:relative;overflow:hidden}
 .pr .n{font-size:.74rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.pr .v{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;font-weight:600;line-height:1.15;margin-top:2px}
+.pr .v{font-family:var(--disp);font-size:1.55rem;font-weight:400;line-height:1.15;margin-top:2px}
 .pr .d{font-size:.72rem;color:var(--muted)}
 .pr.new{border-color:var(--ink)}
 .pr .ic{position:absolute;right:8px;top:8px;width:14px;height:14px;opacity:.5}
@@ -204,7 +211,7 @@ h1,h2,.when,.focus b,.card>b,.feel button span,.rate button span,.tb.on span,.ki
 .opening svg path,.opening svg circle{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s ease forwards}
 .opening .k{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:var(--muted);margin-top:18px;opacity:0;animation:rise .8s 1s forwards}
 .opening h1{font-size:2.3rem;margin:8px 0;opacity:0;animation:rise .8s 1.2s forwards}
-.opening .msg{font-family:'Pinyon Script',cursive;font-size:1.9rem;line-height:1.3;max-width:320px;opacity:0;animation:rise .8s 1.6s forwards}
+.opening .msg{font-family:var(--disp);font-style:italic;font-weight:400;font-size:1.9rem;line-height:1.3;max-width:320px;opacity:0;animation:rise .8s 1.6s forwards}
 .opening .from{font-size:.78rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin-top:6px;opacity:0;animation:rise .8s 1.9s forwards}
 .opening button{margin-top:28px;background:var(--ink);color:#000;border:0;border-radius:4px;padding:13px 28px;font:inherit;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;opacity:0;animation:rise .8s 2.2s forwards;cursor:pointer}
 .bars div{background:transparent!important;border:1px solid #ece8e1;border-bottom:0;border-radius:2px 2px 0 0}
@@ -212,7 +219,7 @@ h1,h2,.when,.focus b,.card>b,.feel button span,.rate button span,.tb.on span,.ki
 #tab-eten .lesson{background:linear-gradient(135deg,#13241c,#111);border-color:#2b4a3b}
 #tab-eten .rec{border-left:3px solid #8fcaa9}
 .fuel{background:linear-gradient(135deg,#1d1a10,#141414);border:1px solid #5a4a22;border-radius:6px;padding:14px 16px;margin:12px 0}
-.fuel b{font-size:1.02rem}.fuel .t{font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;font-weight:600;float:right;line-height:1}
+.fuel b{font-size:1.02rem}.fuel .t{font-family:var(--disp);font-size:2rem;font-weight:400;float:right;line-height:1}
 .fuel ul{margin:8px 0 4px;padding-left:18px;font-size:.88rem}
 .nudge{display:flex;gap:12px;align-items:flex-start;background:#151515;border:1px solid #3a3a3a;border-radius:14px;padding:12px 14px;font-size:.92rem;line-height:1.45;margin:12px 0 4px}.nudge-e{font-size:1.3rem;line-height:1.2}.nudge-k{font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .count{display:inline-block;margin-top:8px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -240,7 +247,7 @@ h1,h2,.when,.focus b,.card>b,.feel button span,.rate button span,.tb.on span,.ki
 .tour-dots{display:flex;gap:6px;justify-content:center;margin-bottom:26px}.tour-dots i{width:22px;height:2px;background:#333}.tour-dots i.on{background:var(--ink)}
 .tour h1{font-size:2.1rem;margin:14px 0 10px;text-align:center}.tour .lead{text-align:center;color:#d8d2c8}
 .tour .st{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:8px 0;font-size:.92rem}
-.tour .st .n{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.4rem;line-height:1;min-width:20px;color:var(--muted)}
+.tour .st .n{font-family:var(--disp);font-size:1.4rem;line-height:1;min-width:20px;color:var(--muted)}
 .tour .sigl{display:block;margin:0 auto}
 .tour-nav{display:flex;gap:10px;margin-top:auto;padding-top:24px}
 .tour-skip{flex:1;background:none;border:1px solid var(--line);color:var(--muted);border-radius:4px;padding:14px;font:inherit;font-weight:600;cursor:pointer}
@@ -313,7 +320,7 @@ h2:after{margin-top:6px}
 .restbtn{margin-top:12px!important;border-radius:8px!important}
 .target{margin:10px 0 4px!important}
 #mBody>.tip{font-size:.82rem;padding:8px 10px}
-.m-head b{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem!important;font-weight:600}
+.m-head b{font-family:var(--disp);font-size:1.3rem!important;font-weight:400}
 
 /* ===== v3: scherpte ===== */
 /* tabbalk: dun, actieve lijn */
@@ -358,12 +365,12 @@ input[type=number],input[type=text],textarea{background:#0e0e0e;border-color:#2a
 .whead h1{margin-right:96px}
 /* gewoontes vandaag */
 /* check-in inklapbaar */
-#ciDet>summary .s-main{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;font-weight:600}
+#ciDet>summary .s-main{font-family:var(--disp);font-size:1.25rem;font-weight:400}
 #ciDet .dbody{padding-top:8px}
 #ciDet .s-sub,.exdet .s-sub{font-family:Inter,system-ui,sans-serif;font-size:.8rem}
 #ciDet{margin-top:var(--s6)}
 /* trainingen inklapbaar */
-.exdet>summary .s-main{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;font-weight:600}
+.exdet>summary .s-main{font-family:var(--disp);font-size:1.2rem;font-weight:400}
 .exdet .dbody{padding:0 16px 8px}
 /* eten: samengevoegd */
 .trybox hr{border:0;border-top:1px dashed #2a2a2a;margin:14px 0}
@@ -383,7 +390,7 @@ button.lnk{background:none;border:0;color:var(--ink);text-decoration:underline;p
 .cue{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 2px;padding:9px 11px;border-left:2px solid var(--ink);background:var(--soft);border-radius:0 8px 8px 0;font-size:.92rem;line-height:1.35}
 .cue-t{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);flex-basis:100%}
 .cue-x{margin-left:auto;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 9px;font:inherit;font-size:.72rem;cursor:pointer}
-.mvcue{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;font-weight:600;text-align:center;line-height:1.2;margin:4px 6px 6px}
+.mvcue{font-family:var(--disp);font-size:1.3rem;font-weight:400;text-align:center;line-height:1.2;margin:4px 6px 6px}
 .cuem{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
 .cuem summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .cuem summary::-webkit-details-marker{display:none}.cuem summary::before{content:"+";font-weight:700}.cuem[open] summary::before{content:"–"}
@@ -395,13 +402,13 @@ button.lnk{background:none;border:0;color:var(--ink);text-decoration:underline;p
 .bk{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}
 .bk.on{display:flex}
 .bk-in{width:100%;max-width:520px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:mvup .2s ease-out}
-.bk-t{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;font-weight:600;margin-bottom:6px}
+.bk-t{font-family:var(--disp);font-size:1.45rem;font-weight:400;margin-bottom:6px}
 .bk-m{color:var(--muted);line-height:1.45;margin-bottom:16px}
 .bk-go,.bk-later{display:block;width:100%;border-radius:999px;padding:13px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
 .bk-go{background:var(--ink);color:#000;border:0;margin-bottom:8px}
 .bk-later{background:none;color:var(--ink);border:1px solid var(--line)}
 .daydone{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px 16px;border:1px solid var(--ink);border-radius:16px;background:var(--soft);animation:mvup .3s ease-out}
-.daydone svg{flex:none}.daydone b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;font-weight:600;line-height:1.2}
+.daydone svg{flex:none}.daydone b{display:block;font-family:var(--disp);font-size:1.25rem;font-weight:400;line-height:1.2}
 .daydone span{display:block;font-size:.85rem;color:var(--muted);margin-top:2px;line-height:1.4}
 .exlist{margin-top:10px}
 .dt-n{color:var(--ink);font-weight:700;margin-right:6px}
@@ -555,7 +562,7 @@ input,select,textarea{font-size:16px!important}
 /* ===== Groei (dec 2026) ===== */
 .gstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:var(--s4) 0 0}
 .gstats div{border:1px solid #262626;border-radius:10px;padding:12px 8px;text-align:center}
-.gstats b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;font-weight:600;line-height:1}
+.gstats b{display:block;font-family:var(--disp);font-size:2rem;font-weight:400;line-height:1}
 .gstats span{display:block;font-size:.72rem;color:var(--muted);margin-top:4px}
 .gh{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:var(--s5,24px) 0 10px;font-family:inherit}
 .gcal{display:grid;gap:4px}
@@ -625,3 +632,12 @@ body.t-winter #todayDay .day:before{content:"";position:absolute;left:10px;right
 .letter summary .s-main{color:#ffd9d4}
 .letter-body{padding:4px 20px 20px;font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.6;color:#f6efe8}
 .letter-body p{margin:0 0 12px}.letter-body .sig{margin:16px 0 0;font-style:italic;text-align:right}
+
+/* ===== Noir Argent: bouwstenen (kraal en schakel) ===== */
+.bd{--s:16px;display:inline-block;width:var(--s);height:var(--s);border-radius:50%;flex:none;vertical-align:middle;background:#121214;
+  box-shadow:inset 0 0 0 1px var(--edge),inset calc(var(--s)*.16) calc(var(--s)*.14) 0 calc(var(--s)*-.06) rgba(255,255,255,.07)}
+.bd.on{background:var(--pt);box-shadow:inset 0 0 0 1px #F4F4F6,inset 0 0 0 calc(var(--s)*.2) var(--pt),inset 0 0 0 calc(var(--s)*.2 + 1px) #7E7E85}
+.bd.gr{background:var(--gr);box-shadow:inset 0 0 0 1px var(--gr2),inset calc(var(--s)*.16) calc(var(--s)*.14) 0 calc(var(--s)*-.06) rgba(255,255,255,.16)}
+.bd.now{box-shadow:inset 0 0 0 1px var(--ink),0 0 0 3px var(--bg),0 0 0 4px var(--ag)}
+.bd.cp{background:transparent;box-shadow:none;border:1px dashed var(--edge)}
+.knot{display:inline-block;flex:none;vertical-align:middle}

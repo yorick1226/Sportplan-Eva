@@ -21,7 +21,7 @@ Geen build-stap en geen framework. `index.html` bevat de HTML en laadt de code a
 | Bestand | Inhoud |
 |---|---|
 | `css/app.css` | Alle opmaak |
-| `js/ui.js` | `ICONS`, `ic`, `$`, `celebrate`, `toast`, `esc`, `fmtSec` |
+| `js/ui.js` | `ICONS`, `ic`, `$`, `celebrate`, `toast`, `esc`, `fmtSec`, Noir Argent-bouwstenen `bead()` en `knot()` |
 | `data/exercises.js` | `EX`, `SESS`, `ALT`, `EQ`, `NEED`, `WUCD`, `SUPER`, `sesList`, `SESSNAME`, videolinks `MW`/`EXTV`, hints `CUE` |
 | `data/recipes.js` | `R` |
 | `data/weeks.js` | `START` en datumhulpjes, `WEEKS`, `PUBLISHED`, `MSG`, `ICSWEEKS`, `ANCH`, `HABITS`, `TIP_OVERRIDE`, `DAILY_OVERRIDE` |
@@ -39,6 +39,8 @@ Geen build-stap en geen framework. `index.html` bevat de HTML en laadt de code a
 
 - In `index.html` staan verder alleen de versiecheck (`APPV`, blijft daar: de app leest hem uit de live `index.html`) en de zoomblokkering.
 - Elk lokaal script en stylesheet heeft `?v=APPV`, zodat de browsercache nooit oude en nieuwe bestanden mengt. Ophogen met `node tools/bump_version.js` (doet `APPV`, alle `?v=` en `CACHE` in `sw.js` tegelijk).
+- `fonts/`: Bodoni Moda (koppen, grote cijfers) en Inter (de rest), zelf meegeleverd (OFL-licentie erbij) zodat ze offline werken. Geen Google Fonts meer. Kleuren en lettertypen staan als variabelen in `:root` van `css/app.css` (`--disp`, `--sans`, `--pt`, `--gr` …).
+- Redesign Noir Argent wordt scherm voor scherm gebouwd (stap 0 fundament, 1 logger, 2 Vandaag/Week, 3 Groei, 4 Eten, 5 afwerking). In de raceweek (11–17 jan 2027) gaat er niets nieuws live.
 - `sw.js`: service worker, eerst netwerk, cache `eva-sportplan-vNN`. **Elk nieuw bestand moet in `CORE`**, anders werkt de app offline niet (de test controleert dat).
 - `tools/make_week_ics.js N`: maakt `week-N.ics` (agenda) uit `data/weeks.js` + `data/exercises.js`.
 - `tools/sheet-script.gs`: Google Apps Script dat data in Yoricks Google Sheet zet (POST, no-cors).

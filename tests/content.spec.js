@@ -120,3 +120,20 @@ test("offline-cache: alle bestanden in sw.js bestaan, en APPV hoort bij de cache
   await openApp(page, { date: day.iso });
   expect(bad).toEqual([]);
 });
+
+test("lettertypen: uit de app zelf (ook offline), niet van Google", async ({ page }) => {
+  const css = fs.readFileSync(path.join(ROOT, "css/app.css"), "utf8");
+  const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  expect(html, "geen Google Fonts meer in index.html").not.toMatch(/fonts\.googleapis/);
+  const urls = [...css.matchAll(/url\(\.\.\/(fonts\/[^)]+)\)/g)].map(m => m[1]);
+  expect(urls.length).toBeGreaterThanOrEqual(3);
+  for (const u of urls) {
+    expect(fs.existsSync(path.join(ROOT, u)), `${u} bestaat`).toBe(true);
+    expect(sw, `${u} staat in CORE van sw.js`).toContain("./" + u);
+  }
+  await openApp(page, { date: "2027-01-05" });
+  await page.evaluate(() => document.fonts.ready);
+  const ok = await page.evaluate(() => [document.fonts.check("400 32px 'Bodoni Moda'"), document.fonts.check("italic 400 32px 'Bodoni Moda'"), document.fonts.check("600 16px Inter")]);
+  expect(ok).toEqual([true, true, true]);
+});

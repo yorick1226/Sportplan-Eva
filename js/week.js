@@ -18,7 +18,7 @@ function targetFor(k, w, opts){
 }
 function lockedHtml(w, what){
   const st = weekStart(w), sun = new Date(st.getTime()-DAYMS);
-  return `<div class="card" style="text-align:center;padding:26px 18px"><div style="font-size:2.2rem"></div><h3 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem">${what} volgt na je check-in</h3>
+  return `<div class="card" style="text-align:center;padding:26px 18px"><div style="font-size:2.2rem"></div><h3 style="font-family:var(--disp);font-size:1.25rem">${what} volgt na je check-in</h3>
    <p class="small muted">Zondag ${sun.getDate()} ${MAAND[sun.getMonth()]} kijken we samen hoe je week ging en wanneer je kunt. Daarna verschijnt hier je week, op jouw maat.</p>
    <div class="tip" style="text-align:left"><b>Richting:</b> ${PHASENAME(w)}${ANCH[w]?`<br><b>Staat al vast:</b> ${ANCH[w]}`:""}</div></div>`;
 }

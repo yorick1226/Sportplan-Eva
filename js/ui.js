@@ -7,3 +7,8 @@ function celebrate(word){ const c=$("cele"); $("celeWord").textContent=word||CW[
 function toast(t){ const el=$("toast"); el.textContent=t; el.style.display="block"; clearTimeout(toast._t); toast._t=setTimeout(()=>el.style.display="none",2200); }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function fmtSec(s){ return s>=60 ? (s%60? Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" min" : (s/60)+" min") : s+" sec"; }
+
+/* Noir Argent-bouwstenen. kraal: leeg = nog te doen, "on" = gedaan, "now" = vandaag, "gr" = de 10 km, "cp" = concept.
+   knot: de schakel, een ruit met een kraal op elke punt (eigen ornament). */
+const bead = (cls, size, label) => `<i class="bd ${cls||""}" style="--s:${size||16}px"${label?` role="img" aria-label="${esc(label)}"`:' aria-hidden="true"'}></i>`;
+const knot = (size=20, garnet=false) => `<svg class="knot" width="${size}" height="${size}" viewBox="0 0 22 22" aria-hidden="true" fill="none"><path d="M11 3.5L18.5 11 11 18.5 3.5 11z" stroke="#8E8E95"/><path d="M11 7L15 11 11 15 7 11z" stroke="#4A4A50"/>${[[11,2.2],[19.8,11],[11,19.8],[2.2,11]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.9" fill="#D3D3D7"/>`).join("")}${garnet?'<circle cx="11" cy="11" r="1.8" fill="#6E2633"/>':""}</svg>`;
