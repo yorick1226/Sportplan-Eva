@@ -720,3 +720,66 @@ input.lv-v::placeholder{color:var(--edge)}
 #oneV input.lv-v{font-family:var(--disp);font-weight:400;font-size:clamp(4.4rem,22vw,6.2rem)!important;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:lining-nums;height:auto;min-height:0;box-shadow:none}
 #oneV .lv-num+.lv-num input.lv-v{font-size:clamp(3.6rem,17vw,4.8rem)!important}
 @media (max-height:760px){#oneV input.lv-v{font-size:clamp(3.8rem,19vw,5rem)!important}#oneV .lv-num+.lv-num input.lv-v{font-size:clamp(3.2rem,15vw,4rem)!important}}
+
+/* ===== Noir Argent · stap 2: Vandaag en Week ===== */
+/* kop: weeknaam links, grote aftelling rechts */
+.whead{border-bottom:1px solid var(--line)!important}
+.wnav .kicker{color:var(--ag)!important;font-weight:500;letter-spacing:.18em!important}
+.wnb{border-color:#3A3A3F!important;width:44px!important;height:44px!important;border-radius:0!important;color:var(--pt)!important}
+.whero{display:flex;align-items:flex-start;gap:14px;margin:16px 0 18px}
+.whero h1{flex:1;min-width:0;margin:0!important;text-align:left!important;font-family:var(--disp);font-weight:400;font-size:clamp(2rem,9vw,2.5rem)!important;line-height:1.02;letter-spacing:-.01em}
+.cd{flex:none;text-align:right;padding-top:2px}
+.cd-n{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(3.4rem,15vw,4.2rem);line-height:.8;letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.cd-l{display:block;margin-top:8px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ag);line-height:1.5}
+/* weekbalk wordt een rij kralen, één per training, met de dag eronder */
+.wbar{display:flex;justify-content:space-between;gap:6px;padding:0 2px 18px}
+.wbar i{flex:none!important;width:18px!important;height:18px!important;border-radius:50%!important;position:relative;background:#121214!important;box-shadow:inset 0 0 0 1px var(--edge),inset 4px 4px 0 -2px rgba(255,255,255,.07)!important}
+.wbar i.on{background:var(--pt)!important;box-shadow:inset 0 0 0 1px #F4F4F6,inset 0 0 0 4px var(--pt),inset 0 0 0 5px #7E7E85!important}
+.wbar i.now{outline:1px solid var(--ag);outline-offset:3px}
+.wbar i:after{content:attr(data-d);position:absolute;top:26px;left:50%;transform:translateX(-50%);font:500 .62rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ox);white-space:nowrap}
+.wbar i.now:after{color:var(--ink)}
+.wbar-t{margin-top:6px!important;font-size:.72rem!important;letter-spacing:.16em;text-transform:uppercase;color:var(--ag)!important}
+/* tip van Yorick bovenaan: haarlijn, geen kader */
+.nudge{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:16px 2px!important;margin:16px 0 4px!important;align-items:center!important;color:var(--ink)}
+.nudge-k{font-size:.66rem!important;letter-spacing:.2em!important;text-transform:uppercase;color:var(--ag)!important;font-weight:500!important;margin-bottom:4px}
+/* vandaag-kaart: onyx, rechte hoeken, grote naam */
+#todayDay .day{background:var(--card)!important;border:1px solid #2B2B2E!important;box-shadow:none!important;border-radius:0!important}
+#todayDay .day-name{font-family:var(--disp);font-weight:400;font-size:1.75rem!important;line-height:1.05;letter-spacing:-.005em}
+.today .day-date,#todayDay .day-date{color:var(--ag)!important;font-weight:500}
+#todayDay .btn.go,#todayDay .btn{border-radius:0!important}
+#todayDay .btn.go{background:var(--ink)!important;color:#070707!important;min-height:56px;font-weight:600;letter-spacing:.02em}
+/* type-iconen: zilver op zwart, de vorm zegt wat het is */
+.badge{background:none!important;border:1px solid #3A3A3F!important;color:var(--pt)!important;border-radius:50%!important}
+.badge .ic{color:var(--pt)}
+#days .badge{border:0!important}
+/* afvinken = een kraal */
+.check{background:#121214!important;border:0!important;box-shadow:inset 0 0 0 1px var(--edge),inset 5px 5px 0 -3px rgba(255,255,255,.07);color:transparent!important;font-size:0}
+.check.on{background:var(--pt)!important;box-shadow:inset 0 0 0 1px #F4F4F6,inset 0 0 0 6px var(--pt),inset 0 0 0 7px #7E7E85;animation:beadpop .45s cubic-bezier(.2,.7,.2,1)}
+#days .check{width:26px!important;height:26px!important;margin:9px}
+.day.done{opacity:1!important}.day.done .day-name{color:var(--ag);text-decoration-color:var(--edge)!important}
+/* weeklijst */
+#days .day{border-bottom:1px solid var(--line)!important}
+#days .day.open{background:var(--card)!important}
+.dd{font-size:.7rem!important;letter-spacing:.14em;text-transform:uppercase;color:var(--ag)!important}
+#tab-week h2{font-family:var(--disp);font-weight:400}
+.focusline span:first-child{color:var(--ag)!important;font-weight:500}
+.concept{background:none!important;border:0!important;border-left:1px solid var(--pt)!important;border-radius:0!important;padding:4px 0 4px 14px!important;color:var(--pt)}
+/* hoe voel je je + stoplicht */
+.todayfeel .feel button{background:none!important;border:1px solid #3A3A3F!important;border-radius:0!important;min-height:44px;color:var(--pt)}
+.todayfeel .feel button.on{background:var(--ink)!important;color:#070707!important;border-color:var(--ink)!important}
+.todayfeel .feel button.on .ic{color:#070707}
+#ready{border-radius:0!important;background:transparent!important;border:0!important;border-bottom:1px solid #3A3A3F!important}
+.light{background:none!important;border-radius:0!important;border-top:1px solid var(--line);padding:12px 2px!important;gap:14px!important;font-weight:400!important;color:var(--ink)}
+.light .lb{display:flex;gap:6px;flex:none}
+.light .lb i{width:12px;height:12px;border-radius:50%;background:#121214;box-shadow:inset 0 0 0 1px var(--edge)}
+.light .lb i.on{background:var(--pt);box-shadow:inset 0 0 0 1px #F4F4F6,inset 0 0 0 3px var(--pt),inset 0 0 0 4px #7E7E85}
+.light.l2 .lb i.on{background:var(--gr);box-shadow:inset 0 0 0 1px var(--gr2)}
+@media (prefers-reduced-motion:reduce){.check.on{animation:none}}
+.wbar{padding-bottom:30px!important}
+.dd{width:48px!important;white-space:nowrap;letter-spacing:.08em!important}
+#todayDay .day-name{font-size:clamp(1.4rem,6.4vw,1.65rem)!important}
+#todayDay .day-body details,#todayDay .day-body .tip,#todayDay .day-body input,#todayDay .altrow summary,#todayDay .altrow button,#todayDay .swapq,#todayDay .xadd,#days .day-body details,#days .day-body .btn,#ciDet,#calBtn .btn,.wktips{border-radius:0!important}
+body.t-winter .wbar i{box-shadow:inset 0 0 0 1px #3c5a78!important;background:#0f1824!important}
+body.t-winter .wbar i.on{background:var(--ice)!important;box-shadow:inset 0 0 0 1px #f2f8ff,inset 0 0 0 4px var(--ice),inset 0 0 0 5px #6d8fae!important}
+body.t-winter .wbar i.now{outline-color:var(--ice)}
+#todayDay .day-body :not(.dot):not(.bd):not(.knot):not(.check):not(.ic){border-radius:0!important}

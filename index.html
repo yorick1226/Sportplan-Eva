@@ -14,7 +14,7 @@
 <title>Eva's sportplan</title>
 <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css?v=63">
+<link rel="stylesheet" href="css/app.css?v=64">
 </head>
 <body>
 <div class="wrap">
@@ -23,11 +23,12 @@
 <section class="tab on" id="tab-week">
   <header class="whead">
     <div class="wnav"><button class="wnb" id="wPrev" aria-label="Vorige week">‹</button><div class="kicker" id="kicker"></div><button class="wnb" id="wNext" aria-label="Volgende week">›</button></div>
-    <h1 id="wtitle"></h1>
+    <div class="whero"><h1 id="wtitle"></h1><div class="cd" id="countdown"></div></div>
     <div id="wbarBox"><div class="wbar" id="wbar" role="img"></div>
-    <div class="wbar-t"><span id="progTxt"></span><span id="countdown"></span></div></div>
+    <div class="wbar-t"><span id="progTxt"></span></div></div>
   </header>
 
+  <div id="nudge"></div>
   <div id="letter"></div>
   <div id="todayDay"></div>
   <div id="dayDone"></div>
@@ -36,7 +37,6 @@
     <div id="lightBox"></div>
   </div>
   <div id="fuelBox"></div>
-  <div id="nudge"></div>
   <div class="when" data-when="w1"><button class="whenx" aria-label="Verbergen">✕</button><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></svg> <b>Elke dag:</b> hier kijken en afvinken. <b>Trainingsdag:</b> Start &amp; log. <b>Zondag:</b> check-in invullen en naar Yorick sturen.</div>
 
   <div id="weekLocked"></div>
@@ -290,24 +290,24 @@
   <button class="tb" data-t="gids"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg></span>Gids</button>
 </div></nav>
 
-<script src="js/ui.js?v=63"></script>
-<script src="data/exercises.js?v=63"></script>
-<script src="data/recipes.js?v=63"></script>
-<script src="data/weeks.js?v=63"></script>
-<script src="js/state.js?v=63"></script>
-<script src="js/sync.js?v=63"></script>
-<script src="js/week.js?v=63"></script>
-<script src="js/routines.js?v=63"></script>
-<script src="js/logger.js?v=63"></script>
-<script src="js/growth.js?v=63"></script>
-<script src="js/moves.js?v=63"></script>
-<script src="js/pages.js?v=63"></script>
-<script src="js/food.js?v=63"></script>
-<script src="js/export.js?v=63"></script>
-<script src="js/main.js?v=63"></script>
+<script src="js/ui.js?v=64"></script>
+<script src="data/exercises.js?v=64"></script>
+<script src="data/recipes.js?v=64"></script>
+<script src="data/weeks.js?v=64"></script>
+<script src="js/state.js?v=64"></script>
+<script src="js/sync.js?v=64"></script>
+<script src="js/week.js?v=64"></script>
+<script src="js/routines.js?v=64"></script>
+<script src="js/logger.js?v=64"></script>
+<script src="js/growth.js?v=64"></script>
+<script src="js/moves.js?v=64"></script>
+<script src="js/pages.js?v=64"></script>
+<script src="js/food.js?v=64"></script>
+<script src="js/export.js?v=64"></script>
+<script src="js/main.js?v=64"></script>
 <script>if("serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 /* Staat de app nog open van eerder? Bij terugkomen even kijken of er een nieuwe versie is, en dan verversen (niet tijdens een training). */
-const APPV = "63"; let lastCheck = Date.now();
+const APPV = "64"; let lastCheck = Date.now();
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState!=="visible" || location.protocol!=="https:" || Date.now()-lastCheck < 60000) return; lastCheck = Date.now();
   fetch("./?v="+Date.now(), {cache:"no-store"}).then(r=>r.text()).then(t=>{ const m=t.match(/const APPV = "(\d+)"/); if(m && m[1]!==APPV && !document.getElementById("modal").classList.contains("on")) location.reload(); }).catch(()=>{}); });</script>
 <div id="mvov" class="mvov"></div>

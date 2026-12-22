@@ -119,3 +119,22 @@ test("check-in invullen en bewaren; wissen van de week vraagt bevestiging", asyn
   expect(s2.days[loopDay.iso]).toBeUndefined();
   expect(s2.ci[`${loopDay.w}-0`]).toBe("Ging goed!");
 });
+
+test("Noir Argent: grote aftelling, kralen met dagen, tip boven vandaag, stoplicht als kralen", async ({ page }) => {
+  const d = await findDay(page.context().browser(), x => x.type === "kracht");
+  await openApp(page, { date: d.iso });
+  const left = await page.evaluate(() => Math.ceil((new Date(2027, 0, 17) - new Date().setHours(0, 0, 0, 0)) / DAYMS));
+  expect(left).toBeGreaterThan(0); // vrijgegeven weken liggen voor de race
+  await expect(page.locator("#countdown .cd-n")).toHaveText(String(left));
+  await expect(page.locator("#countdown")).toHaveAttribute("aria-label", `nog ${left} dagen tot je 10 km`);
+  const labels = await page.locator("#wbar i").evaluateAll(els => els.map(e => e.dataset.d));
+  expect(labels.every(Boolean)).toBe(true);
+  // de tip van Yorick staat boven de vandaag-kaart
+  const order = await page.evaluate(() => document.getElementById("nudge").compareDocumentPosition(document.getElementById("todayDay")) & Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(order).toBeTruthy();
+  // stoplicht: zelfde tekst als voorheen, nu met drie kralen waarvan er één brandt
+  await page.locator('#feel button[data-f="0"]').click();
+  await expect(page.locator("#lightBox .light")).toContainText("Rood: kies pilates, mobiliteit of een wandeling.");
+  await expect(page.locator("#lightBox .lb i")).toHaveCount(3);
+  await expect(page.locator("#lightBox .lb i.on")).toHaveCount(1);
+});

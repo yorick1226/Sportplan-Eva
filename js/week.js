@@ -167,7 +167,7 @@ function weekDone(w){
   const wk = WEEKS[w], ds = dayDates(w), idx = wk.days.map((d,i)=>i).filter(i=>wk.days[i].type!=="rust");
   if (!idx.length) return false; return idx.filter(i=>S.days[iso(ds[i])]).length / idx.length >= .75;
 }
-function renderCountdown(){ const d=Math.ceil((new Date(2027,0,17)-new Date().setHours(0,0,0,0))/DAYMS); $("countdown").textContent = d>0 ? "nog "+d+" dagen tot je 10 km" : (d===0 ? "vandaag: de 10 km!" : "10 km gelopen"); }
+function renderCountdown(){ const d=Math.ceil((new Date(2027,0,17)-new Date().setHours(0,0,0,0))/DAYMS); $("countdown").innerHTML = d>0 ? `<b class="cd-n">${d}</b><span class="cd-l">${d===1?"dag":"dagen"} tot<br>je 10 km</span>` : `<span class="cd-l">${d===0?"Vandaag:<br>je 10 km":"10 km<br>gelopen"}</span>`; $("countdown").setAttribute("aria-label", d>0 ? "nog "+d+" dagen tot je 10 km" : (d===0 ? "vandaag: de 10 km!" : "10 km gelopen")); }
 /* Kralenketting: alleen nog als weekkiezer op Eten (#fsel). De weektab heeft de weekbalk (renderWeekNav). */
 function renderRosary(target){ target = target || "fsel";
   const now = curWeek(), N = WEEKS.length, W0 = 14, W1 = 326, CMP = target==="rosary", Y0 = CMP?26:26, AMP = CMP?14:44;
@@ -191,7 +191,7 @@ function updateProg(){
   const wk = WEEKS[W]; if(!wk || isLocked(W)) return;
   const dts = dayDates(W), idx = wk.days.map((d,i)=>i).filter(i=>wk.days[i].type!=="rust");
   const done = idx.filter(i=>S.days[iso(dts[i])]).length, total = idx.length;
-  $("wbar").innerHTML = idx.map(i=>`<i class="${S.days[iso(dts[i])]?"on":""}${iso(dts[i])===TODAY?" now":""}"></i>`).join("");
+  $("wbar").innerHTML = idx.map(i=>`<i class="${S.days[iso(dts[i])]?"on":""}${iso(dts[i])===TODAY?" now":""}" data-d="${DAG[dts[i].getDay()].slice(0,2)}"></i>`).join("");
   $("wbar").setAttribute("aria-label", done+" van "+total+" trainingen gedaan");
   $("progTxt").innerHTML = `<b id="progN">${done}</b> van <span id="progT">${total}</span> trainingen${done>=total&&total?" · week gehaald":""}`;
 }
@@ -208,7 +208,7 @@ const FEELS = [["rust","Moe"],["dash","Oké"],["flame","Fit"]];
 /* Eén tip per dag, alleen als Yorick er een zette (TIP_OVERRIDE of DAILY_OVERRIDE in data/weeks.js). */
 function renderNudge(){
   const t = TIP_OVERRIDE[TODAY] || DAILY_OVERRIDE[TODAY];
-  $("nudge").innerHTML = t ? `<div class="nudge"><span class="nudge-e" aria-hidden="true">💡</span><div><div class="nudge-k">Vandaag</div>${t}</div></div>` : "";
+  $("nudge").innerHTML = t ? `<div class="nudge"><span class="nudge-e" aria-hidden="true">${knot(26)}</span><div><div class="nudge-k">Vandaag</div>${t}</div></div>` : "";
   tipPriority();
 }
 function renderFeelVis(){
@@ -230,7 +230,7 @@ function renderToday(){
   let lvl = null;
   if (f===0 || (r!==null && r<60)) lvl = 2; else if (f===1 || (r!==null && r<75)) lvl = 1; else if (f===2 || r!==null) lvl = 0;
   const L = [["#7fae95","#101a14","Groen: train zoals gepland."],["#cfae6a","#1c170d","Oranje: train, maar doe 1 set minder of een lagere RPE."],["#c07070","#1e1111","Rood: kies pilates, mobiliteit of een wandeling. Rust is ook training."]];
-  $("lightBox").innerHTML = lvl===null ? "" : `<div class="light" style="background:${L[lvl][1]}"><i style="background:${L[lvl][0]}"></i>${L[lvl][2]}</div>`;
+  $("lightBox").innerHTML = lvl===null ? "" : `<div class="light l${lvl}"><span class="lb" aria-hidden="true">${[0,1,2].map(j=>`<i class="${j===lvl?"on":""}"></i>`).join("")}</span><span>${L[lvl][2]}</span></div>`;
 }
 $("ready").addEventListener("change",()=>{ const v=$("ready").value; S.daily[TODAY]=Object.assign(S.daily[TODAY]||{}, {ready: v?+v:undefined}); save(); renderToday(); });
 let armed=false;
