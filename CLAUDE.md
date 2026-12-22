@@ -33,7 +33,7 @@ Geen build-stap en geen framework. `index.html` bevat de HTML en laadt de code a
 | `js/growth.js` | Tab Groei (id `tab-training`): `renderGrowth`, kalender (kralen met letter), "Hoe je week voelde" (alleen Eva's eigen check-in-cijfer `S.ci[w+'-core-score']`, geen duiding), km per week, rustig tempo (`EASY_PACE` 5:45), spagaat |
 | `js/moves.js` | `MOVES` en de animatie-engine, hints, `openMove` |
 | `js/pages.js` | Vaste inhoud Training en Gids (draait bij het laden) |
-| `js/food.js` | Eten-tab en idee voor vandaag |
+| `js/food.js` | Eten-tab en idee voor vandaag. `recName(id)` = receptnaam zonder emoji; `RIMG` = render per recept (bestanden in `img/`, ook in `CORE`). Alleen een render koppelen als hij echt dat recept laat zien |
 | `js/export.js` | `buildExport` en de knop "Stuur mijn week" |
 | `js/main.js` | Tabs, herstelvenster, rondleiding, weekopening, opstarten (als laatste) |
 
