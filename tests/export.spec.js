@@ -73,7 +73,7 @@ test("eten: recept beoordelen, favoriet, boodschappen en proefopdracht blijven b
   const id = await rate.getAttribute("data-id");
   await rate.locator('button[data-v="0"]').click();
   await page.locator(`#weekRecipes input[data-note="${id}"]`).fill("lekker met feta");
-  await expect(page.locator("#favs")).toContainText(await page.evaluate(id => R[id][0], id));
+  await expect(page.locator("#favs")).toContainText(await page.evaluate(id => recName(id), id));
   const shopItems = await page.locator("#shop .chk").count();
   if (shopItems) await page.locator("#shop .chk").first().click();
   await page.locator("#tryBtn").click();

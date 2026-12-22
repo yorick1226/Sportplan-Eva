@@ -137,3 +137,21 @@ test("lettertypen: uit de app zelf (ook offline), niet van Google", async ({ pag
   const ok = await page.evaluate(() => [document.fonts.check("400 32px 'Bodoni Moda'"), document.fonts.check("italic 400 32px 'Bodoni Moda'"), document.fonts.check("600 16px Inter")]);
   expect(ok).toEqual([true, true, true]);
 });
+
+test("renders bij recepten: bestaan, staan in de offline-cache, alleen bij hun eigen recept, met alt-tekst", async ({ page }) => {
+  const fs = require("fs"), path = require("path");
+  const sw = fs.readFileSync(path.join(__dirname, "..", "sw.js"), "utf8");
+  await openApp(page, { date: "2027-01-06" });
+  const rimg = await page.evaluate(() => Object.entries(RIMG).map(([id, [f, alt]]) => ({ id, f, alt, ok: !!R[id] })));
+  for (const r of rimg) {
+    expect(r.ok, `recept ${r.id} bestaat`).toBe(true);
+    expect(fs.existsSync(path.join(__dirname, "..", "img", r.f + ".jpg")), r.f).toBe(true);
+    expect(sw).toContain(`"./img/${r.f}.jpg"`);
+    expect(r.alt.length).toBeGreaterThan(5);
+  }
+  // recepten zonder render krijgen geen plaatje; namen zonder emoji
+  const html = await page.evaluate(() => recCard("shakshuka", false) + "|" + recCard("oats", false));
+  expect(html.split("|")[0]).not.toContain("<img");
+  expect(html.split("|")[1]).toContain('src="img/havermout.jpg"');
+  expect(await page.evaluate(() => recName("shakshuka"))).toBe("Shakshuka met feta");
+});

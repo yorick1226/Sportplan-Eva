@@ -79,7 +79,7 @@ test("opgeslagen data van de vorige versie blijft zichtbaar en bruikbaar", async
   await page.locator("#ciDet summary").click();
   await expect(page.locator('#checkin textarea[data-ci="0-0"]')).toHaveValue("test-antwoord");
   await tab(page, "eten");
-  await expect(page.locator("#favs")).toContainText(await page.evaluate(() => R.smoothie[0]));
+  await expect(page.locator("#favs")).toContainText(await page.evaluate(() => (typeof recName === "function" ? recName("smoothie") : R.smoothie[0])));
 });
 
 test("de opslagsleutel is nog steeds eva-app-v2", async ({ page }) => {

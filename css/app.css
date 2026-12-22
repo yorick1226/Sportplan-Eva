@@ -850,3 +850,49 @@ body.t-winter .wbar i.now{outline-color:var(--ice)}
 .gfeel div{border-left:0!important;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .gfeel div:nth-child(6n){border-right:0}
 #logbook .bars{margin-top:22px!important}
+
+/* ===== Noir Argent · stap 4: Eten ===== */
+#tab-eten .hero:before{display:none}
+#tab-eten .hero{border-bottom:1px solid var(--line)!important;padding:8px 0 20px!important}
+#tab-eten .hero .kicker{color:var(--ag);font-weight:500}
+#tab-eten .hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(2.3rem,10.5vw,2.9rem);line-height:1;letter-spacing:-.015em;margin:14px 0 10px;max-width:none}
+#tab-eten .hero p{color:var(--ag)}
+#tab-eten h2{font-family:var(--disp);font-weight:400}
+/* receptkaart: typografisch, of met render erboven */
+#tab-eten .rec{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-left:0!important;border-radius:0!important;padding:18px 0 16px!important;margin:0!important}
+.rec-img{margin:0 0 14px;position:relative;aspect-ratio:4/3;overflow:hidden;background:#111113}
+.rec-img img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.04)}
+.rec-img figcaption{position:absolute;top:10px;right:12px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#ECE7DF;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.rec-h b{font-family:var(--disp);font-weight:400;font-size:1.55rem;line-height:1.1;letter-spacing:-.005em}
+#tab-eten .chip{background:none!important;border:0;border-radius:0;padding:0 12px 0 0;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ag)!important;font-weight:500}
+#tab-eten .rec p.small b{font-weight:600;color:var(--pt)}
+.rate{gap:0!important;border:1px solid #3A3A3F}
+.rate button{background:none!important;border:0!important;border-right:1px solid #3A3A3F!important;border-radius:0!important;color:var(--pt)!important;min-height:46px;font-weight:500!important}
+.rate button:last-child{border-right:0!important}
+.rate button span{display:none!important}
+.rate button.on{background:var(--ink)!important;color:#070707!important;font-weight:600!important}
+#tab-eten .rec input[type=text],#tab-eten textarea{background:transparent!important;border:0!important;border-bottom:1px solid #3A3A3F!important;border-radius:0!important}
+/* idee voor vandaag */
+.idea{background:var(--card)!important;border:1px solid #2B2B2E!important;border-radius:0!important;padding:16px!important}
+.idea .kicker{color:var(--ag)!important;font-weight:500}
+.idea .rec{border-top:0!important;padding:8px 0 0!important}
+.idea-meals button{border-radius:0!important;border-color:#3A3A3F!important;color:var(--pt)!important;min-height:36px}
+.idea-meals button.on{background:var(--ink)!important;color:#070707!important}
+.idea-next{border-radius:0!important;border-color:#3A3A3F!important;min-height:44px}
+/* boodschappen: afvinken met een kraal */
+#shop{background:none!important;border:0!important;padding:0!important;border-radius:0!important}
+#shop .chk{border-bottom:1px solid var(--line)!important;padding:12px 2px!important;align-items:center}
+#shop .chk i{width:18px!important;height:18px!important;border:0!important;border-radius:50%!important;background:#121214;box-shadow:inset 0 0 0 1px var(--edge);color:transparent!important;margin-top:0!important}
+#shop .chk.on{color:var(--ox)!important;text-decoration-color:var(--edge)}
+#shop .chk.on i{background:var(--pt)!important;box-shadow:inset 0 0 0 1px #F4F4F6,inset 0 0 0 4px var(--pt),inset 0 0 0 5px #7E7E85}
+/* les, proberen, favorieten */
+#tab-eten .lesson{background:none!important;border:0!important;border-left:1px solid var(--pt)!important;border-radius:0!important;padding:4px 0 4px 16px!important}
+#tab-eten .lesson .kicker{color:var(--ag)!important;font-weight:500}
+#tab-eten .lesson .big{font-size:1.6rem!important;line-height:1.1}
+#tab-eten .card{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:16px 0!important}
+#tab-eten .btn{border-radius:0!important}
+#tab-eten .btn.go{background:var(--ink)!important;color:#070707!important}
+.fav{padding:12px 0;border-bottom:1px solid var(--line)}.fav b{font-family:var(--disp);font-weight:400;font-size:1.25rem}
+#tab-eten details{border-radius:0!important}
+#tab-eten .tip{border-radius:0!important;background:none!important;border:0!important;border-left:1px solid var(--edge)!important;padding:4px 0 4px 12px!important}
+#shop .chk i{font-size:0!important}

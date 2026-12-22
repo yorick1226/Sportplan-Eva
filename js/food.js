@@ -1,9 +1,13 @@
 /* Eva's sportplan · ETEN-tab: thema en les van de week, recepten beoordelen (S.rate), boodschappen (S.shop), proefopdracht (S.food), favorieten en het idee voor vandaag. */
 /* ======================= ETEN ======================= */
 const RATES = [["😋","Lekker!"],["😐","Gaat wel"],["👎","Niet voor mij"]];
+/* Renders (zwart-wit, eigen gemaakt) alleen bij recepten waar ze echt bij horen. De rest krijgt een typografische kaart. Later foto's. */
+const RIMG = { oats:["havermout","Kom havermout met plakjes banaan"], bliss:["bliss","Bord met bliss balls"], kwarkcake:["kwarkbakje","Kom kwark met bessen en kruimels"] };
+const recName = id => R[id][0].replace(/[\p{Extended_Pictographic}\u200d\ufe0f]/gu,"").replace(/\s+/g," ").trim();
 function recCard(id, withRate){
   const r = R[id], rt = S.rate[id] || {};
-  return `<div class="rec"><div class="rec-h"><b>${r[0]}</b><span><span class="chip">⏱ ${r[1]}</span> <span class="chip">💪 ${r[2]}</span></span></div><p class="small"><b>Nodig:</b> ${r[3]}</p><p class="small"><b>Zo:</b> ${r[4]}</p>
+  const im = RIMG[id];
+  return `<div class="rec${im?" has-img":""}">${im?`<figure class="rec-img"><img src="img/${im[0]}.jpg" alt="${im[1]}" loading="lazy" width="720" height="720"><figcaption>Render</figcaption></figure>`:""}<div class="rec-h"><b>${esc(recName(id))}</b><span><span class="chip">${r[1]}</span> <span class="chip">eiwit ${r[2]}</span></span></div><p class="small"><b>Nodig:</b> ${r[3]}</p><p class="small"><b>Zo:</b> ${r[4]}</p>
    ${withRate?`<div class="rate" data-id="${id}">${RATES.map((x,i)=>`<button data-v="${i}" class="${rt.v===i?'on':''}"><span>${x[0]}</span>${x[1]}</button>`).join("")}</div><input type="text" data-note="${id}" placeholder="Wat vond je ervan?" value="${esc(rt.n||'')}" style="margin-top:8px">`:""}</div>`;
 }
 function bindRates(root){
@@ -66,7 +70,7 @@ function renderFood(){
   $("foodOpen").style.display = locked ? "none" : "";
   $("foodLocked").innerHTML = locked ? lockedHtml(W, "Je eetthema") : "";
   if (locked){ $("fkicker").textContent = "Eten · week " + W; $("ftitle").textContent = "Verrassing"; $("fsub").textContent = "Je nieuwe thema en recepten kiezen we na je check-in, op basis van wat je lekker vond."; renderRosary("fsel"); renderFavs(); return; }
-  $("fkicker").textContent = "Eten · week " + W; $("ftitle").textContent = f.e + " " + f.t; $("fsub").textContent = "Elke week een nieuw thema: ontdekken, proeven en leren.";
+  $("fkicker").textContent = "Eten · week " + W; $("ftitle").textContent = f.t; $("fsub").textContent = "Elke week een nieuw thema: ontdekken, proeven en leren.";
   renderRosary("fsel");
   $("lesson").innerHTML = `<div class="kicker" style="color:#d6cfc5">Wist je dat?</div><div class="big">${f.t}</div>` + f.lesson.map(l=>`<p class="small">• ${l}</p>`).join("");
   $("weekRecipes").innerHTML = f.rec.map(id=>recCard(id,true)).join(""); bindRates($("weekRecipes"));
@@ -84,7 +88,7 @@ function renderFood(){
 }
 function renderFavs(){
   const favs = Object.keys(S.rate).filter(id=>S.rate[id].v===0 && R[id]);
-  $("favs").innerHTML = favs.length ? favs.map(id=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"> <b>${R[id][0]}</b>${S.rate[id].n?`<div class="small muted">${esc(S.rate[id].n)}</div>`:""}</div>`).join("") : `<p class="small muted">Nog geen favorieten. Beoordeel de recepten van de week met 😋 en ze verschijnen hier.</p>`;
+  $("favs").innerHTML = favs.length ? favs.map(id=>`<div class="fav"><b>${esc(recName(id))}</b>${S.rate[id].n?`<div class="small muted">${esc(S.rate[id].n)}</div>`:""}</div>`).join("") : `<p class="small muted">Nog geen favorieten. Beoordeel de recepten van de week met 😋 en ze verschijnen hier.</p>`;
 }
 $("plate").innerHTML = `<svg viewBox="0 0 320 210" class="fig" role="img" aria-label="Het trainingsbord"><circle cx="120" cy="105" r="92" fill="none" stroke="#3a3a3a" stroke-width="1.5"/><circle cx="120" cy="105" r="82" fill="#121212"/><path d="M120 23A82 82 0 0 0 120 187Z" fill="#8fcaa9" fill-opacity=".28" stroke="#8fcaa9" stroke-width="1.2"/><path d="M120 105L120 23A82 82 0 0 1 202 105Z" fill="#e8908a" fill-opacity=".28" stroke="#e8908a" stroke-width="1.2"/><path d="M120 105L202 105A82 82 0 0 1 120 187Z" fill="#e2c97c" fill-opacity=".28" stroke="#e2c97c" stroke-width="1.2"/><text x="78" y="96" text-anchor="middle" font-size="20">🥦</text><text x="78" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#f2eee8" font-family="Inter">Groente</text><text x="78" y="131" text-anchor="middle" font-size="10.5" fill="#aaa49b" font-family="Inter">½ bord</text><text x="158" y="62" text-anchor="middle" font-size="18">🍗</text><text x="158" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#f2eee8" font-family="Inter">Eiwit</text><text x="158" y="93" text-anchor="middle" font-size="10.5" fill="#aaa49b" font-family="Inter">¼</text><text x="156" y="134" text-anchor="middle" font-size="18">🍚</text><text x="156" y="151" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f2eee8" font-family="Inter">Koolhydraten</text><text x="156" y="164" text-anchor="middle" font-size="10.5" fill="#aaa49b" font-family="Inter">¼</text><circle cx="262" cy="56" r="26" fill="#e0a47e" fill-opacity=".25" stroke="#e0a47e" stroke-width="1.2"/><text x="262" y="62" text-anchor="middle" font-size="20">🥑</text><text x="262" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#f2eee8" font-family="Inter">Vet</text><text x="262" y="112" text-anchor="middle" font-size="10" fill="#aaa49b" font-family="Inter">een duim</text></svg>`;
 const PROT = [["Kipfilet 150 g",35],["Tonijn, 1 blikje",29],["Skyr 250 g",27],["Mager gehakt 125 g",26],["Zalm 125 g",25],["Tofu 200 g",24],["Eiwitshake, 1 schep",24],["Kwark 250 g",22],["Eiwitpudding",20],["Hüttenkäse 150 g",18],["Edamame 150 g",17],["Linzen/bonen 200 g",14],["2 eieren",13],["2 plakken kaas",10],["Glas melk",8]];
