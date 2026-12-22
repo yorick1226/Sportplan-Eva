@@ -60,6 +60,11 @@ function renderGrowth(){
       return `<span role="cell" class="gc ${cls}" title="${d.key}">${L}${d.extra?`<i>+</i>`:""}</span>`; }).join("")}<span class="gc-n">${g.n}</span></div>`).join("")}
   </div><p class="small muted gleg">K kracht · L loop · P pilates · T tennis · R rust · <i>+</i> extra. Leeg vakje = gepland, nog niet afgevinkt.</p>`;
 
+  /* Hoe je week voelde: Eva's eigen cijfer (1–10) uit de zondagse check-in. Alleen tonen, niets uitrekenen of beoordelen. */
+  const F = G.map(g=>({w:g.w, v:(S.ci||{})[g.w+"-core-score"]})).filter(x=>x.v);
+  if (F.length) h += `<h3 class="gh">Hoe je week voelde</h3><div class="gfeel" role="list">${F.map(x=>`<div role="listitem" aria-label="Week ${x.w}: ${x.v} van 10"><b>${x.v}</b><span>wk ${x.w}</span></div>`).join("")}</div>
+    <p class="small muted">Je eigen cijfer uit de check-in op zondag (1 tot 10).</p>`;
+
   /* Lopen: km per week, en tempo van de rustige loopjes. */
   h += `<h3 class="gh">Lopen</h3>`;
   if (!km) h += `<p class="small muted">Vul na een loopje je afstand en tijd in (Week → de loopdag). Dan zie je hier je kilometers en je tempo.</p>`;

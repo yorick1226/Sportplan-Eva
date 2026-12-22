@@ -39,3 +39,12 @@ test("met data: trainingen, weken op rij, km, rustig tempo en spagaat", async ({
   const txt = (await page.locator("#tab-training").innerText()).toLowerCase();
   for (const bad of ["kcal", "calorie", "gewicht"]) expect(txt).not.toContain(bad);
 });
+
+test("hoe je week voelde: alleen Eva's eigen check-in-cijfers, niets als ze er geen gaf", async ({ page }) => {
+  await openApp(page, { date: day.iso });
+  await tab(page, "training");
+  await expect(page.locator(".gfeel")).toHaveCount(0);
+  const w = await page.evaluate(() => { const w = curWeek() - 1; S.ci[w + "-core-score"] = 7; save(); renderGrowth(); return w; });
+  await expect(page.locator(".gfeel div")).toHaveCount(1);
+  await expect(page.locator(".gfeel div")).toHaveAttribute("aria-label", `Week ${w}: 7 van 10`);
+});

@@ -2,7 +2,7 @@
    Draait één keer bij het laden; heeft js/moves.js nodig (cueHTML). */
 /* ======================= TRAINING TAB (static) ======================= */
 const STRIP = [["Ma","","A","kracht"],["Di","","Rust","rust"],["Wo","","Loop","loop"],["Do","","B","kracht"],["Vr","","Rust","rust"],["Za","","Pilates","pilates"],["Zo","","Loop","loop"]];
-$("strip").innerHTML = STRIP.map(s=>`<div class="sd" style="border-color:var(--${s[3]});background:color-mix(in srgb, var(--${s[3]}) 14%, #111)">${s[0]}<span class="e">${s[1]}</span>${s[2]}</div>`).join("");
+$("strip").innerHTML = STRIP.map(s=>`<div class="sd t-${s[3]}">${s[0]}<span class="e">${s[1]}</span>${s[2]}</div>`).join("");
 const PHS = [["Week 0 · proef","11–15 nov","Kennismaken en de sportschool leren kennen","rust"],["Fase 1 · techniek leren","16 nov – 13 dec","2–3 × 10–12, RPE 6–7 · meting wk 4","loop"],["Fase 2 · opbouwen","14 dec – 10 jan","3 × 8–12, RPE 7–8 · wk 7 licht · meting wk 8","pilates"],["Fase 3 · sterker worden","11 jan – 7 feb","Wk 9 licht + 10 km  · daarna 4 × 6–10 · eindmeting wk 12","kracht"]];
 $("phases").innerHTML = PHS.map(p=>`<div class="phase" style="border-left-color:var(--${p[3]})"><b>${p[0]}</b><span class="small muted">${p[1]}</span><div class="small">${p[2]}</div></div>`).join("");
 function fig(kind){

@@ -783,3 +783,70 @@ body.t-winter .wbar i{box-shadow:inset 0 0 0 1px #3c5a78!important;background:#0
 body.t-winter .wbar i.on{background:var(--ice)!important;box-shadow:inset 0 0 0 1px #f2f8ff,inset 0 0 0 4px var(--ice),inset 0 0 0 5px #6d8fae!important}
 body.t-winter .wbar i.now{outline-color:var(--ice)}
 #todayDay .day-body :not(.dot):not(.bd):not(.knot):not(.check):not(.ic){border-radius:0!important}
+
+/* ===== Noir Argent · stap 3: Groei ===== */
+#tab-training .hero:before{display:none}
+#tab-training .hero{border-bottom:1px solid var(--line)!important;padding:8px 0 20px!important}
+#tab-training .hero .kicker{color:var(--ag);font-weight:500}
+#tab-training .hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(2.6rem,12vw,3.2rem);line-height:.98;letter-spacing:-.015em;margin:14px 0 10px;max-width:none}
+#tab-training .hero h1 i{font-style:italic;color:var(--pt)}
+#tab-training .hero p{color:var(--ag)}
+#tab-training h2{font-family:var(--disp);font-weight:400}
+/* drie grote cijfers, gescheiden door haarlijnen */
+.gstats{gap:0!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gstats div{border:0!important;border-radius:0!important;border-left:1px solid var(--line)!important;padding:18px 6px 16px!important}
+.gstats div:first-child{border-left:0!important}
+.gstats b{font-size:clamp(2.4rem,11vw,3rem)!important;line-height:.9!important;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.gstats span{font-size:.64rem!important;letter-spacing:.16em;text-transform:uppercase;color:var(--ag)!important;margin-top:10px!important;line-height:1.4}
+.gh{color:var(--ag)!important;font-weight:500!important;letter-spacing:.2em!important}
+/* kalender: elke dag een kraal met de letter erin */
+.gc-row{grid-template-columns:40px repeat(7,1fr) 24px!important;gap:2px!important}
+.gc{height:30px!important;width:30px;margin:0 auto;border-radius:50%!important;font-size:.66rem!important;font-weight:600!important;border:0!important;background:#121214!important;color:var(--ox)!important;box-shadow:inset 0 0 0 1px #2B2B2E}
+.gc.on{background:var(--pt)!important;color:#070707!important;box-shadow:inset 0 0 0 1px #F4F4F6,inset 0 0 0 3px var(--pt),inset 0 0 0 4px #7E7E85}
+.gc.r{background:transparent!important;color:var(--ag)!important;box-shadow:inset 0 0 0 1px var(--edge)}
+.gc.x{background:transparent!important;box-shadow:none;border:1px dashed #3A3A3F!important}
+.gc.r0,.gc.f{background:transparent!important;box-shadow:none}
+.gc.r0:after,.gc.f:after{content:"";width:3px;height:3px;border-radius:50%;background:#3A3A3F}
+.gc i{background:var(--bg)!important;color:var(--pt)!important;top:-4px!important;right:-4px!important}
+.gc-w,.gc-head span{font-size:.62rem!important;letter-spacing:.1em;text-transform:uppercase;color:var(--ox)!important}
+.gc-row.now .gc-w{color:var(--ink)!important}
+.gc-n{font-family:var(--disp);font-size:1rem!important}
+/* hoe je week voelde */
+.gfeel{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gfeel div{flex:1 0 52px;text-align:center;padding:12px 2px 10px;border-left:1px solid var(--line)}
+.gfeel div:first-child{border-left:0}
+.gfeel b{display:block;font-family:var(--disp);font-weight:400;font-size:1.9rem;line-height:1;font-variant-numeric:lining-nums}
+.gfeel span{display:block;margin-top:6px;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ag)}
+/* lopen */
+.gbars i{background:var(--pt)!important;border-radius:0!important}
+.gbars .gv{font-family:var(--disp);font-size:.9rem!important}
+.gbars .gx{border-top-color:#3A3A3F!important;color:var(--ox)!important}
+.gp-bar{height:2px!important;background:#2B2B2E!important;border-radius:0!important}
+.gp-bar i{background:var(--pt)!important;border-radius:0!important}
+.gp-bar i.fast{background:repeating-linear-gradient(90deg,var(--pt) 0 4px,transparent 4px 7px)!important}
+.gp-bar em{background:var(--gr2)!important;width:1px!important;top:-6px!important;bottom:-6px!important}
+.gp-row b{font-family:var(--disp);font-weight:400;font-size:1rem}
+.gtab td,.gtab th{border-bottom:1px solid var(--line)}
+.gtab th{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ag);font-weight:500}
+/* records en logboek */
+.prw{gap:0!important;border-top:1px solid var(--line)}
+.pr{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:14px 10px 14px 0!important}
+.pr:nth-child(odd){border-right:1px solid var(--line)!important}.pr:nth-child(even){padding-left:12px!important}
+.pr .n{font-size:.62rem!important;letter-spacing:.16em!important;color:var(--ag)!important}
+.pr .v{font-size:1.9rem!important;font-variant-numeric:lining-nums}
+.pr.new .v{color:var(--ink)}.pr.new .d{color:var(--gr2)}
+#logbook{background:none!important;border:0!important;padding:0!important;border-radius:0!important}
+#logbook .lg{border-top:1px solid var(--line)!important;padding:14px 0}
+#logbook .ex-n,#records .ex-n{background:none!important;color:var(--ag);border:1px solid #3A3A3F;border-radius:0}
+#logbook .bars div{background:var(--pt)!important;border:0!important;border-radius:0!important}
+#logbook .bars div span{color:var(--ag)}
+#logbook .chip{background:none;border:1px solid #3A3A3F;border-radius:0;color:var(--pt)}
+/* standaardweek: zilver, het woord zegt welke training */
+.sd{border:1px solid #3A3A3F!important;background:none!important;border-radius:0!important;color:var(--pt);font-weight:500!important}
+.sd.t-kracht,.sd.t-loop,.sd.t-pilates{border-color:var(--pt)!important;color:var(--ink)}
+.sd .e{filter:grayscale(1)}
+#tab-training .exdet,#tab-training .card{border-radius:0!important}
+.gfeel{display:grid!important;grid-template-columns:repeat(6,1fr);border-bottom:0!important}
+.gfeel div{border-left:0!important;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gfeel div:nth-child(6n){border-right:0}
+#logbook .bars{margin-top:22px!important}
