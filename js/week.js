@@ -58,7 +58,7 @@ function renderWeek(){
   const wk = WEEKS[W], dates = dayDates(W), locked = isLocked(W);
   $("kicker").textContent = (locked ? "Week "+W : wk.kicker + (isConcept(W)?" · concept":"")) + " · " + fmtRange(dates[0], dates[dates.length-1]);
   $("wtitle").textContent = locked ? "Week "+W+" " : wk.title; $("focus").textContent = wk.focus;
-  renderWeekNav(); document.body.classList.toggle("t-winter", !locked && wk.theme==="winter");
+  renderWeekNav(); document.body.classList.toggle("t-winter", (!locked && wk.theme==="winter") || (TODAY>=WINTER_DATES[0] && TODAY<=WINTER_DATES[1]));
   $("wkTips").innerHTML = (!locked && wk.tips) ? `<details class="wktips"><summary><span class="s-main">${esc(wk.tips.title)}<span class="s-sub">${esc(wk.tips.sub||"")}</span></span></summary><div class="dbody"><ul>${wk.tips.items.map(t=>`<li>${t}</li>`).join("")}</ul></div></details>` : "";
   $("weekOpen").style.display = locked ? "none" : ""; $("wbarBox").style.display = locked ? "none" : "";
   $("weekLocked").innerHTML = locked ? lockedHtml(W, "Je week") : (isConcept(W) ? `<div class="concept">${ic("lock")} <b>Conceptweek.</b> Deze week is nog niet samen afgestemd. Volg dit concept op gevoel en pas aan wat niet past. De check-in van zondag geldt nog steeds.</div>` : "");

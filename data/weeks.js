@@ -141,6 +141,9 @@ const LETTERS = [
     "Liefs, Yorick"] }
 ];
 
+/* Winterthema (sneeuw, bergen, Zwitsers vlagje) ook op deze datums, welke week Eva ook bekijkt. Vanaf 1 jan weer uit. */
+const WINTER_DATES = ["2026-12-21", "2026-12-31"];
+
 const TIP_OVERRIDE = {
   "2026-12-18": "Vandaag eerst de InBody-scan, dus nog even niet ontbijten. Banaan in je tas: die eet je direct na de scan, minstens 20 minuten voor je gaat trainen.",
   "2026-11-24": "Vandaag eerst de InBody-scan, dus nog even niet ontbijten. Neem een banaan mee in je tas: die eet je direct na de scan, minstens 20 minuten voor je gaat trainen.",
