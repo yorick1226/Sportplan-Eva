@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070708">
+<title>Eva · Training & beweging V3 · prototype</title>
+<meta name="claude:search" content="Interactief prototype van een persoonlijke trainings-app op een telefoon: krachtlogger als lijst met rusttimer en alternatieven, oefenkaarten met 3D-video's van sportschooloefeningen, een uitgebreide oefenbibliotheek, een anatomische lichaamskaart met doelspieren en een audit van de spiergroepverdeling. Zwart en zilver, klassieke letter. Alleen voorbeeldgegevens.">
+<link rel="stylesheet" href="css/eva.css">
+<link rel="stylesheet" href="css/v3.css">
+</head>
+<body>
+<div class="app" id="app" aria-live="polite"></div>
+<div class="tabs" id="tabs"><nav aria-label="Hoofdmenu">
+ <a href="#vandaag" data-t="vandaag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Vandaag</a>
+ <a href="#training" data-t="training"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/></svg>Training</a>
+ <a href="#oefeningen" data-t="oefeningen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 4.5l3.8 1-3.9 15-3.8-1"/></svg>Oefeningen</a>
+ <a href="#lichaam" data-t="lichaam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="4.5" r="2"/><path d="M7 8h10M12 8v7M9 21l3-6 3 6M7 8l-1 6M17 8l1 6"/></svg>Lichaam</a>
+ <a href="#rapport" data-t="rapport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l8 9-8 9-8-9z"/></svg>Rapport</a>
+</nav></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Details"><div id="sheetIn"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/media.js"></script>
+<script src="data/v3data.js"></script>
+<script src="js/player.js"></script>
+<script src="js/body.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sw-reg.js"></script>
+</body>
+</html>
