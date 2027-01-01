@@ -1,0 +1,93 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Eva Sportplan//NL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Europe/Amsterdam
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:w7-20261230T000000-2@sportplan-eva
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261230T080000
+DTEND;TZID=Europe/Amsterdam:20261230T090000
+SUMMARY:🏋️ InBody + Kracht A
+DESCRIPTION:08:00 · eerst InBody-scan · dan 3 × 8–12\n\n⚠️ Eerst de InBody-scan\, net als op 24 nov: ’s ochtends\, nog niet ontbeten\, eerst naar de wc\, sokken uit. Kijk vooral naar je spiermassa. Stuur de uitslag naar Yorick.\\nDaarna je banaan\, en dan Kracht A.\\nWeer volle bak: 3 sets van 8–12\, met hetzelfde gewicht als de laatste keer. Gaat het makkelijk? Zondag bij Kracht B een stapje zwaarder. Voelen je benen nog zwaar van het skiën? Pak bij de beenoefeningen een stapje lichter.\n\nKracht A:\n• A1 Goblet squat met 1 halter\n• A2 Roemeense deadlift met 2 halters\n• A3 Split squat met 2 halters\n• A4 Chest press-machine (zittend)\n• A5 Lat pulldown (kabel\, brede stang)\n• A6 Pallof press aan de kabel\n• A7 Kuitheffen op 1 been op een trede\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: InBody + Kracht A. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w7-20261231T000000-3@sportplan-eva
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261231T090000
+DTEND;TZID=Europe/Amsterdam:20261231T094500
+SUMMARY:👟 Loop + versnellingen
+DESCRIPTION:09:00 · 35–40 min + 4 × 20 sec\n\nJe eerste loop sinds de bergen\, op de laatste dag van het jaar. 35 minuten op praattempo (rond de 5:45 per km of langzamer). Daarna 4 keer 20 seconden versnellen: soepel en snel\, niet sprinten\, en 1 minuut wandelen ertussen. Dat maakt je benen klaar voor de 10 km. Fijne oudejaarsavond!\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Loop + versnellingen. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w7-20270101T000000-4@sportplan-eva
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270101T120000
+DTEND;TZID=Europe/Amsterdam:20270101T130000
+SUMMARY:🧘 Nieuwjaarspilates
+DESCRIPTION:Thuis · 25 min, 3 rondes · optioneel\n\nGelukkig nieuwjaar! Start het jaar met pilates thuis\, wanneer het jou uitkomt. 3 rondes\, rust 30 sec. Uitdaging: bij de teaser 2 tellen boven vasthouden.\\nLaat geslapen of moe? Dan is een wandeling ook prima. Drink extra water.\n\nPilates C:\n• P1 The Hundred\, benen gestrekt\n• Q1 Teaser-voorbereiding\n• Q4 Saw\n• Q5 Single-leg kick\n• Q6 Glute bridge op 1 been\n• Q2 Zijplank met beenlift\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Nieuwjaarspilates. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w7-20270102T000000-5@sportplan-eva
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270102T100000
+DTEND;TZID=Europe/Amsterdam:20270102T104500
+SUMMARY:👟 Lange rustige loop
+DESCRIPTION:10:00 · 55–60 min, praattempo\n\nJe langste loop tot nu toe in dit plan\, 2 weken voor de 10 km. Zo leert je lichaam een uur lopen. Praattempo\, en de laatste 10 minuten mag je iets sneller als je je goed voelt.\\nEet 2 uur van tevoren iets\, zoals havermout of een boterham met banaan\, en neem iets te drinken mee.\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Lange rustige loop. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:w7-20270103T000000-6@sportplan-eva
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270103T110000
+DTEND;TZID=Europe/Amsterdam:20270103T120000
+SUMMARY:🏋️ Hermeting + Kracht B
+DESCRIPTION:11:00 · eerst 15 min meten · dan 3 × 8–12\n\nEerst de hermeting (zelfde als je startmeting van 25 nov)\, na je warming-up: max. push-ups\, plank en zijplank\, spagaat in cm en de enkeltest. Schrijf het op\, dan zie je wat er in 6 weken veranderd is.\\nDan Kracht B: 3 sets van 8–12. Ging woensdag makkelijk? Pak nu een stapje zwaarder. Je benen hebben gisteren een uur gelopen\, dus voelen ze zwaar\, blijf dan bij hetzelfde gewicht.\\n’s Avonds de check-in.\n\nKracht B:\n• B1 Hip thrust-machine\n• B2 Leg press-machine\n• B3 Zittend roeien aan de kabel (V-handvat)\n• B4 Shoulder press met 2 halters\, zittend\n• B5 Leg curl-machine (zittend)\n• B6 Abductor-machine (zittend)\n• B7 Dead bug + zijplank op de mat\n\nEet 30–60 min vooraf iets kleins en binnen een uur erna iets met eiwit.\n\nOpen je app: https://yorick1226.github.io/Sportplan-Eva/
+URL:https://yorick1226.github.io/Sportplan-Eva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over 30 min: Hermeting + Kracht B. Eet iets kleins 🍌
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
