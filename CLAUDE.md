@@ -33,6 +33,7 @@ Geen build-stap en geen framework. `index.html` bevat de HTML en laadt de code a
 | `js/logger.js` | Logger met twee weergaven (`S.lview`: "lijst" of "een" = één set groot, `lvRender`), "Zelfde als vorige keer" (`sameAsLast`), rusttimer, records, logboek. De grote weergave schrijft via dezelfde velden en ✓-knoppen als de lijst |
 | `js/growth.js` | Tab Groei (id `tab-training`): `renderGrowth`, kalender (kralen met letter), "Hoe je week voelde" (alleen Eva's eigen check-in-cijfer `S.ci[w+'-core-score']`, geen duiding), km per week, rustig tempo (`EASY_PACE` 5:45), spagaat |
 | `js/moves.js` | `MOVES` en de animatie-engine, hints, `openMove` |
+| `js/player.js`, `data/media.js`, `data/library.js`, `js/library.js` | Nieuwe video's (Blender, map `media/`) en Oefeningenbibliotheek in Gids, live sinds 2 jan 2027. `openMove(k)` toont de video uit `KAART`/`MEDIA` als die er is, anders de lijnfiguur. Data gemaakt uit het prototype (niet met de hand bewerken). Media staan niet in `CORE` (te groot, video gebruikt deelverzoeken). Label "een trainer controleert de techniek nog" blijft tot Yorick de video's heeft beoordeeld |
 | `js/pages.js` | Vaste inhoud Training en Gids (draait bij het laden) |
 | `js/food.js` | Eten-tab en idee voor vandaag. `recName(id)` = receptnaam zonder emoji; `RIMG` = render per recept (bestanden in `img/`, ook in `CORE`). Alleen een render koppelen als hij echt dat recept laat zien |
 | `js/export.js` | `buildExport` en de knop "Stuur mijn week" |
