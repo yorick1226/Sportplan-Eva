@@ -33,8 +33,10 @@ test("kaarttekst en logger-doel zijn gelijk in elke week met weekinstellingen (B
   expect(problems).toEqual([]);
 });
 
-/* In de browser: krachtdag in een week met 'vasthouden' → geen advies om zwaarder te gaan, RPE van de kaart. */
-for (const w of [7, 9]) {
+/* In de browser: krachtdag in een week met 'vasthouden' → geen advies om zwaarder te gaan, RPE van de kaart.
+   Week 7 was hier ook een lichte week; Yorick maakte hem op 27 dec een volle week (kaart "3 × 8–12", zondag zwaarder).
+   Die nieuwe planning wordt hieronder apart gecontroleerd. */
+for (const w of [9]) {
   test(`week ${w}: logger geeft geen '+1–2 kg' en toont de RPE van de planning`, async ({ page, browser }) => {
     const day = await findDay(browser, `(d, w) => w === ${w} && d.type === "kracht" && d.session === "A"`, { onlyPublished: false });
     const prevIso = "2026-12-01";
@@ -55,6 +57,18 @@ for (const w of [7, 9]) {
     }
   });
 }
+
+/* Week 7 (volle week sinds 27 dec): de logger volgt de kaart: 3 × 8–12 bij lat pulldown en kabelroeien, en mag weer opbouwen. */
+test("week 7: logger volgt de kaart (3 × 8–12) en geeft weer advies om op te bouwen", async ({ page, browser }) => {
+  const day = await findDay(browser, `(d, w) => w === 7 && d.type === "kracht" && d.session === "A"`, { onlyPublished: false });
+  const prevIso = "2026-12-01";
+  const state = { logs: { A1: [{ key: prevIso, week: 3, date: "Di 1 dec", iso: prevIso, sets: [{ kg: "10", r: "12" }, { kg: "10", r: "12" }, { kg: "10", r: "12" }] }] } };
+  await openApp(page, { date: day.iso, state });
+  await page.locator("#todayDay [data-log]").click();
+  await expect(page.locator("#lx-A5 .target")).toContainText("3 × 8–12");
+  await expect(page.locator("#lx-A1 .sugg")).toContainText("+1–2 kg");
+  await expect(page.locator("#lx-A1 .sugg")).not.toContainText("zelfde gewicht");
+});
 
 /* Controle: een gewone opbouwweek houdt het bestaande advies (niets veranderd buiten BLOCKS). */
 test("gewone week zonder weekinstellingen: advies '+1–2 kg' blijft zoals het was", async ({ page, browser }) => {
